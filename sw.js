@@ -1,0 +1,64 @@
+const CACHE = 'closeen-v1.0.0';
+const NET_TIMEOUT_MS = 4000;   // حداکثر انتظار برای شبکه پیش از نشان دادن نسخهٔ کش‌شده
+const FILES = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './fonts/vazirmatn.woff2'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    // هر فایل جدا، تا نبودِ یک فایل کل نصب را خراب نکند
+    caches.open(CACHE).then(cache => Promise.all(FILES.map(f => cache.add(new Request(f, {cache: 'reload'})).catch(() => null))))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('closeen-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  // فقط فایل‌های خود اپ؛ version.json هرگز کش نمی‌شود
+  if (url.origin !== self.location.origin || url.pathname.endsWith('/version.json')) return;
+
+  // Network-first برای HTML تا آپدیت فوراً دیده شود؛ آفلاین از کش
+  // اینترنت مختل (درس PFM v1.38.2): اگر اینترنت وصل باشد ولی سایت جواب ندهد، قبلاً صفحه تا ابد سفید
+  // می‌ماند. حالا حداکثر NET_TIMEOUT_MS منتظر شبکه می‌مانیم و بعد نسخهٔ کش‌شده؛ شبکه در پس‌زمینه کش را به‌روز می‌کند.
+  if (e.request.mode === 'navigate' || e.request.destination === 'document') {
+    const net = fetch(e.request).then(res => {
+      if (res && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
+      return res;
+    });
+    const fromCache = () => caches.match('./index.html').then(r => r || caches.match('./'));
+    e.respondWith(new Promise(resolve => {
+      let settled = false;
+      net.then(r => { if (!settled) { settled = true; resolve(r); } },
+               () => fromCache().then(c => { if (!settled) { settled = true; resolve(c || Response.error()); } }));
+      setTimeout(() => {
+        if (settled) return;
+        fromCache().then(c => { if (c && !settled) { settled = true; resolve(c); } });
+      }, NET_TIMEOUT_MS);
+    }));
+    e.waitUntil(net.catch(() => {}));
+    return;
+  }
+
+  // Cache-first برای بقیه (آیکون، فونت، manifest)
+  e.respondWith(
+    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return res;
+    }))
+  );
+});

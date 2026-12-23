@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Closeen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B2B2E">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Closeen">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Vazirmatn (متغیر، SIL OFL 1.1) — داخل ریپو تا آفلاین کار کند */
+@font-face { font-family:'Vazirmatn'; src:url(fonts/vazirmatn.woff2) format('woff2'); font-weight:100 900; font-display:swap; }
+:root {
+  color-scheme:light;
+  --linen:#F4F1EC; --linen-d:#E7E1D7; --line:#D8D0C4; --card:#FFFFFF;
+  --ink:#2B2B2E; --ink-2:#5F5B57; --copper:#B4683F; --copper-d:#94502B; --copper-l:#F3E2D8;
+  --ok:#4C6B4F; --bad:#A3392F; --bad-l:#F6E1DE;
+  --sat:env(safe-area-inset-top, 0px); --sab:env(safe-area-inset-bottom, 0px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing:border-box; min-width:0; }
+html { -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; overscroll-behavior:none; }
+body { margin:0; background:var(--linen); color:var(--ink); font:16px/1.65 'Vazirmatn',Tahoma,sans-serif; overscroll-behavior:none; }
+#app { height:100vh; height:100dvh; display:flex; flex-direction:column; max-width:640px; margin:0 auto; }
+button,input,select,textarea { font:inherit; color:inherit; }
+input,select,textarea { font-size:16px; }
+button { border:0; background:none; padding:0; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+:focus-visible { outline:3px solid var(--copper); outline-offset:2px; }
+svg { display:block; }
+h1,h2,h3,p { margin:0; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+header { background:var(--ink); color:var(--linen); padding:calc(var(--sat) + 10px) 16px 12px; display:flex; align-items:center; gap:12px; flex:none; }
+header .mark { width:34px; height:24px; flex:none; }
+header h1 { font-size:19px; font-weight:700; line-height:1.3; }
+header p { font-size:13px; color:#CFC8BE; line-height:1.4; }
+header .grow { flex:1; }
+#upd { display:none; background:var(--linen); color:var(--ink); border-radius:99px; padding:6px 14px; font-size:14px; font-weight:600; }
+#upd.show { display:block; }
+main { flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:16px 16px 28px; }
+.credit { flex:none; text-align:center; font-size:12px; color:var(--ink-2); padding:3px 8px; border-top:1px solid var(--line); background:var(--linen); }
+nav { flex:none; display:flex; background:var(--card); border-top:1px solid var(--line); padding:4px 4px calc(4px + var(--sab)); }
+nav button { flex:1; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:12px; color:var(--ink-2); border-radius:12px; position:relative; }
+nav button svg { width:24px; height:24px; }
+nav button[aria-current=page] { color:var(--copper-d); font-weight:700; }
+nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); background:var(--copper-d); color:#fff; font-size:11px; font-weight:700; min-width:18px; height:18px; line-height:18px; border-radius:9px; padding:0 5px; }
+
+.btn { min-height:48px; padding:8px 18px; border-radius:14px; background:var(--ink); color:#fff; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .12s ease-out; }
+.btn:active,.tile:active,.sw:active,.chip:active,nav button:active { transform:scale(.97); }
+.btn.sec { background:var(--card); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--line); }
+.btn.cop { background:var(--copper-d); }
+.btn.bad { background:var(--bad-l); color:var(--bad); }
+.btn.sm { min-height:44px; padding:4px 14px; font-size:15px; }
+.btn.block { width:100%; }
+.btn svg { width:20px; height:20px; }
+.row { display:flex; gap:10px; flex-wrap:wrap; }
+.row > .btn { flex:1; }
+.hs { font-size:17px; font-weight:700; margin:26px 0 10px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.hs:first-child { margin-top:0; }
+.hs small { font-weight:400; font-size:14px; color:var(--ink-2); }
+.card { background:var(--card); border-radius:18px; padding:14px 16px; }
+.card + .card { margin-top:10px; }
+.mut { color:var(--ink-2); font-size:14px; }
+.link { color:var(--copper-d); font-weight:600; min-height:44px; padding:0 6px; font-size:15px; }
+.note { background:var(--copper-l); border-radius:14px; padding:10px 14px; font-size:15px; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; }
+.chips.scroll { flex-wrap:nowrap; overflow-x:auto; margin-inline:-16px; padding-inline:16px; scrollbar-width:none; }
+.chips.scroll::-webkit-scrollbar { display:none; }
+.chip { flex:none; min-height:44px; padding:4px 15px; border-radius:99px; background:var(--card); box-shadow:inset 0 0 0 1.5px var(--line); font-size:15px; transition:transform .12s ease-out; }
+.chip[aria-pressed=true] { background:var(--ink); color:#fff; box-shadow:none; font-weight:600; }
+.seg { display:flex; background:var(--linen-d); border-radius:14px; padding:4px; gap:4px; }
+.seg button { flex:1; min-height:42px; border-radius:11px; font-size:15px; }
+.seg button[aria-pressed=true] { background:var(--card); font-weight:700; }
+
+/* صحنهٔ آدمک */
+.stage { background:var(--linen-d); border-radius:22px; position:relative; touch-action:pan-y; overflow:hidden; }
+.stage svg.fig { height:min(47dvh,430px); width:auto; margin:0 auto; padding:12px 0; overflow:visible; }
+.pc { transform-box:fill-box; transform-origin:50% 0; }
+.pc.in-l { animation:inl .42s var(--ease) both; } .pc.in-r { animation:inr .42s var(--ease) both; }
+.pc.drop { animation:drop .5s var(--ease) both; animation-delay:var(--d,0ms); }
+@keyframes inl { from { transform:translateX(-120px) rotate(-8deg); opacity:0; } }
+@keyframes inr { from { transform:translateX(120px) rotate(8deg); opacity:0; } }
+@keyframes drop { from { transform:translateY(-46px) scale(.96); opacity:0; } }
+.arrow { position:absolute; top:50%; width:48px; height:48px; margin-top:-24px; border-radius:50%; background:var(--card); display:grid; place-items:center; }
+.arrow svg { width:22px; height:22px; } .arrow.nx { left:10px; } .arrow.prv { right:10px; }
+.slots { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:10px 0; }
+.slots button { background:var(--card); border-radius:14px; padding:6px 2px; min-height:74px; font-size:12px; line-height:1.4; display:flex; flex-direction:column; align-items:center; justify-content:space-between; box-shadow:inset 0 0 0 1.5px var(--line); position:relative; }
+.slots button[aria-pressed=true] { box-shadow:inset 0 0 0 2.5px var(--copper-d); font-weight:700; }
+.slots svg { height:42px; max-width:100%; } .slots .lk { position:absolute; top:4px; inset-inline-end:4px; width:15px; height:15px; color:var(--copper-d); }
+.strip { display:flex; gap:8px; overflow-x:auto; margin-inline:-16px; padding:4px 16px 8px; scroll-snap-type:x proximity; scroll-padding-inline:16px; }
+.strip button { flex:none; width:84px; height:104px; background:var(--card); border-radius:14px; padding:6px; scroll-snap-align:center; font-size:12px; line-height:1.3; display:flex; flex-direction:column; align-items:center; justify-content:space-between; box-shadow:inset 0 0 0 1.5px var(--line); }
+.strip button[aria-pressed=true] { box-shadow:inset 0 0 0 2.5px var(--copper-d); }
+.strip svg { height:58px; max-width:100%; } .strip .out { opacity:.5; }
+.clip { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+.score { display:flex; gap:14px; align-items:flex-start; margin-top:10px; }
+.score .n { flex:none; width:62px; text-align:center; font-size:26px; font-weight:800; line-height:1.15; }
+.score .n small { display:block; font-size:12px; font-weight:400; color:var(--ink-2); }
+.score .bar { height:5px; border-radius:3px; background:var(--linen-d); margin-top:5px; overflow:hidden; } .score .bar i { display:block; height:100%; background:var(--copper); }
+.score ul { margin:0; padding:0; list-style:none; font-size:14px; } .score li::before { content:'+ '; color:var(--ok); font-weight:700; } .score li.neg::before { content:'− '; color:var(--bad); }
+
+/* کمد */
+.cats { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; }
+.cats button { background:var(--card); border-radius:16px; padding:10px 6px 8px; text-align:center; font-size:14px; box-shadow:inset 0 0 0 1.5px var(--line); }
+.cats button[aria-pressed=true] { background:var(--ink); color:#fff; box-shadow:none; }
+.cats b { display:block; font-size:22px; line-height:1.2; } .cats small { font-size:12px; opacity:.8; display:block; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:10px; }
+.tile { background:var(--card); border-radius:18px; padding:12px; text-align:center; font-size:14px; line-height:1.45; position:relative; transition:transform .12s ease-out; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.tile > svg { height:112px; max-width:100%; } .tile.off > svg { opacity:.42; }
+.tile b { font-weight:600; width:100%; overflow-wrap:anywhere; }
+.tag { font-size:12px; border-radius:99px; padding:2px 10px; background:var(--linen-d); display:inline-block; } .tag.w { background:var(--copper-l); color:#73391A; } .tag.b { background:var(--bad-l); color:var(--bad); }
+.pips { display:flex; gap:3px; justify-content:center; flex-wrap:wrap; } .pips i { width:8px; height:8px; border-radius:50%; background:var(--linen-d); } .pips i.on { background:var(--copper); }
+.fab { position:sticky; bottom:0; display:flex; margin:18px 0 0; }
+.fab .btn { flex:1; }
+.li { display:flex; align-items:center; gap:12px; } .li > svg,.li .th svg { width:58px; height:66px; flex:none; } .li .grow { flex:1; }
+.empty { text-align:center; padding:26px 12px; } .empty > svg { height:120px; margin:0 auto 14px; } .empty p { margin-bottom:14px; }
+.oc { background:var(--card); border-radius:18px; padding:10px; text-align:center; font-size:14px; } .oc svg { height:190px; margin:0 auto; } .oc .x { display:flex; gap:6px; margin-top:8px; } .oc .x button { flex:1; }
+
+/* برگه */
+.ovl { position:fixed; inset:0; background:rgba(43,43,46,.5); z-index:20; display:flex; align-items:flex-end; justify-content:center; animation:fade .2s both; }
+.sheet { background:var(--linen); width:100%; max-width:640px; max-height:92vh; max-height:92dvh; border-radius:24px 24px 0 0; display:flex; flex-direction:column; animation:up .34s var(--ease) both; }
+.sheet .hd { display:flex; align-items:center; padding:12px 16px 6px; gap:10px; } .sheet .hd h2 { flex:1; font-size:19px; }
+.sheet .hd button { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:var(--linen-d); } .sheet .hd svg { width:20px; height:20px; }
+.sheet .bd { overflow-y:auto; overscroll-behavior:contain; padding:8px 16px 18px; }
+.sheet .ft { padding:10px 16px calc(12px + var(--sab)); border-top:1px solid var(--line); }
+@keyframes fade { from { opacity:0; } } @keyframes up { from { transform:translateY(60%); } }
+.f { margin-bottom:18px; } .f > label,.f > .lb { display:block; font-weight:600; margin-bottom:7px; } .f .mut { font-weight:400; }
+.inp,select { width:100%; min-height:48px; border-radius:13px; border:1.5px solid var(--line); background:var(--card); padding:6px 13px; }
+.dsel { display:grid; grid-template-columns:1fr 1.5fr 1.2fr; gap:8px; } .dsel select { padding:6px 8px; }
+.sws { display:grid; grid-template-columns:repeat(auto-fill,minmax(44px,1fr)); gap:8px; }
+.sw { height:44px; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(43,43,46,.25); position:relative; }
+.sw[aria-pressed=true] { outline:3px solid var(--ink); outline-offset:2px; }
+.cus { display:flex; align-items:center; gap:12px; margin-top:10px; } .cus input { width:64px; height:44px; padding:3px; border-radius:12px; border:1.5px solid var(--line); background:var(--card); }
+.step { display:flex; align-items:center; gap:12px; } .step button { width:48px; height:48px; border-radius:14px; background:var(--card); box-shadow:inset 0 0 0 1.5px var(--line); font-size:24px; line-height:1; } .step output { min-width:92px; text-align:center; font-weight:700; }
+.pv { background:var(--linen-d); border-radius:20px; padding:12px; margin-bottom:16px; } .pv svg { height:176px; margin:0 auto; } .pv p { text-align:center; font-weight:600; }
+.kv { display:flex; justify-content:space-between; gap:14px; padding:7px 0; border-bottom:1px solid var(--linen-d); } .kv:last-child { border:0; } .kv span { color:var(--ink-2); }
+.bars > div { display:grid; grid-template-columns:92px 1fr 34px; gap:10px; align-items:center; font-size:14px; padding:4px 0; } .bars i { display:block; height:16px; border-radius:5px; min-width:4px; box-shadow:inset 0 0 0 1px rgba(43,43,46,.2); }
+.sws.big { display:flex; gap:4px; }
+.tog { display:flex; align-items:center; gap:12px; min-height:48px; width:100%; text-align:start; } .tog i { flex:none; width:48px; height:29px; border-radius:15px; background:#BDB5A9; position:relative; transition:background .18s; } .tog i::after { content:''; position:absolute; top:3px; right:3px; width:23px; height:23px; border-radius:50%; background:#fff; transition:transform .18s var(--ease); }
+.tog[aria-checked=true] i { background:var(--copper-d); } .tog[aria-checked=true] i::after { transform:translateX(-19px); } .tog span { flex:1; }
+
+#toast { position:fixed; bottom:calc(112px + var(--sab)); left:16px; right:16px; margin:0 auto; max-width:460px; background:var(--ink); color:#fff; border-radius:14px; padding:8px 16px; min-height:48px; display:flex; align-items:center; gap:12px; z-index:40; opacity:0; pointer-events:none; transform:translateY(12px); transition:.22s var(--ease); font-size:15px; }
+#toast.on { opacity:1; transform:none; } #toast.on button { pointer-events:auto; } #toast span { flex:1; } #toast button { color:#F0B892; font-weight:700; min-height:44px; padding:0 8px; }
+#splash { position:fixed; inset:0; z-index:50; background:var(--ink); display:grid; place-items:center; transition:opacity .35s; } #splash.hide { opacity:0; }
+#splash svg { width:min(62vw,270px); overflow:visible; }
+#splash .hg { transform-origin:100px 20px; animation:swing 1.9s ease-out both; } #splash .wd { animation:drop .5s .75s var(--ease) both; }
+@keyframes swing { 0% { transform:rotate(-20deg); } 25% { transform:rotate(14deg); } 50% { transform:rotate(-8deg); } 75% { transform:rotate(4deg); } 100% { transform:none; } }
+@media (hover:hover) and (pointer:fine) { .btn:hover { filter:brightness(1.12); } .btn.sec:hover,.chip:hover { box-shadow:inset 0 0 0 1.5px var(--ink-2); } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="gS" d="M425 -140H505V-309L645 -340V-140H705V-309L845 -340V-23Q845 -11 835 -6Q825 -1 815 0Q805 0 805 0H425ZM216 200Q155 200 117 178Q79 156 59 123Q39 90 32 56Q25 23 25 0Q25 -44 44 -84Q62 -124 91 -156Q120 -187 151 -207Q153 -188 149 -171Q145 -154 131 -135Q142 -130 150 -116Q157 -101 160 -85Q163 -69 160 -57Q144 -72 128 -72Q112 -73 98 -64Q84 -54 75 -40Q66 -25 66 1Q66 40 84 72Q102 104 132 124Q162 143 198 143Q237 143 260 120Q284 98 294 56Q305 15 305 -40V-309L445 -340V0Q445 56 419 102Q393 147 342 174Q292 200 216 200Z"/><path id="gW" d="M230 -342Q206 -342 189 -359Q172 -376 172 -400Q172 -424 189 -441Q206 -458 230 -458Q254 -458 271 -441Q288 -424 288 -400Q288 -376 271 -359Q254 -342 230 -342ZM364 0V-140H510V0ZM223 204Q186 204 150 192Q115 179 86 154Q58 128 42 90Q25 52 25 0Q25 -44 44 -84Q62 -124 91 -156Q120 -187 151 -207Q153 -188 148 -170Q143 -151 131 -135Q142 -130 150 -115Q157 -100 160 -84Q163 -68 160 -58Q150 -66 140 -70Q130 -74 120 -74Q98 -74 82 -52Q66 -31 66 0Q66 44 83 74Q100 103 127 117Q154 131 184 131Q216 131 245 116Q274 100 292 70Q311 39 311 -6Q311 -28 304 -50Q298 -71 288 -91Q279 -111 269 -126L337 -262Q375 -216 405 -154Q435 -93 435 -5Q435 63 404 110Q373 157 324 180Q276 204 223 204ZM659 208Q635 208 618 191Q601 174 601 150Q601 126 618 109Q635 92 659 92Q683 92 700 109Q717 126 717 150Q717 174 700 191Q683 208 659 208ZM486 208Q462 208 445 191Q428 174 428 150Q428 126 445 109Q462 92 486 92Q510 92 527 109Q544 126 544 150Q544 174 527 191Q510 208 486 208ZM590 0V-140H810V0ZM550 -210V-379L690 -410V-210ZM470 0V-140H550V-309L690 -340V-23Q690 -11 680 -6Q670 -1 660 0Q650 0 650 0ZM770 0V-140H850V-309L990 -340V-140H1050V-309L1190 -340V-140H1250V-309L1390 -340V-23Q1390 -11 1380 -6Q1370 -1 1360 0Q1350 0 1350 0Z"/>
+<path id="gH" d="M86 34a14 14 0 1 1 20 13q-6 3-6 11L30 98q-6 6 3 6H167q9 0 3-6L100 58" fill="none" stroke="#B4683F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</defs></svg>
+<div id="splash" aria-hidden="true"><svg viewBox="10 10 180 190"><g class="hg"><use href="#gH"/><g class="wd"><use href="#gW" fill="#F4F1EC" transform="translate(39.9 159.6) scale(.085)"/></g></g></svg></div>
+<div id="app">
+  <header><svg class="mark" viewBox="0 -350 870 560" role="img" aria-label="سین"><use href="#gS" fill="#D99A74"/></svg><div class="grow"><h1 id="ttl"></h1><p id="sub"></p></div><button id="upd" type="button" data-a="update">به‌روزرسانی</button></header>
+  <main id="view" tabindex="-1"></main>
+  <div class="credit">طراحی و توسعه توسط <b>سید صادق ماجدی</b></div>
+  <nav id="nav" aria-label="بخش‌ها"></nav>
+</div>
+<div id="sheets"></div>
+<div id="toast" role="status"><span></span><button type="button" hidden></button></div>
+<input type="file" id="rfile" accept=".json,application/json" hidden>
+<script>
+'use strict';
+var CURRENT_VERSION = '1.0.0';
+var WHATS_NEW = [{v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
+
+/* ═══════════ ابزارها ═══════════ */
+var FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
+function fa(s) { return String(s == null ? '' : s).replace(/\d/g, function (d) { return FA_DIG[d]; }); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function $(id) { return document.getElementById(id); }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+/* ── تقویم جلالی (الگوریتم jalaali-js، مجوز MIT) ── */
+function idiv(a, b) { return ~~(a / b); }
+function imod(a, b) { return a - ~~(a / b) * b; }
+function jalCal(jy) {
+  var breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+  var bl = breaks.length, gy = jy + 621, leapJ = -14, jp = breaks[0], jm, jump = 0, leap, n, i;
+  for (i = 1; i < bl; i++) {
+    jm = breaks[i]; jump = jm - jp;
+    if (jy < jm) break;
+    leapJ = leapJ + idiv(jump, 33) * 8 + idiv(imod(jump, 33), 4);
+    jp = jm;
+  }
+  n = jy - jp;
+  leapJ = leapJ + idiv(n, 33) * 8 + idiv(imod(n, 33) + 3, 4);
+  if (imod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+  var leapG = idiv(gy, 4) - idiv((idiv(gy, 100) + 1) * 3, 4) - 150;
+  var march = 20 + leapJ - leapG;
+  if (jump - n < 6) n = n - jump + idiv(jump + 4, 33) * 33;
+  leap = imod(imod(n + 1, 33) - 1, 4);
+  if (leap === -1) leap = 4;
+  return {leap: leap, gy: gy, march: march};
+}
+function g2d(gy, gm, gd) {
+  var d = idiv((gy + idiv(gm - 8, 6) + 100100) * 1461, 4) + idiv(153 * imod(gm + 9, 12) + 2, 5) + gd - 34840408;
+  return d - idiv(idiv(gy + 100100 + idiv(gm - 8, 6), 100) * 3, 4) + 752;
+}
+function d2g(jdn) {
+  var j = 4 * jdn + 139361631;
+  j = j + idiv(idiv(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+  var i = idiv(imod(j, 1461), 4) * 5 + 308;
+  var gd = idiv(imod(i, 153), 5) + 1, gm = imod(idiv(i, 153), 12) + 1;
+  return {gy: idiv(j, 1461) - 100100 + idiv(8 - gm, 6), gm: gm, gd: gd};
+}
+function j2d(jy, jm, jd) { var r = jalCal(jy); return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - idiv(jm, 7) * (jm - 7) + jd - 1; }
+function d2j(jdn) {
+  var gy = d2g(jdn).gy, jy = gy - 621, r = jalCal(jy), k = jdn - g2d(gy, 3, r.march), jm, jd;
+  if (k >= 0) {
+    if (k <= 185) { jm = 1 + idiv(k, 31); jd = imod(k, 31) + 1; return {jy: jy, jm: jm, jd: jd}; }
+    k -= 186;
+  } else { jy -= 1; k += 179; if (r.leap === 1) k += 1; }
+  jm = 7 + idiv(k, 30); jd = imod(k, 30) + 1;
+  return {jy: jy, jm: jm, jd: jd};
+}
+function jMonthLen(jy, jm) { return jm <= 6 ? 31 : jm <= 11 ? 30 : (jalCal(jy).leap === 0 ? 30 : 29); }
+function gMonthLen(gy, gm) { return new Date(Date.UTC(gy, gm, 0)).getUTCDate(); }
+function isoOf(gy, gm, gd) { return gy + '-' + pad2(gm) + '-' + pad2(gd); }
+function parseIso(s) { var p = String(s).split('-').map(Number); return {gy: p[0], gm: p[1], gd: p[2]}; }
+function isoToJ(s) { var g = parseIso(s); return d2j(g2d(g.gy, g.gm, g.gd)); }
+function jToIso(jy, jm, jd) { var g = d2g(j2d(jy, jm, jd)); return isoOf(g.gy, g.gm, g.gd); }
+
+var JM = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var WD = ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+function today() { var d = new Date(); return isoOf(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+function dayN(iso) { var g = parseIso(iso); return g2d(g.gy, g.gm, g.gd); }
+function addDays(iso, n) { var g = d2g(dayN(iso) + n); return isoOf(g.gy, g.gm, g.gd); }
+function jfmt(iso, noYear) { var j = isoToJ(iso); return fa(j.jd) + ' ' + JM[j.jm - 1] + (noYear && j.jy === isoToJ(today()).jy ? '' : ' ' + fa(j.jy)); }
+function ago(iso) { var n = dayN(today()) - dayN(iso); return n <= 0 ? 'امروز' : n === 1 ? 'دیروز' : fa(n) + ' روز پیش'; }
+
+/* ═══════════ تعریف‌ها ═══════════ */
+var SEASONS = ['بهار','تابستان','پاییز','زمستان'];
+var OCC = {formal: 'رسمی', office: 'اداری', casual: 'روزمره', party: 'مهمانی'};
+var PATS = {solid: 'ساده', stripe: 'راه‌راه', check: 'چهارخانه', dots: 'خال‌دار'};
+/* wear: پیش‌فرض دفعات پوشیدن تا شستن (قابل تغییر برای هر لباس)؛ ۰ = بدون یادآوری */
+var CATS = {
+  shirt:    {t: 'پیراهن', slot: 'top', wear: 2, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {classic: 'آستین‌بلند', short: 'آستین‌کوتاه', polo: 'پولوشرت', tee: 'تی‌شرت'}},
+  pants:    {t: 'شلوار', slot: 'bottom', wear: 5, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {formal: 'پارچه‌ای', chino: 'کتان', jeans: 'جین'}},
+  shoes:    {t: 'کفش', slot: 'shoes', wear: 0, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {oxford: 'رسمی بنددار', loafer: 'کالج', sneaker: 'کتانی', boot: 'بوت'}},
+  suit:     {t: 'کت‌وشلوار', slot: 'mid', wear: 8, care: 'dry', se: [0,2,3], occ: ['formal','office','party'], kinds: {two: 'دو دکمه', one: 'یک دکمه'}},
+  blazer:   {t: 'کت تک', slot: 'mid', wear: 10, care: 'dry', se: [0,2,3], occ: ['office','party','casual'], kinds: {two: 'دو دکمه', one: 'یک دکمه'}},
+  cardigan: {t: 'ژاکت', slot: 'mid', wear: 6, care: 'home', se: [2,3], occ: ['office','casual'], kinds: {btn: 'دکمه‌دار', zip: 'زیپ‌دار'}},
+  pullover: {t: 'پولیور', slot: 'mid', wear: 4, care: 'home', se: [2,3], occ: ['office','casual'], kinds: {crew: 'یقه‌گرد', vneck: 'یقه‌هفت', turtle: 'یقه‌اسکی'}},
+  jacket:   {t: 'کاپشن', slot: 'outer', wear: 20, care: 'home', se: [2,3], occ: ['office','casual'], kinds: {puffer: 'پفی', bomber: 'بامبر', leather: 'چرم'}},
+  coat:     {t: 'پالتو', slot: 'outer', wear: 25, care: 'dry', se: [3], occ: ['formal','office','party','casual'], kinds: {long: 'بلند', mid: 'نیمه‌بلند'}}
+};
+var SLOTS = {top: 'پیراهن', mid: 'کت و بافت', outer: 'بالاپوش', bottom: 'شلوار', shoes: 'کفش'};
+var SLOT_LONG = {top: 'پیراهن', mid: 'کت، ژاکت یا پولیور', outer: 'کاپشن یا پالتو', bottom: 'شلوار', shoes: 'کفش'};
+var SK = ['top','mid','outer','bottom','shoes'];
+var COLORS = [['سفید','#FAFAF7'],['استخوانی','#EFE8D8'],['کرم','#E3D3B4'],['بژ','#C9B08A'],['شتری','#B08650'],['عسلی','#9C6330'],['قهوه‌ای','#6B4429'],['قهوه‌ای تیره','#3F291D'],
+  ['خاکستری روشن','#C9CBCC'],['طوسی','#8E9194'],['نوک‌مدادی','#4B4E52'],['مشکی','#1C1C1E'],['آبی آسمانی','#A9CBE4'],['آبی','#4E86BD'],['آبی کاربنی','#24509A'],['سرمه‌ای','#1E2B4A'],
+  ['آبی جین','#4F6D8C'],['فیروزه‌ای','#3A9CA3'],['سبزآبی تیره','#1F5257'],['سبز روشن','#A9C7A0'],['سبز','#3F7A4B'],['یشمی','#1F4A38'],['زیتونی','#6B6B3A'],['خردلی','#C9982E'],
+  ['زرد','#EBCF5A'],['نارنجی','#D9793A'],['آجری','#A64B2E'],['قرمز','#B8322E'],['زرشکی','#6A1F2C'],['صورتی','#E5B3B8'],['یاسی','#B8A9CF'],['بنفش','#5F4480']];
+
+/* ═══════════ رنگ ═══════════ */
+function hx(c, d) { return /^#[0-9a-f]{6}$/i.test(c) ? c.toUpperCase() : (d || '#8E9194'); }
+function rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+function mix(a, b, t) { var x = rgb(a), y = rgb(b); return '#' + x.map(function (v, i) { return pad16(Math.round(v + (y[i] - v) * t)); }).join(''); }
+function pad16(n) { return (n < 16 ? '0' : '') + n.toString(16); }
+var labMemo = {};
+function lab(h) {
+  if (labMemo[h]) return labMemo[h];
+  var c = rgb(h).map(function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  function f(t) { return t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; }
+  var x = f((.4124 * c[0] + .3576 * c[1] + .1805 * c[2]) / .95047), y = f(.2126 * c[0] + .7152 * c[1] + .0722 * c[2]), z = f((.0193 * c[0] + .1192 * c[1] + .9505 * c[2]) / 1.08883);
+  var A = 500 * (x - y), B = 200 * (y - z), hue = Math.atan2(B, A) * 180 / Math.PI;
+  return labMemo[h] = {L: 116 * y - 16, a: A, b: B, C: Math.hypot(A, B), h: hue < 0 ? hue + 360 : hue};
+}
+function colorName(h) {
+  var p = lab(h), best = 1e9, n = '';
+  COLORS.forEach(function (c) { var q = lab(c[1]), d = Math.hypot(p.L - q.L, p.a - q.a, p.b - q.b); if (d < best) { best = d; n = c[0]; } });
+  return n;
+}
+/* خنثی: بی‌رنگ‌ها، سرمه‌ای و آبیِ جین، و خانوادهٔ کرم تا قهوه‌ای */
+function neutral(h) {
+  var c = lab(h);
+  return c.C < 13 || (c.h > 235 && c.h < 305 && ((c.L < 32 && c.C < 38) || c.C < 23)) || (c.h > 45 && c.h < 95 && c.C < 38 && !(c.L > 60 && c.C > 34));
+}
+
+/* ═══════════ داده ═══════════ */
+var KEY = 'closeen_db', memOnly = false;
+function blank() { return {v: 1, items: [], outfits: [], wears: [], trip: null, cfg: {season: 'auto', noRepeat: 7, forgot: 60, occ: 'office', seen: ''}}; }
+function arr(a, ok) { return Array.isArray(a) ? a.filter(function (x) { return ok.indexOf(x) >= 0; }) : []; }
+function isIso(s) { return typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s); }
+function sid(s) { return String(s || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); }
+/* همهٔ داده‌ها (ذخیره‌شده یا از فایل پشتیبان) از این تابع‌ها رد می‌شوند */
+function normItem(x) {
+  if (!x || !CATS[x.cat] || !sid(x.id)) return null;
+  var c = CATS[x.cat];
+  return {id: sid(x.id), cat: x.cat, kind: c.kinds[x.kind] ? x.kind : Object.keys(c.kinds)[0], name: String(x.name || '').slice(0, 60), c1: hx(x.c1), c2: hx(x.c2, '#FAFAF7'),
+    pat: PATS[x.pat] ? x.pat : 'solid', se: arr(x.se, [0,1,2,3]), occ: arr(x.occ, Object.keys(OCC)), max: clamp(Math.round(+x.max) || 0, 0, 99), worn: clamp(Math.round(+x.worn) || 0, 0, 999),
+    total: Math.max(0, Math.round(+x.total) || 0), last: isIso(x.last) ? x.last : null, washed: +x.washed || 0, care: x.care === 'dry' ? 'dry' : 'home',
+    st: ['wash','dry','repair'].indexOf(x.st) >= 0 ? x.st : 'ok', fit: ['tight','loose'].indexOf(x.fit) >= 0 ? x.fit : 'ok', hide: x.hide === 'inf' || isIso(x.hide) ? x.hide : null,
+    note: String(x.note || '').slice(0, 300), made: isIso(x.made) ? x.made : today(), sample: !!x.sample};
+}
+function normSet(p) { var o = {}; p = p || {}; SK.forEach(function (k) { var m = /^([a-z0-9]+)(:[jp])?$/i.exec(p[k] || ''); o[k] = m ? m[0] : null; }); return o; }
+function normDb(d) {
+  var b = blank(); if (!d || typeof d !== 'object') return b;
+  b.items = (Array.isArray(d.items) ? d.items : []).map(normItem).filter(Boolean);
+  b.outfits = (Array.isArray(d.outfits) ? d.outfits : []).filter(function (o) { return o && sid(o.id); }).map(function (o) { return {id: sid(o.id), name: String(o.name || '').slice(0, 60), p: normSet(o.p), sample: !!o.sample}; });
+  b.wears = (Array.isArray(d.wears) ? d.wears : []).filter(function (w) { return w && sid(w.id) && isIso(w.date); }).map(function (w) { return {id: sid(w.id), date: w.date, at: +w.at || 0, p: normSet(w.p), cnt: (Array.isArray(w.cnt) ? w.cnt : []).map(function (c) { return {id: sid(c && c.id), last: isIso(c && c.last) ? c.last : null}; })}; });
+  var t = d.trip; if (t && isIso(t.from) && isIso(t.to) && [0,1,2,3].indexOf(t.se) >= 0) b.trip = {name: String(t.name || '').slice(0, 40), from: t.from, to: t.to, se: t.se, hid: t.hid !== false};
+  var c = d.cfg || {};
+  b.cfg = {season: [0,1,2,3].indexOf(c.season) >= 0 ? c.season : 'auto', noRepeat: clamp(c.noRepeat == null ? 7 : Math.round(+c.noRepeat) || 0, 0, 60), forgot: clamp(Math.round(+c.forgot) || 60, 7, 365), occ: OCC[c.occ] ? c.occ : 'office', seen: String(c.seen || '')};
+  return b;
+}
+var DB = (function () {
+  var raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { memOnly = true; }
+  if (!raw) return blank();
+  try { return normDb(JSON.parse(raw)); }
+  catch (e) { try { localStorage.setItem(KEY + '_broken', raw); } catch (e2) {} return blank(); }
+})();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); memOnly = false; return true; }
+  catch (e) { memOnly = true; toast('ذخیره نشد؛ حافظهٔ مرورگر در دسترس نیست یا پر است'); return false; }
+}
+function item(id) { return DB.items.find(function (i) { return i.id === id; }) || null; }
+function rid(ref) { return ref ? ref.split(':')[0] : null; }
+function rpart(ref) { return ref && ref.indexOf(':') > 0 ? ref.split(':')[1] : ''; }
+function rit(ref) { return ref ? item(rid(ref)) : null; }
+function iname(i) { return i.name || autoName(i); }
+function autoName(i) { var c = CATS[i.cat], k = i.cat === 'shirt' && (i.kind === 'polo' || i.kind === 'tee') ? c.kinds[i.kind] : i.cat === 'pants' && i.kind === 'jeans' ? 'شلوار جین' : i.cat === 'shoes' ? (i.kind === 'oxford' ? 'کفش رسمی' : i.kind === 'loafer' ? 'کفش کالج' : c.kinds[i.kind]) : c.t; return k + ' ' + colorName(i.c1) + (i.pat !== 'solid' ? ' ' + PATS[i.pat] : ''); }
+function refName(r) { var i = rit(r); return i ? (rpart(r) === 'j' ? 'کتِ ' : rpart(r) === 'p' ? 'شلوارِ ' : '') + iname(i) : ''; }
+/* نسخه‌ای از ست که قطعه‌های حذف‌شده را ندارد */
+function live(p) { var o = {}; SK.forEach(function (k) { o[k] = rit(p[k]) ? p[k] : null; }); return o; }
+function setIds(p) { var o = {}; SK.forEach(function (k) { if (rit(p[k])) o[rid(p[k])] = 1; }); return Object.keys(o); }
+
+/* ═══════════ فصل، سفر، در دسترس بودن ═══════════ */
+function tripOn(d) { var t = DB.trip; return t && d >= t.from && d <= t.to ? t : null; }
+function autoSeason(d) { return Math.floor((isoToJ(d).jm - 1) / 3); }
+function seasonNow() { var d = today(), t = tripOn(d); return t ? t.se : DB.cfg.season === 'auto' ? autoSeason(d) : DB.cfg.season; }
+function due(i) { return i.max > 0 && i.worn >= i.max; }
+/* دلیل‌های خارج بودن از لیست؛ آرایهٔ خالی یعنی قابل استفاده */
+function why(i) {
+  var r = [], d = today(), s = seasonNow(), t = tripOn(d);
+  if (i.st === 'wash') r.push(['b', 'در حال شستن']); if (i.st === 'dry') r.push(['b', 'خشک‌شویی']); if (i.st === 'repair') r.push(['b', 'نیاز به تعمیر']);
+  if (i.st === 'ok' && due(i)) r.push(['w', 'وقت شستن']);
+  if (i.fit === 'tight') r.push(['b', 'تنگ شده']); if (i.fit === 'loose') r.push(['b', 'گشاد شده']);
+  if (i.hide === 'inf') r.push(['', 'کنار گذاشته']);
+  else if (i.hide && d < i.hide && !(t && t.hid && i.se.indexOf(s) >= 0)) r.push(['', 'تا ' + jfmt(i.hide, true)]);
+  if (i.se.indexOf(s) < 0) r.push(['', 'خارج از فصل']);
+  return r;
+}
+function ok(i) { return !why(i).length; }
+/* نزدیک‌ترین تاریخ گذشته پاک و سفرِ تمام‌شده بسته می‌شود */
+function tidy() {
+  var d = today(), ch = false;
+  DB.items.forEach(function (i) { if (i.hide && i.hide !== 'inf' && d >= i.hide) { i.hide = null; ch = true; } });
+  if (DB.trip && d > DB.trip.to) { DB.trip = null; ch = true; }
+  if (ch) save();
+}
+
+/* ═══════════ طرح لباس‌ها (SVG) ═══════════ */
+var pid = 0;
+function mir(s) { return s + '<g transform="matrix(-1 0 0 1 200 0)">' + s + '</g>'; }
+function pal(i) {
+  var L = lab(i.c1).L, dark = L < 34, defs = '', f = i.c1, c = i.c2;
+  if (i.pat !== 'solid') {
+    var id = 'p' + (++pid), b = '<rect width="12" height="12" fill="' + i.c1 + '"/>';
+    f = 'url(#' + id + ')';
+    defs = i.pat === 'stripe' ? '<pattern id="' + id + '" width="8" height="12" patternUnits="userSpaceOnUse">' + b + '<rect x="3" width="2" height="12" fill="' + c + '"/></pattern>'
+      : i.pat === 'check' ? '<pattern id="' + id + '" width="12" height="12" patternUnits="userSpaceOnUse">' + b + '<rect width="4" height="12" fill="' + c + '" opacity=".55"/><rect width="12" height="4" fill="' + c + '" opacity=".55"/></pattern>'
+      : '<pattern id="' + id + '" width="9" height="9" patternUnits="userSpaceOnUse">' + b + '<circle cx="3" cy="3" r="1.5" fill="' + c + '"/></pattern>';
+    defs = '<defs>' + defs + '</defs>';
+  }
+  return {f: f, defs: defs, s: dark ? mix(i.c1, '#FFFFFF', .3) : mix(i.c1, '#000000', .34), d: dark ? mix(i.c1, '#FFFFFF', .2) : mix(i.c1, '#000000', .14), c: i.c1};
+}
+function P(d, f, s, w) { return '<path d="' + d + '" fill="' + (f || 'none') + '"' + (s ? ' stroke="' + s + '" stroke-width="' + (w || 1.5) + '" stroke-linejoin="round" stroke-linecap="round"' : '') + '/>'; }
+function dot(x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>'; }
+var DRAW = {
+  shirt: function (i, p, fig) {
+    var hem = fig && (i.kind === 'classic') ? 210 : 232, longS = i.kind === 'classic';
+    var sl = longS ? 'M67 74Q56 78 53 93L38 205L53 210L69 122Z' : 'M67 74Q55 78 51 94L43 134L64 141L70 118Z';
+    var o = mir(P(sl, p.f, p.s) + (longS ? P('M39.5 195L54.5 200', 0, p.s, 1.3) : ''));
+    var neck = i.kind === 'tee' ? 'Q100 84 116 65' : 'L100 80L116 65';
+    o += P('M84 65L67 74L66 122Q69 170 67 ' + hem + 'H133Q131 170 134 122L133 74L116 65' + (i.kind === 'tee' ? 'Q100 86 84 65Z' : 'L100 80Z'), p.f, p.s);
+    if (i.kind === 'tee') return o + P('M84 65Q100 86 116 65', 0, p.s, 3);
+    o += mir(P('M84 63L100 80L89 93L79 69Z', i.kind === 'polo' ? p.d : p.f, p.s));
+    var end = i.kind === 'polo' ? 122 : hem;
+    o += P('M100 81V' + end, 0, p.s, 1.3);
+    for (var y = 94; y < end - 6; y += i.kind === 'polo' ? 12 : 21) o += dot(103.4, y, 1.7, p.s);
+    if (i.kind !== 'polo') o += P('M112 112H126V126L119 130L112 126Z', 0, p.s, 1.1);
+    return o;
+  },
+  pants: function (i, p) {
+    var o = P('M68 203H132L138 246L134 395H109L101 264H99L91 395H66L62 246Z', p.f, p.s) + P('M67 213H133', 0, p.s, 1.2) + P('M100 213V262', 0, p.s, 1.2) + dot(100, 208, 1.8, p.s);
+    if (i.kind === 'formal') o += mir(P('M81 224L79 392', 0, p.d, 1.8) + P('M72 214L66 236', 0, p.s, 1.1));
+    if (i.kind === 'chino') o += mir(P('M76 214L65 238', 0, p.s, 1.3) + P('M66 388H91', 0, p.s, 1));
+    if (i.kind === 'jeans') { var t = '#C98B45'; o += mir('<g stroke-dasharray="3 2">' + P('M69 215Q72 232 86 230L87 215', 0, t, 1.3) + P('M65.5 250L69 390', 0, t, 1.1) + P('M67 388H91', 0, t, 1.1) + '</g>'); }
+    return o;
+  },
+  jk: function (i, p) { /* کت تک و کتِ کت‌وشلوار */
+    var by = i.kind === 'one' ? 182 : 170;
+    var half = P('M67 73Q53 77 49 94L33 211L53 216L70 124Z', p.f, p.s) + dot(41, 204, 1.4, p.s) + dot(42, 198, 1.4, p.s);
+    var body = P('M85 62L65 73Q65 146 60 244Q78 254 94 249L100.8 ' + by + 'Z', p.f, p.s) + P('M85 62L77 69L71 108L81 113L77 120L100.6 ' + by + 'Z', p.d, p.s, 1.3) + P('M66 204H83V211H66', 0, p.s, 1.2);
+    return mir(half) + '<g transform="matrix(-1 0 0 1 200 0)">' + body + P('M72 128H83', 0, p.s, 1.6) + '</g>' + body + dot(99, by - 1, 2.4, p.s) + (i.kind === 'one' ? '' : dot(97, by + 20, 2.4, p.s));
+  },
+  cardigan: function (i, p) {
+    var half = P('M67 73Q54 77 50 93L35 203L53 208L70 124Z', p.f, p.s) + P('M36.5 193L54.5 198', 0, p.s, 1.3);
+    var body = P('M84 62L65 73Q66 140 62 232H100V126Z', p.f, p.s) + P('M84 62L100 126V232', 0, p.d, 5) + P('M62 223H100', 0, p.s, 1.3);
+    var o = mir(half) + mir(body) + P('M100 126V232', 0, p.s, 1.3);
+    if (i.kind === 'zip') return o + P('M100 126V232', 0, p.s, 2.6) + P('M100 128V138', 0, '#C9B08A', 3);
+    for (var y = 136; y < 226; y += 21) o += dot(100, y, 2.6, p.s);
+    return o;
+  },
+  pullover: function (i, p) {
+    var half = P('M67 73Q54 77 50 93L35 203L53 208L70 124Z', p.f, p.s) + P('M36.5 193L54.5 198', 0, p.s, 1.3);
+    var nk = i.kind === 'vneck' ? 'L100 104L82 62Z' : 'Q100 94 82 62Z';
+    var o = mir(half) + P('M82 62L65 73Q66 140 62 230Q100 236 138 230Q134 140 135 73L118 62' + nk, p.f, p.s) + P(i.kind === 'vneck' ? 'M82 62L100 104L118 62' : 'M82 62Q100 94 118 62', 0, p.d, 4) + P('M63 220Q100 226 137 220', 0, p.s, 1.3);
+    if (i.kind === 'turtle') o += P('M85 48Q100 53 115 48L118 63Q100 88 82 63Z', p.f, p.s) + P('M84 56Q100 62 116 56', 0, p.s, 1.1);
+    return o;
+  },
+  jacket: function (i, p) {
+    var half = P('M66 71Q50 74 45 93L29 206L53 213L71 126Z', p.f, p.s), o, body = P('M83 58L62 71Q62 140 58 234Q74 239 89 236V84Z', p.f, p.s) + P('M83 58L79 52Q88 50 92 62L89 86Z', p.d, p.s, 1.3);
+    if (i.kind === 'puffer') { half += P('M44 100L70 108M41 124L68 132M37 148L65 156M34 172L61 180M31 194L56 202', 0, p.s, 1.2); body += P('M63 100Q76 105 89 100M62 126Q76 131 89 126M61 152Q75 157 89 152M60 178Q75 183 89 178M59 204Q74 209 89 204', 0, p.s, 1.2); }
+    if (i.kind === 'bomber') { half += P('M30.5 194L55 201', 0, p.s, 1.6); body += P('M59 222Q74 227 89 224', 0, p.s, 1.6) + P('M68 176L78 200', 0, p.s, 1.6); }
+    if (i.kind === 'leather') { body += P('M83 58L89 84L87 120L70 100L76 90L72 84Z', p.d, p.s, 1.3) + P('M66 160L82 152', 0, '#C9CBCC', 1.8) + P('M65 196L80 190', 0, '#C9CBCC', 1.8); }
+    return mir(half) + mir(body + P('M89 86V236', 0, i.kind === 'puffer' ? p.s : '#A9A9A6', 1.8));
+  },
+  coat: function (i, p) {
+    var h = i.kind === 'long' ? 334 : 286, half = P('M66 71Q50 74 46 93L30 212L54 218L71 126Z', p.f, p.s);
+    var body = P('M84 58L62 71Q62 160 54 ' + h + 'Q74 ' + (h + 6) + ' 91 ' + (h + 2) + 'L92 170L84 58Z', p.f, p.s) + P('M84 58L74 66L68 116L80 122L76 130L92 172Z', p.d, p.s, 1.3) + P('M62 214L80 218V226L61 222', 0, p.s, 1.3);
+    return mir(half) + mir(body) + dot(88, 190, 2.6, p.s) + dot(87.5, 214, 2.6, p.s);
+  },
+  shoes: function (i, p) { /* نمای روبه‌رو روی آدمک */
+    var sole = i.kind === 'sneaker' ? '#F1EFEA' : mix(p.c, '#000000', .5);
+    var o = P('M67 390H91L94 408Q95 419 80 419Q64 419 64 408Z', p.f, p.s) + P('M64 412Q79 421 94 412L93 419Q79 424 65 419Z', sole, p.s, 1);
+    if (i.kind === 'boot') o = P('M67 368H91V394H67Z', p.f, p.s) + o;
+    o += i.kind === 'loafer' ? P('M69 401H90', 0, p.s, 3) : P('M75 397H86M74 402H87', 0, i.kind === 'sneaker' ? '#F1EFEA' : p.s, 1.7);
+    return mir(o);
+  }
+};
+function shoeSide(i, p) {
+  var sn = i.kind === 'sneaker', sole = sn ? '#F1EFEA' : mix(p.c, '#000000', .5), o = '';
+  if (i.kind === 'boot') o += P('M14 6H50L52 36Q62 44 84 47Q108 50 108 62H12Q10 40 14 6Z', p.f, p.s) + P('M50 14L42 16M51 23L43 26M52 32L45 36', 0, p.s, 2);
+  else o += P('M12 30Q20 36 30 32L44 24Q54 38 78 43Q108 48 108 62H12Q9 46 12 30Z', p.f, p.s) + (i.kind === 'loafer' ? P('M46 27Q40 40 52 50Q64 52 74 43', 0, p.s, 1.6) + P('M50 40L66 41', 0, p.s, 4) : P('M48 28L40 36M54 33L46 42M61 37L54 46', 0, sn ? '#F1EFEA' : p.s, 2.4));
+  return o + (sn ? P('M9 60H110Q112 71 104 71H14Q8 71 9 60Z', sole, p.s, 1.3) : P('M10 61H109V67H40L36 72H11Z', sole, p.s, 1.2));
+}
+function drawPart(i, part, fig) {
+  var p = pal(i), o;
+  if (i.cat === 'suit') o = part === 'p' ? DRAW.pants({kind: 'formal'}, p) : part === 'j' ? DRAW.jk(i, p) : DRAW.pants({kind: 'formal'}, p) + DRAW.jk(i, p);
+  else o = DRAW[i.cat === 'blazer' ? 'jk' : i.cat](i, p, fig);
+  return p.defs + o;
+}
+var VB = {shirt: '30 56 140 184', pants: '54 198 92 202', suit: '26 54 148 346', blazer: '26 54 148 204', cardigan: '28 54 144 186', pullover: '28 44 144 196', jacket: '22 44 156 200', coat: '22 50 156 294'};
+function thumb(i, part) {
+  if (i.cat === 'shoes') { var p = pal(i); return '<svg viewBox="4 0 112 78" aria-hidden="true">' + p.defs + shoeSide(i, p) + '</svg>'; }
+  return '<svg viewBox="' + (part === 'p' ? VB.pants : part === 'j' ? VB.blazer : VB[i.cat]) + '" aria-hidden="true">' + drawPart(i, part || '', false) + '</svg>';
+}
+var BODY = (function () { var c = '#CFC5B6', s = '#B7AB99'; return P('M92 48V68L68 78Q62 120 69 205L66 246L70 396H90L99 264H101L110 396H130L134 246L131 205Q138 120 132 78L108 68V48Z', c, s, 1.2) + mir(P('M68 77Q57 82 55 96L41 206Q36 224 44 226Q51 226 53 210L69 122Z', c, s, 1.2)) + '<ellipse cx="100" cy="32" rx="17" ry="22" fill="' + c + '" stroke="' + s + '" stroke-width="1.2"/>'; })();
+/* p: ست، anim: {slot: کلاس} */
+function figure(p, anim, tappable) {
+  var top = rit(p.top), tuck = top && top.kind === 'classic', ord = ['shoes'].concat(tuck ? ['top','bottom'] : ['bottom','top'], ['mid','outer']), n = 0;
+  var o = '<svg class="fig" viewBox="14 4 172 424" role="img" aria-label="' + esc(SK.map(function (k) { return refName(p[k]); }).filter(Boolean).join('، ') || 'آدمک بدون لباس') + '">' + BODY;
+  ord.forEach(function (k) {
+    var i = rit(p[k]); if (!i) return;
+    var a = anim && (anim[k] || anim.all); n++;
+    o += '<g class="pc' + (a ? ' ' + a : '') + '" style="--d:' + n * 90 + 'ms"' + (tappable ? ' data-a="slot" data-k="' + k + '"' : '') + '>' + drawPart(i, rpart(p[k]), true) + '</g>';
+  });
+  return o + '</svg>';
+}
+
+/* ═══════════ هماهنگی رنگ ═══════════
+   قاعده‌های سادهٔ ترکیب رنگ روی فضای Lab؛ راهنماست، نه حکم. */
+function hdiff(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+function judge(p) {
+  var ps = SK.filter(function (k) { return rit(p[k]); }).map(function (k) { return {k: k, i: rit(p[k]), ref: p[k]}; });
+  if (ps.length < 2) return null;
+  var g = {}, s = 50, why = []; ps.forEach(function (x) { g[x.k] = x.i; });
+  function add(n, t) { s += n; why.push([n, t]); }
+  var acc = [], seen = {};
+  ps.forEach(function (x) { if (!seen[x.i.id] && !neutral(x.i.c1)) acc.push(lab(x.i.c1)); seen[x.i.id] = 1; });
+  if (!acc.length) add(14, 'همهٔ رنگ‌ها خنثی‌اند و راحت کنار هم می‌نشینند');
+  else if (acc.length === 1) add(20, 'یک رنگ شاخص در کنار رنگ‌های خنثی');
+  else {
+    var mx = 0; acc.forEach(function (a, n) { acc.slice(n + 1).forEach(function (b) { mx = Math.max(mx, hdiff(a.h, b.h)); }); });
+    if (mx < 38) add(12, 'رنگ‌ها از یک خانواده‌اند');
+    else if (acc.length === 2 && mx > 145) add(8, 'دو رنگ مکمل؛ ترکیبی جسورانه');
+    else if (acc.length === 2) add(-12, 'دو رنگ شاخص که با هم رقابت می‌کنند');
+    else add(-24, 'چند رنگ شاخص کنار هم؛ شلوغ می‌شود');
+  }
+  if (g.top && g.bottom) {
+    var d = Math.abs(lab(g.top.c1).L - lab(g.bottom.c1).L);
+    if (d > 30) add(8, 'تضاد خوب پیراهن و شلوار'); else if (d < 10 && !(g.mid && g.mid.id === g.bottom.id)) add(-9, 'روشنی پیراهن و شلوار خیلی نزدیک است');
+  }
+  if (g.mid && g.bottom && g.mid.id === g.bottom.id) add(8, 'کت و شلوار از یک دست‌اند');
+  else if (g.mid && (g.mid.cat === 'suit' || g.mid.cat === 'blazer') && g.bottom && g.bottom.cat !== 'suit') {
+    var a = lab(g.mid.c1), b = lab(g.bottom.c1), dd = Math.hypot(a.L - b.L, a.a - b.a, a.b - b.b);
+    if (dd > 3 && dd < 14) add(-10, 'رنگ کت و شلوار نزدیک است ولی یکی نیست');
+  }
+  if (g.mid && g.mid.cat === 'suit' && g.bottom && g.bottom.cat === 'suit' && g.mid.id !== g.bottom.id) add(-14, 'کت و شلوار از دو دست متفاوت‌اند');
+  var pt = ps.filter(function (x) { return x.i.pat !== 'solid'; }).map(function (x) { return x.i.id; }).filter(function (x, n, a) { return a.indexOf(x) === n; }).length;
+  if (pt === 1) add(3, 'یک لباس طرح‌دار، بقیه ساده'); else if (pt > 1) add(-6 * pt, fa(pt) + ' لباس طرح‌دار با هم');
+  if (g.shoes) {
+    var sh = lab(g.shoes.c1), brown = sh.h > 40 && sh.h < 90 && sh.C > 12 && sh.L < 62, bt = g.bottom && lab(g.bottom.c1);
+    if (g.shoes.kind === 'sneaker' && (g.bottom && g.bottom.cat === 'suit')) add(-9, 'کتانی با کت‌وشلوار غیررسمی می‌شود');
+    if (brown && bt && bt.h > 235 && bt.h < 305 && bt.C > 6) add(5, 'کفش قهوه‌ای با شلوار آبی یا سرمه‌ای خوب می‌نشیند');
+    if (sh.L < 18 && bt && bt.h > 40 && bt.h < 95 && bt.C > 14) add(-6, 'کفش مشکی کنار شلوار قهوه‌ای یا کرم کمی سنگین است');
+  }
+  var oc = setOcc(p); if (!oc.length) add(-14, 'از نظر موقعیت با هم جور نیستند');
+  why.sort(function (a, b) { return Math.abs(b[0]) - Math.abs(a[0]); });
+  return {s: clamp(Math.round(s), 15, 99), why: why};
+}
+function setOcc(p) { var ids = setIds(p); return Object.keys(OCC).filter(function (o) { return ids.length && ids.every(function (id) { return item(id).occ.indexOf(o) >= 0; }); }); }
+
+/* ═══════════ پیشنهاد ست ═══════════ */
+function refsFor(k, all) {
+  var r = [];
+  DB.items.forEach(function (i) {
+    if (!all && !ok(i)) return;
+    if (i.cat === 'suit') { if (k === 'mid') r.push(i.id + ':j'); if (k === 'bottom') r.push(i.id + ':p'); }
+    else if (CATS[i.cat].slot === k) r.push(i.id);
+  });
+  return r;
+}
+function suggest(o) { /* {occ, fix:{slot:ref}} → لیست مرتب ست‌ها */
+  var fix = o.fix || {}, s = seasonNow(), td = dayN(today()), L = {};
+  SK.forEach(function (k) {
+    if (fix[k]) { L[k] = [fix[k]]; return; }
+    var r = refsFor(k).filter(function (x) { return !o.occ || rit(x).occ.indexOf(o.occ) >= 0; });
+    r = shuffle(r).sort(function (a, b) { return (rit(a).last || '') < (rit(b).last || '') ? -1 : 1; });
+    L[k] = r.slice(0, 16);
+    if (k === 'mid') { if (s === 1 && o.occ !== 'formal') L[k] = []; L[k] = L[k].concat([null]); }
+    if (k === 'outer') { if (s === 0 || s === 1) L[k] = []; if (s === 2 || !L[k].length) L[k] = L[k].concat([null]); }
+  });
+  if (!L.top.length || !L.bottom.length || !L.shoes.length) return [];
+  var recent = {}, lastD = {};
+  DB.wears.forEach(function (w) { var n = td - dayN(w.date); if (n < DB.cfg.noRepeat) recent[w.p.top + '|' + w.p.bottom + '|' + w.p.mid] = 1; if (n === 1 && w.p.top) lastD[rid(w.p.top)] = 1; });
+  var tot = SK.reduce(function (a, k) { return a * L[k].length; }, 1), N = Math.min(tot, 5000), res = [];
+  for (var n = 0; n < N; n++) {
+    var p = {}, x = n;
+    SK.forEach(function (k) { var a = L[k]; if (tot <= 5000) { p[k] = a[x % a.length]; x = Math.floor(x / a.length); } else p[k] = a[Math.floor(Math.random() * a.length)]; });
+    if (recent[p.top + '|' + p.bottom + '|' + p.mid]) continue;
+    var j = judge(p); if (!j) continue;
+    var m = rit(p.mid), b = rit(p.bottom), r = j.s;
+    if (o.occ === 'formal' || o.occ === 'office') { if (m && (m.cat === 'suit' || m.cat === 'blazer')) r += o.occ === 'formal' ? 14 : 6; else if (o.occ === 'formal') r -= 14; if (rit(p.shoes).kind === 'sneaker') r -= 10; }
+    if (s === 3 && !m) r -= 9; if (s === 2 && !m && !p.outer) r -= 5;
+    if (m && m.cat === 'suit' && b.id !== m.id) r -= 7; if (b.cat === 'suit' && (!m || m.id !== b.id)) r -= 9;
+    if (lastD[rid(p.top)]) r -= 14;
+    SK.forEach(function (k) { var i = rit(p[k]); if (i) r += Math.min(4, (i.last ? td - dayN(i.last) : 30) / 10); });
+    res.push({p: p, r: r + Math.random() * 3, j: j});
+  }
+  res.sort(function (a, b) { return b.r - a.r; });
+  var out = [], used = {};
+  while (out.length < 12 && res.length) { /* تنوع: تکرار پیراهن یا شلوارِ قبلی جریمه می‌شود */
+    var bi = 0, bv = -1e9; res.slice(0, 400).forEach(function (c, n) { var v = c.r - 9 * (used[c.p.top] || 0) - 7 * (used[c.p.bottom] || 0) - 4 * (used[c.p.mid] || 0); if (v > bv) { bv = v; bi = n; } });
+    var c = res.splice(bi, 1)[0]; out.push(c); ['top','bottom','mid'].forEach(function (k) { if (c.p[k]) used[c.p[k]] = (used[c.p[k]] || 0) + 1; });
+  }
+  return out;
+}
+
+/* ═══════════ پوشیدن و شستن ═══════════ */
+function wear(p) {
+  var d = today(), cnt = [], fin = []; p = live(p);
+  setIds(p).forEach(function (id) {
+    if (DB.wears.some(function (w) { return w.date === d && w.cnt.some(function (c) { return c.id === id; }); })) return; /* هر لباس روزی یک بار شمرده می‌شود */
+    var i = item(id); cnt.push({id: id, last: i.last}); i.worn++; i.total++; i.last = d; if (due(i)) fin.push(iname(i));
+  });
+  var w = {id: uid(), date: d, at: Date.now(), p: p, cnt: cnt}; DB.wears.push(w);
+  if (DB.wears.length > 1500) DB.wears = DB.wears.slice(-1500);
+  sug = null; save(); render();
+  toast(fin.length ? 'ثبت شد. وقت شستن رسید: ' + fin.join('، ') : 'ثبت شد', 'برگردان', function () { unwear(w.id); });
+}
+function unwear(id) {
+  var w = DB.wears.find(function (x) { return x.id === id; }); if (!w) return;
+  w.cnt.forEach(function (c) { var i = item(c.id); if (!i) return; if (i.washed < w.at) i.worn = Math.max(0, i.worn - 1); i.total = Math.max(0, i.total - 1); if (i.last === w.date) i.last = c.last; });
+  DB.wears = DB.wears.filter(function (x) { return x !== w; }); sug = null; save(); render(); toast('برگردانده شد');
+}
+
+/* ═══════════ آیکون‌ها ═══════════ */
+function ic(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+var IC = {
+  today: ic('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'),
+  closet: ic('<rect x="4" y="3" width="16" height="17" rx="2"/><path d="M12 3v17M9.5 11v2M14.5 11v2M7 20v1.5M17 20v1.5"/>'),
+  build: ic('<path d="M10.5 6a1.8 1.8 0 1 1 2.6 1.6c-.7.4-1.1.9-1.1 1.7L3.6 16c-1 .8-.5 2 .6 2h15.6c1.1 0 1.6-1.2.6-2L12 9.300"/>'),
+  wash: ic('<rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="13.500" r="4.500"/><path d="M8 13.500c1.500-1.300 2.700 1.200 4 0s2.700 1.200 4 0M7.500 6.500h.01M11 6.500h2"/>'),
+  set: ic('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+  l: ic('<path d="M14.500 5l-7 7 7 7"/>'), r: ic('<path d="M9.500 5l7 7-7 7"/>'), x: ic('<path d="M6 6l12 12M18 6L6 18"/>'), plus: ic('<path d="M12 5v14M5 12h14"/>'),
+  lock: ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), dice: ic('<path d="M4 7h3.500c5 0 4 10 9 10H20M4 17h3.500c1.700 0 2.700-1.100 3.500-2.700M13.500 9.700c.8-1.600 1.800-2.700 3-2.700H20M17.500 4.500L20 7l-2.500 2.500M17.500 14.500L20 17l-2.500 2.500"/>')
+};
+
+/* ═══════════ وضعیت صفحه ═══════════ */
+var tab = 'today', sug = null, sugI = 0, anim = {all: 'drop'};
+var F = {cat: '', use: 'all'};                 /* فیلتر کمد */
+var B = {p: normSet({}), slot: 'top', lock: {}, all: false, view: 'make', id: null};
+var TABS = [['today','امروز'],['closet','کمد'],['build','ست‌ساز'],['wash','شست‌وشو'],['set','تنظیمات']];
+
+function toast(t, act, fn) {
+  var e = $('toast'), b = e.querySelector('button'); e.querySelector('span').textContent = t;
+  b.hidden = !act; b.textContent = act || ''; b.onclick = function () { e.classList.remove('on'); if (fn) fn(); };
+  e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, act ? 6000 : 3200);
+}
+function chip(a, v, label, on) { return '<button type="button" class="chip" data-a="' + a + '" data-v="' + v + '" aria-pressed="' + !!on + '">' + label + '</button>'; }
+function btn(a, label, cls, v) { return '<button type="button" class="btn ' + (cls || '') + '" data-a="' + a + '"' + (v != null ? ' data-v="' + v + '"' : '') + '>' + label + '</button>'; }
+function tags(i) { return why(i).map(function (w) { return '<span class="tag ' + w[0] + '">' + w[1] + '</span>'; }).join(' '); }
+function pips(i) {
+  if (!i.max) return '';
+  if (i.max > 10) return '<span class="mut">' + fa(i.worn) + ' از ' + fa(i.max) + ' بار</span>';
+  var o = ''; for (var n = 0; n < i.max; n++) o += '<i class="' + (n < i.worn ? 'on' : '') + '"></i>';
+  return '<span class="pips" role="img" aria-label="' + fa(i.worn) + ' بار از ' + fa(i.max) + ' بار پوشیده شده">' + o + '</span>';
+}
+function scoreBox(p) {
+  var j = judge(p); if (!j) return '<p class="mut" style="margin-top:10px">با دو لباس یا بیشتر، هماهنگی رنگ را می‌سنجم.</p>';
+  return '<div class="score card"><div class="n">' + fa(j.s) + '<small>هماهنگی</small><div class="bar"><i style="width:' + j.s + '%"></i></div></div><ul>' + j.why.slice(0, 3).map(function (w) { return '<li class="' + (w[0] < 0 ? 'neg' : '') + '">' + w[1] + '</li>'; }).join('') + '</ul></div>';
+}
+function warnOut(p) { /* لباس‌های ست که الان خارج از لیست‌اند */
+  var l = setIds(p).map(item).filter(function (i) { return !ok(i); });
+  return l.length ? '<p class="note" style="margin-top:10px">' + l.map(function (i) { return esc(iname(i)) + ': ' + why(i).map(function (w) { return w[1]; }).join('، '); }).join('<br>') + '</p>' : '';
+}
+function names(p) { return SK.map(function (k) { return esc(refName(p[k])); }).filter(Boolean).join(' · '); }
+
+/* ═══════════ امروز ═══════════ */
+function occList() { return '<div class="chips scroll" role="group" aria-label="موقعیت">' + Object.keys(OCC).map(function (k) { return chip('occ', k, OCC[k], DB.cfg.occ === k); }).join('') + '</div>'; }
+function emptyCloset() {
+  return '<div class="empty card"><svg viewBox="20 10 160 100"><use href="#gH"/></svg><h2 style="font-size:19px;margin-bottom:6px">کمدت هنوز خالی است</h2><p class="mut">یک پیراهن، یک شلوار و یک کفش ثبت کن تا اولین ست را بچینم. می‌توانی اول با لباس‌های نمونه امتحان کنی و بعد همه را یک‌جا پاک کنی.</p><div class="row">' + btn('add', IC.plus + 'افزودن لباس') + btn('samples', 'لباس‌های نمونه', 'sec') + '</div></div>';
+}
+function missing(occ) {
+  var m = ['top','bottom','shoes'].filter(function (k) { return !refsFor(k).some(function (r) { return rit(r).occ.indexOf(occ) >= 0; }); });
+  if (!m.length) return 'همهٔ ترکیب‌های ممکن را در ' + fa(DB.cfg.noRepeat) + ' روز اخیر پوشیده‌ای. تعداد روزها را از تنظیمات کم کن یا موقعیت دیگری را انتخاب کن.';
+  return 'برای موقعیت «' + OCC[occ] + '» این‌ها در دسترس نیست: ' + m.map(function (k) { return SLOTS[k]; }).join('، ') + '. شاید در شست‌وشو یا خارج از فصل باشد، یا این موقعیت برایش انتخاب نشده باشد.';
+}
+function vToday() {
+  if (!DB.items.length) return emptyCloset();
+  var h = '', t = DB.trip, d = today(), occ = DB.cfg.occ;
+  if (t) h += '<div class="note" style="margin-bottom:14px">' + (tripOn(d) ? '<b>حالت سفر' + (t.name ? '؛ ' + esc(t.name) : '') + '</b> تا ' + jfmt(t.to, true) + '، لباس‌های ' + SEASONS[t.se] + ' فعال‌اند.' : 'سفر' + (t.name ? ' ' + esc(t.name) : '') + ' از ' + jfmt(t.from, true) + ' شروع می‌شود.') + ' <button type="button" class="link" data-a="trip">ویرایش</button></div>';
+  h += occList();
+  if (!sug) { sug = suggest({occ: occ}); sugI = 0; }
+  if (!sug.length) h += '<div class="card" style="margin-top:12px"><b>ستی برای امروز پیدا نشد</b><p class="mut" style="margin:4px 0 12px">' + missing(occ) + '</p><div class="row">' + btn('tab', 'دیدن کمد', 'sec sm', 'closet') + btn('add', 'افزودن لباس', 'sm') + '</div></div>';
+  else {
+    var p = sug[sugI].p;
+    h += '<div class="stage" data-swipe="sug" style="margin-top:12px">' + figure(p, anim) + (sug.length > 1 ? '<button type="button" class="arrow prv" data-a="sug" data-v="-1" aria-label="ست قبلی">' + IC.r + '</button><button type="button" class="arrow nx" data-a="sug" data-v="1" aria-label="ست بعدی">' + IC.l + '</button>' : '') + '</div>' +
+      '<p class="mut" style="text-align:center;margin-top:8px">' + names(p) + '</p>' + scoreBox(p) +
+      '<div class="row" style="margin-top:12px">' + btn('wearSug', 'امروز پوشیدم') + btn('editSug', 'تغییر در ست‌ساز', 'sec') + '</div>';
+  }
+  var w = DB.wears.filter(function (x) { return x.date === d; });
+  if (w.length) h += '<h2 class="hs">امروز پوشیدی</h2>' + w.map(function (x) { return '<div class="card li"><div class="grow">' + (names(x.p) || 'لباس حذف‌شده') + '</div>' + btn('unwear', 'برگردان', 'sec sm', x.id) + '</div>'; }).join('');
+  var last = DB.items.filter(function (i) { return ok(i) && i.max > 1 && i.max - i.worn === 1; });
+  if (last.length) h += '<h2 class="hs">یک بار دیگر تا شستن</h2><div class="strip">' + last.map(function (i) { return mini(i.id, 'item'); }).join('') + '</div>';
+  var fg = DB.items.filter(function (i) { return ok(i) && dayN(d) - dayN(i.last || i.made) >= DB.cfg.forgot; });
+  if (fg.length) h += '<h2 class="hs">فراموش‌شده‌ها <small>' + fa(DB.cfg.forgot) + ' روز است نپوشیده‌ای</small></h2><div class="strip">' + fg.slice(0, 20).map(function (i) { return mini(i.id, 'with'); }).join('') + '</div>';
+  if (!t) h += '<div style="margin-top:22px">' + btn('trip', 'سفر در پیش داری؟ حالت سفر را تنظیم کن', 'sec block') + '</div>';
+  return h;
+}
+function mini(ref, a, on) { var i = rit(ref); return '<button type="button" data-a="' + a + '" data-v="' + ref + '" aria-pressed="' + !!on + '" aria-label="' + esc(refName(ref)) + '"><span class="' + (ok(i) ? '' : 'out') + '">' + thumb(i, rpart(ref)) + '</span><span class="clip">' + esc(i.name || colorName(i.c1)) + '</span></button>'; }
+
+/* ═══════════ کمد ═══════════ */
+function vCloset() {
+  if (!DB.items.length) return emptyCloset();
+  var h = '<h2 class="hs">' + fa(DB.items.length) + ' لباس <small>' + fa(DB.items.filter(ok).length) + ' تا الان قابل استفاده</small></h2><div class="cats">';
+  Object.keys(CATS).forEach(function (k) {
+    var l = DB.items.filter(function (i) { return i.cat === k; }); if (!l.length && F.cat !== k) return;
+    h += '<button type="button" data-a="fcat" data-v="' + k + '" aria-pressed="' + (F.cat === k) + '"><b>' + fa(l.length) + '</b>' + CATS[k].t + '<small>' + fa(l.filter(ok).length) + ' آماده</small></button>';
+  });
+  h += '</div><div style="margin:12px 0">' + btn('stats', 'آمار کامل: رنگ‌ها، فصل‌ها، پرمصرف‌ها', 'sec sm block') + '</div>';
+  h += '<div class="seg" role="group" aria-label="نمایش">' + [['all','همه'],['on','قابل استفاده'],['off','خارج از لیست']].map(function (x) { return '<button type="button" data-a="fuse" data-v="' + x[0] + '" aria-pressed="' + (F.use === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  var l = DB.items.filter(function (i) { return (!F.cat || i.cat === F.cat) && (F.use === 'all' || ok(i) === (F.use === 'on')); });
+  var co = Object.keys(CATS); l.sort(function (a, b) { return co.indexOf(a.cat) - co.indexOf(b.cat) || lab(b.c1).L - lab(a.c1).L; });
+  h += l.length ? '<div class="grid" style="margin-top:12px">' + l.map(function (i) { return '<button type="button" class="tile' + (ok(i) ? '' : ' off') + '" data-a="item" data-v="' + i.id + '">' + thumb(i) + '<b>' + esc(iname(i)) + '</b>' + (ok(i) ? pips(i) : '<span>' + tags(i) + '</span>') + '</button>'; }).join('') + '</div>' : '<p class="mut" style="text-align:center;padding:30px 0">با این فیلتر لباسی نیست.</p>';
+  return h + '<div class="fab">' + btn('add', IC.plus + 'افزودن ' + (F.cat ? CATS[F.cat].t : 'لباس'), 'cop') + '</div>';
+}
+
+/* ═══════════ ست‌ساز ═══════════ */
+function stripRefs(k) {
+  var r = refsFor(k, B.all); if (B.p[k] && rit(B.p[k]) && r.indexOf(B.p[k]) < 0) r.unshift(B.p[k]);
+  r.sort(function (a, b) { return lab(rit(b).c1).L - lab(rit(a).c1).L; });
+  return r;
+}
+function vBuild() {
+  if (!DB.items.length) return emptyCloset();
+  var h = '<div class="seg" role="group" style="margin-bottom:12px">' + [['make','چیدن ست'],['mine','ست‌های من (' + fa(DB.outfits.length) + ')']].map(function (x) { return '<button type="button" data-a="bview" data-v="' + x[0] + '" aria-pressed="' + (B.view === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  if (B.view === 'mine') return h + (DB.outfits.length ? '<div class="grid">' + DB.outfits.map(function (o) {
+    var p = live(o.p), j = judge(p), n = setIds(p).filter(function (id) { return !ok(item(id)); }).length, lost = SK.some(function (k) { return o.p[k] && !p[k]; });
+    return '<div class="oc"><button type="button" data-a="openSet" data-v="' + o.id + '" style="width:100%">' + figure(p).replace('class="fig"', '') + '<b>' + esc(o.name || 'ست بی‌نام') + '</b></button><div class="mut">' + (j ? 'هماهنگی ' + fa(j.s) : '') + '</div>' + (n || lost ? '<span class="tag w">' + (lost ? 'یک قطعه حذف شده' : fa(n) + ' قطعه خارج از لیست') + '</span>' : '<span class="tag">آماده</span>') + '<div class="x">' + btn('wearSet', 'پوشیدم', 'sm', o.id) + '</div></div>';
+  }).join('') + '</div>' : '<div class="empty card"><p class="mut">هنوز ستی ذخیره نکرده‌ای. یکی بچین و «ذخیره» را بزن.</p>' + btn('bview', 'چیدن اولین ست', '', 'make') + '</div>');
+  B.p = live(B.p);
+  var k = B.slot, r = stripRefs(k), any = setIds(B.p).length;
+  h += '<div class="stage" data-swipe="piece">' + figure(B.p, anim, true) + '<button type="button" class="arrow prv" data-a="piece" data-v="-1" aria-label="' + SLOTS[k] + ' قبلی">' + IC.r + '</button><button type="button" class="arrow nx" data-a="piece" data-v="1" aria-label="' + SLOTS[k] + ' بعدی">' + IC.l + '</button></div>';
+  h += '<div class="slots" role="group" aria-label="کدام قطعه عوض شود">' + SK.map(function (s) { var i = rit(B.p[s]); return '<button type="button" data-a="slot" data-k="' + s + '" aria-pressed="' + (s === k) + '">' + (B.lock[s] ? '<span class="lk">' + IC.lock + '</span>' : '') + (i ? thumb(i, rpart(B.p[s])) : '<span class="mut" style="padding-top:10px">خالی</span>') + '<span>' + SLOTS[s] + '</span></button>'; }).join('') + '</div>';
+  h += '<div class="hs" style="margin:14px 0 4px;font-size:16px"><span>' + SLOT_LONG[k] + '</span>' + (B.p[k] ? '<button type="button" class="link" data-a="lock" aria-pressed="' + !!B.lock[k] + '">' + (B.lock[k] ? 'رها کن' : 'همین بماند') + '</button>' : '') + '</div>';
+  h += r.length ? '<div class="strip" id="strip"><button type="button" data-a="pick" data-v="" aria-pressed="' + !B.p[k] + '"><span class="mut" style="margin:auto">هیچ‌کدام</span></button>' + r.map(function (x) { return mini(x, 'pick', x === B.p[k]); }).join('') + '</div>' : '<p class="mut">در این بخش لباس آماده‌ای نیست. گزینهٔ زیر را روشن کن یا لباس اضافه کن.</p>';
+  h += '<button type="button" class="tog" role="switch" aria-checked="' + B.all + '" data-a="ball"><span>لباس‌های خارج از لیست هم نشان داده شوند</span><i></i></button>';
+  h += btn('complete', IC.dice + (any ? 'بقیه را تو بچین' : 'یک ست بچین'), 'cop block');
+  h += warnOut(B.p) + scoreBox(B.p);
+  if (any) { var oc = setOcc(B.p); if (oc.length) h += '<p class="mut" style="margin-top:8px">مناسب برای: ' + oc.map(function (o) { return OCC[o]; }).join('، ') + '</p>';
+    h += '<div class="row" style="margin-top:12px">' + btn('wearB', 'امروز پوشیدم') + btn('saveSet', B.id ? 'ذخیرهٔ تغییرات' : 'ذخیرهٔ ست', 'sec') + '</div><div class="row" style="margin-top:10px">' + btn('clearB', 'شروع از نو', 'sec sm') + (B.id ? btn('delSet', 'حذف این ست', 'bad sm') : '') + '</div>'; }
+  return h;
+}
+function setPiece(k, ref, dir) {
+  var i = rit(ref); B.p[k] = ref; anim = {}; anim[k] = dir > 0 ? 'in-l' : dir < 0 ? 'in-r' : 'drop';
+  if (i && i.cat === 'suit') { var o = k === 'mid' ? 'bottom' : 'mid'; if (!B.lock[o] && (k === 'mid' || !B.p[o])) { B.p[o] = i.id + (o === 'mid' ? ':j' : ':p'); anim[o] = anim[k]; } } /* کت‌وشلوار جفت می‌آید؛ بعد می‌شود جدا کرد */
+}
+function step(n) { var k = B.slot, r = stripRefs(k); if (k === 'mid' || k === 'outer') r = [null].concat(r); if (!r.length) return toast('در این بخش لباس آماده‌ای نیست'); var x = r.indexOf(B.p[k]); setPiece(k, r[x < 0 ? (n > 0 ? 0 : r.length - 1) : (x + n + r.length) % r.length], n); render(); }
+
+/* ═══════════ شست‌وشو ═══════════ */
+function vWash() {
+  var dn = DB.items.filter(function (i) { return i.st === 'ok' && due(i); }), aw = DB.items.filter(function (i) { return i.st !== 'ok'; });
+  function row(i, sub, b) { return '<div class="card"><div class="li"><button type="button" class="th" data-a="item" data-v="' + i.id + '" aria-label="جزئیات ' + esc(iname(i)) + '">' + thumb(i) + '</button><div class="grow"><b>' + esc(iname(i)) + '</b><div class="mut">' + sub + '</div></div></div><div class="row" style="margin-top:10px">' + b + '</div></div>'; }
+  var h = '<h2 class="hs">وقت شستن <small>' + fa(dn.length) + ' لباس</small></h2>';
+  h += dn.length ? dn.map(function (i) { return row(i, fa(i.worn) + ' بار پوشیده شده · ' + (i.care === 'dry' ? 'خشک‌شویی' : 'شست‌وشوی خانگی'), btn('clean', 'شسته شد', 'sm', i.id) + btn('away', i.care === 'dry' ? 'رفت خشک‌شویی' : 'در حال شستن', 'sec sm', i.id) + btn('once', 'یک بار دیگر', 'sec sm', i.id)); }).join('') : '<div class="card mut">فعلاً چیزی برای شستن نیست. هر بار «امروز پوشیدم» را بزنی، شمارش جلو می‌رود.</div>';
+  if (aw.length) h += '<h2 class="hs">بیرون از کمد</h2>' + aw.map(function (i) { return row(i, i.st === 'wash' ? 'در حال شستن' : i.st === 'dry' ? 'در خشک‌شویی' : 'نیاز به تعمیر', i.st === 'repair' ? btn('fixed', 'تعمیر شد', 'sm', i.id) : btn('clean', 'تمیز است و برگشت', 'sm', i.id)); }).join('');
+  var nx = DB.items.filter(function (i) { return i.st === 'ok' && i.max > 0 && !due(i) && i.worn > 0; }).sort(function (a, b) { return (a.max - a.worn) - (b.max - b.worn); });
+  if (nx.length) h += '<h2 class="hs">در راه</h2><div class="card">' + nx.map(function (i) { return '<div class="kv"><span>' + esc(iname(i)) + '</span><b>' + fa(i.max - i.worn) + ' بار مانده</b></div>'; }).join('') + '</div>';
+  return h;
+}
+
+/* ═══════════ تنظیمات ═══════════ */
+function vSet() {
+  var c = DB.cfg, a = autoSeason(today()), smp = DB.items.some(function (i) { return i.sample; });
+  return '<h2 class="hs">فصل</h2><div class="card"><p class="mut" style="margin-bottom:10px">خودکار یعنی از تاریخ شمسی گوشی. اگر هوای محل زندگی‌ات با تقویم جور نیست، فصل را خودت انتخاب کن.</p><div class="chips">' + chip('season', 'auto', 'خودکار (' + SEASONS[a] + ')', c.season === 'auto') + SEASONS.map(function (s, n) { return chip('season', n, s, c.season === n); }).join('') + '</div></div>' +
+    '<div class="card">' + (DB.trip ? '<b>سفر' + (DB.trip.name ? ' ' + esc(DB.trip.name) : '') + '</b><p class="mut">' + jfmt(DB.trip.from, true) + ' تا ' + jfmt(DB.trip.to, true) + ' · ' + SEASONS[DB.trip.se] + '</p>' : '<b>حالت سفر</b><p class="mut">چند روز به شهری با هوای متفاوت می‌روی؟ لباس‌های آن فصل موقتاً فعال می‌شوند.</p>') + '<div style="margin-top:10px">' + btn('trip', DB.trip ? 'ویرایش سفر' : 'تنظیم سفر', 'sec sm block') + '</div></div>' +
+    '<h2 class="hs">پیشنهادها</h2><div class="card"><div class="f"><span class="lb">تا چند روز ست تکراری پیشنهاد نشود؟</span>' + stepper('noRepeat', c.noRepeat, 'روز') + '</div><div class="f" style="margin:0"><span class="lb">بعد از چند روز نپوشیدن، «فراموش‌شده» حساب شود؟</span>' + stepper('forgot', c.forgot, 'روز') + '</div></div>' +
+    '<h2 class="hs">پشتیبان</h2><div class="card"><p class="mut" style="margin-bottom:10px">همه‌چیز فقط روی همین گوشی است. اگر اپ را از صفحهٔ هوم پاک کنی، داده‌ها هم پاک می‌شوند؛ هر چند وقت یک بار فایل پشتیبان بگیر.</p><div class="row">' + btn('bkSave', 'ذخیرهٔ پشتیبان', 'sm') + btn('bkLoad', 'بازیابی', 'sec sm') + '</div></div>' +
+    (smp ? '<div style="margin-top:10px">' + btn('unsample', 'پاک کردن لباس‌های نمونه', 'bad block') + '</div>' : '') +
+    '<h2 class="hs">درباره اپلیکیشن</h2><div class="card"><p style="margin-bottom:10px">Closeen کمد دیجیتال شخصی است: آمار لباس‌ها، ساختن ست، پیشنهاد بر اساس رنگ و فصل، و یادآوری وقت شستن. امتیاز هماهنگی از چند قاعدهٔ سادهٔ ترکیب رنگ حساب می‌شود و فقط راهنماست؛ سلیقهٔ خودت مقدم است.</p><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><svg viewBox="0 -470 1415 690" style="width:64px;flex:none" role="img" aria-label="سین"><use href="#gW" fill="#94502B"/></svg><p class="mut">«سین» در زبان پهلوی به معنای پرندهٔ شکاری بزرگ است.</p></div><div class="kv"><span>نسخه</span><b>' + fa(CURRENT_VERSION) + '</b></div>' + btn('chk', 'بررسی به‌روزرسانی', 'sec sm block') + '</div>';
+}
+function stepper(k, v, unit, zero) { return '<div class="step"><button type="button" data-a="stp" data-k="' + k + '" data-v="1" aria-label="بیشتر">+</button><output>' + (v === 0 && zero ? zero : fa(v) + ' ' + unit) + '</output><button type="button" data-a="stp" data-k="' + k + '" data-v="-1" aria-label="کمتر">−</button></div>'; }
+
+/* ═══════════ برگه‌ها ═══════════ */
+var ST = []; /* پشتهٔ برگه‌ها: {t, body(), foot(), d} */
+function open(s) { s.back = document.activeElement; ST.push(s); var e = document.createElement('div'); e.className = 'ovl'; e.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="hd"><h2></h2><button type="button" data-a="close" aria-label="بستن">' + IC.x + '</button></div><div class="bd"></div><div class="ft"></div></div>'; $('sheets').appendChild(e); s.el = e; draw(); e.firstChild.focus({preventScroll: true}); }
+function draw() { var s = ST[ST.length - 1]; if (!s) return; s.el.querySelector('h2').textContent = s.t; s.el.querySelector('.bd').innerHTML = s.body(); var f = s.foot ? s.foot() : ''; s.el.querySelector('.ft').innerHTML = f; s.el.querySelector('.ft').style.display = f ? '' : 'none'; }
+function close() { var s = ST.pop(); if (!s) return; s.el.remove(); if (s.back && s.back.isConnected) s.back.focus({preventScroll: true}); if (ST.length) draw(); }
+function closeAll() { while (ST.length) { ST.pop().el.remove(); } }
+function top_() { return ST[ST.length - 1]; }
+function ask(t, msg, yes, fn) { open({t: t, body: function () { return '<p>' + msg + '</p>'; }, foot: function () { return '<div class="row">' + btn('yes', yes, 'bad') + btn('close', 'انصراف', 'sec') + '</div>'; }, yes: fn}); }
+
+/* انتخاب تاریخ شمسی */
+function dsel(id, iso) {
+  var j = isoToJ(iso), y0 = isoToJ(today()).jy, o = '<div class="dsel" data-d="' + id + '">', n;
+  o += '<select data-p="d" aria-label="روز">'; for (n = 1; n <= jMonthLen(j.jy, j.jm); n++) o += '<option value="' + n + '"' + (n === j.jd ? ' selected' : '') + '>' + fa(n) + '</option>';
+  o += '</select><select data-p="m" aria-label="ماه">'; for (n = 1; n <= 12; n++) o += '<option value="' + n + '"' + (n === j.jm ? ' selected' : '') + '>' + JM[n - 1] + '</option>';
+  o += '</select><select data-p="y" aria-label="سال">'; for (n = Math.min(y0, j.jy); n <= Math.max(y0 + 3, j.jy); n++) o += '<option value="' + n + '"' + (n === j.jy ? ' selected' : '') + '>' + fa(n) + '</option>';
+  return o + '</select></div>';
+}
+function readD(el) { var g = function (p) { return +el.querySelector('[data-p=' + p + ']').value; }, y = g('y'), m = g('m'); return jToIso(y, m, Math.min(g('d'), jMonthLen(y, m))); }
+
+/* فرم لباس */
+function newDraft(cat) { var c = CATS[cat]; return {id: uid(), cat: cat, kind: Object.keys(c.kinds)[0], name: '', c1: cat === 'shirt' ? '#A9CBE4' : cat === 'shoes' ? '#3F291D' : '#1E2B4A', c2: '#FAFAF7', pat: 'solid', se: c.se.slice(), occ: c.occ.slice(), max: c.wear, worn: 0, total: 0, last: null, washed: 0, care: c.care, st: 'ok', fit: 'ok', hide: null, note: '', made: today(), sample: false}; }
+function pal2(k, v) {
+  return '<div class="sws">' + COLORS.map(function (c) { return '<button type="button" class="sw" data-a="col" data-k="' + k + '" data-v="' + c[1] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '" aria-pressed="' + (c[1] === v) + '"></button>'; }).join('') + '</div><div class="cus"><input type="color" id="cc_' + k + '" data-c="' + k + '" value="' + v.toLowerCase() + '"><label for="cc_' + k + '" style="margin:0">رنگ دلخواه <span class="mut">نزدیک به: <span data-cn="' + k + '">' + colorName(v) + '</span></span></label></div>';
+}
+function form(d, isNew) {
+  open({t: isNew ? 'لباس تازه' : 'ویرایش لباس', d: d, isNew: isNew, body: function () {
+    var d = this.d, c = CATS[d.cat];
+    return '<div class="pv" id="fpv">' + thumb(d) + '<p>' + esc(autoName(d)) + '</p></div>' +
+      (isNew ? '<div class="f"><span class="lb">چه لباسی؟</span><div class="chips">' + Object.keys(CATS).map(function (k) { return chip('fc', k, CATS[k].t, d.cat === k); }).join('') + '</div></div>' : '') +
+      '<div class="f"><span class="lb">مدل</span><div class="chips">' + Object.keys(c.kinds).map(function (k) { return chip('fk', k, c.kinds[k], d.kind === k); }).join('') + '</div></div>' +
+      '<div class="f"><span class="lb">رنگ اصلی</span>' + pal2('c1', d.c1) + '</div>' +
+      '<div class="f"><span class="lb">طرح</span><div class="chips">' + Object.keys(PATS).map(function (k) { return chip('fp', k, PATS[k], d.pat === k); }).join('') + '</div></div>' +
+      (d.pat !== 'solid' ? '<div class="f"><span class="lb">رنگ طرح</span>' + pal2('c2', d.c2) + '</div>' : '') +
+      '<div class="f"><span class="lb">فصل‌های مناسب</span><div class="chips">' + SEASONS.map(function (s, n) { return chip('fs', n, s, d.se.indexOf(n) >= 0); }).join('') + '</div></div>' +
+      '<div class="f"><span class="lb">موقعیت‌ها</span><div class="chips">' + Object.keys(OCC).map(function (k) { return chip('fo', k, OCC[k], d.occ.indexOf(k) >= 0); }).join('') + '</div></div>' +
+      '<div class="f"><span class="lb">بعد از چند بار پوشیدن شسته شود؟</span>' + stepper('max', d.max, 'بار', 'بدون یادآوری') + '</div>' +
+      '<div class="f"><span class="lb">شست‌وشو</span><div class="chips">' + chip('fca', 'home', 'خانگی', d.care === 'home') + chip('fca', 'dry', 'خشک‌شویی', d.care === 'dry') + '</div></div>' +
+      '<div class="f"><label for="fn">نام <span class="mut">(اختیاری)</span></label><input class="inp" id="fn" data-t="name" maxlength="60" placeholder="' + esc(autoName(d)) + '" value="' + esc(d.name) + '"></div>' +
+      '<div class="f"><label for="fno">یادداشت <span class="mut">(برند، اندازه، …)</span></label><input class="inp" id="fno" data-t="note" maxlength="300" value="' + esc(d.note) + '"></div>';
+  }, foot: function () { return '<div class="row">' + btn('fsave', 'ذخیره') + (isNew ? btn('fmore', 'ذخیره و یکی دیگر', 'sec') : '') + '</div>'; }});
+}
+function saveDraft() {
+  var d = top_().d; if (!d.se.length) { toast('حداقل یک فصل را انتخاب کن'); return null; } if (!d.occ.length) { toast('حداقل یک موقعیت را انتخاب کن'); return null; }
+  d.name = d.name.trim(); var i = normItem(d), n = DB.items.findIndex(function (x) { return x.id === i.id; }); i.sample = false;
+  if (n < 0) DB.items.push(i); else DB.items[n] = i; sug = null; save(); return i;
+}
+/* جزئیات لباس */
+function detail(id) {
+  open({t: 'جزئیات لباس', id: id, body: function () {
+    var i = item(this.id); if (!i) return '';
+    var w = tags(i), hd = i.hide && i.hide !== 'inf';
+    return '<div class="pv">' + thumb(i) + '<p>' + esc(iname(i)) + '</p></div>' + (w ? '<p class="note" style="margin-bottom:14px">الان خارج از لیست است: ' + w + '</p>' : '') +
+      '<div class="row" style="margin-bottom:18px">' + btn('with', 'ست با این', 'cop', i.id) + btn('wear1', 'امروز پوشیدم', 'sec', i.id) + '</div>' +
+      '<div class="f"><span class="lb">اندازه</span><div class="seg">' + [['ok','اندازه است'],['tight','تنگ شده'],['loose','گشاد شده']].map(function (x) { return '<button type="button" data-a="fit" data-v="' + x[0] + '" aria-pressed="' + (i.fit === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="f"><span class="lb">کنار گذاشتن از لیست</span><div class="chips">' + chip('hide', '', 'در لیست', !i.hide) + chip('hide', 'date', 'تا تاریخ…', hd) + chip('hide', 'inf', 'تا اطلاع ثانوی', i.hide === 'inf') + '</div>' + (hd ? '<div style="margin-top:10px">' + dsel('hide', i.hide) + '<p class="mut" style="margin-top:6px">در این تاریخ خودش به لیست برمی‌گردد.</p></div>' : '') + '</div>' +
+      '<div class="f"><span class="lb">وضعیت</span><div class="chips">' + [['ok','در کمد'],['wash','در حال شستن'],['dry','خشک‌شویی'],['repair','نیاز به تعمیر']].map(function (x) { return chip('st', x[0], x[1], i.st === x[0]); }).join('') + '</div></div>' +
+      '<div class="card"><div class="kv"><span>تا شستن</span><b>' + (i.max ? fa(i.worn) + ' از ' + fa(i.max) + ' بار' : 'بدون یادآوری') + '</b></div><div class="kv"><span>کل دفعات پوشیدن</span><b>' + fa(i.total) + '</b></div><div class="kv"><span>آخرین بار</span><b>' + (i.last ? ago(i.last) : 'هنوز نپوشیده‌ای') + '</b></div><div class="kv"><span>فصل</span><b>' + i.se.map(function (s) { return SEASONS[s]; }).join('، ') + '</b></div><div class="kv"><span>موقعیت</span><b>' + i.occ.map(function (o) { return OCC[o]; }).join('، ') + '</b></div>' + (i.note ? '<div class="kv"><span>یادداشت</span><b>' + esc(i.note) + '</b></div>' : '') + '</div>' +
+      (i.worn && i.st === 'ok' ? '<div style="margin-top:10px">' + btn('clean', 'شسته شد (شمارش از صفر)', 'sec block', i.id) + '</div>' : '');
+  }, foot: function () { return '<div class="row">' + btn('edit', 'ویرایش', '', this.id) + btn('copy', 'کپی', 'sec', this.id) + btn('del', 'حذف', 'bad', this.id) + '</div>'; }});
+}
+/* بعد از شستن: تعیین دفعات نوبت بعد */
+function cleanSheet(id) {
+  var i = item(id);
+  open({t: 'شسته شد', id: id, d: {max: i.max}, body: function () { return '<div class="pv">' + thumb(i) + '<p>' + esc(iname(i)) + '</p></div><div class="f"><span class="lb">این بار بعد از چند بار پوشیدن خبرت کنم؟</span>' + stepper('max', this.d.max, 'بار', 'بدون یادآوری') + '</div>'; }, foot: function () { return btn('cleanOk', 'آمادهٔ پوشیدن است', 'block'); }});
+}
+/* سفر */
+function tripSheet() {
+  var t = DB.trip, d = t ? JSON.parse(JSON.stringify(t)) : {name: '', from: today(), to: addDays(today(), 2), se: (seasonNow() + 2) % 4, hid: true};
+  open({t: 'حالت سفر', d: d, body: function () {
+    var d = this.d;
+    return '<div class="f"><label for="tn">مقصد <span class="mut">(اختیاری)</span></label><input class="inp" id="tn" data-t="name" maxlength="40" value="' + esc(d.name) + '"></div><div class="f"><span class="lb">رفت</span>' + dsel('from', d.from) + '</div><div class="f"><span class="lb">برگشت</span>' + dsel('to', d.to) + '</div>' +
+      '<div class="f"><span class="lb">هوای مقصد مثل کدام فصل است؟</span><div class="chips">' + SEASONS.map(function (s, n) { return chip('ts', n, s, d.se === n); }).join('') + '</div></div>' +
+      '<button type="button" class="tog" role="switch" aria-checked="' + d.hid + '" data-a="thid"><span>لباس‌های همان فصل که «تا تاریخ» کنار گذاشته‌ام هم فعال شوند</span><i></i></button>';
+  }, foot: function () { return '<div class="row">' + btn('tsave', 'ذخیره') + (DB.trip ? btn('tend', 'پایان سفر', 'bad') : '') + '</div>'; }});
+}
+/* آمار */
+function stats() {
+  open({t: 'آمار کمد', body: function () {
+    var I = DB.items, act = I.filter(ok).length, col = {}, mw = I.filter(function (i) { return i.total; }).sort(function (a, b) { return b.total - a.total; }).slice(0, 5), nv = I.filter(function (i) { return !i.total; }).length;
+    I.forEach(function (i) { var n = colorName(i.c1); col[n] = (col[n] || 0) + 1; });
+    var ck = Object.keys(col).sort(function (a, b) { return col[b] - col[a]; }), mx = col[ck[0]] || 1, hexOf = {}; COLORS.forEach(function (c) { hexOf[c[0]] = c[1]; });
+    var h = '<div class="card">' + Object.keys(CATS).map(function (k) { var l = I.filter(function (i) { return i.cat === k; }); return '<div class="kv"><span>' + CATS[k].t + '</span><b>' + fa(l.length) + (l.length ? ' <span>(' + fa(l.filter(ok).length) + ' آماده)</span>' : '') + '</b></div>'; }).join('') + '<div class="kv"><span>جمع</span><b>' + fa(I.length) + ' <span>(' + fa(act) + ' آماده)</span></b></div></div>';
+    h += '<h2 class="hs">رنگ‌ها</h2><div class="card bars">' + ck.map(function (n) { return '<div><span>' + n + '</span><i style="width:' + col[n] / mx * 100 + '%;background:' + hexOf[n] + '"></i><b>' + fa(col[n]) + '</b></div>'; }).join('') + '</div>';
+    h += '<h2 class="hs">فصل‌ها</h2><div class="card">' + SEASONS.map(function (s, n) { return '<div class="kv"><span>' + s + '</span><b>' + fa(I.filter(function (i) { return i.se.indexOf(n) >= 0; }).length) + ' لباس</b></div>'; }).join('') + '</div>';
+    h += '<h2 class="hs">پرمصرف‌ها <small>' + fa(nv) + ' لباس هنوز پوشیده نشده</small></h2><div class="card">' + (mw.length ? mw.map(function (i) { return '<div class="kv"><span>' + esc(iname(i)) + '</span><b>' + fa(i.total) + ' بار</b></div>'; }).join('') : '<span class="mut">با زدن «امروز پوشیدم» این بخش پر می‌شود.</span>') + '</div>';
+    var w = DB.wears.slice(-10).reverse(); if (w.length) h += '<h2 class="hs">آخرین پوشیده‌ها</h2><div class="card">' + w.map(function (x) { return '<div style="padding:6px 0"><b>' + jfmt(x.date, true) + '</b><div class="mut">' + (names(x.p) || 'لباس حذف‌شده') + '</div></div>'; }).join('') + '</div>';
+    return h;
+  }});
+}
+
+/* ═══════════ رندر ═══════════ */
+function render(keep) {
+  tidy();
+  var v = $('view'), y = v.scrollTop, st = $('strip'), sx = st ? st.scrollLeft : null, d = today(), t = tripOn(d), j = isoToJ(d);
+  $('ttl').textContent = tab === 'today' ? 'امروز چی بپوشم؟' : TABS.find(function (x) { return x[0] === tab; })[1];
+  $('sub').textContent = WD[new Date().getDay()] + ' ' + fa(j.jd) + ' ' + JM[j.jm - 1] + ' · ' + (t ? 'سفر، ' : '') + SEASONS[seasonNow()];
+  v.innerHTML = {today: vToday, closet: vCloset, build: vBuild, wash: vWash, set: vSet}[tab]();
+  anim = null;
+  if (keep !== 'top') v.scrollTop = y; else v.scrollTop = 0;
+  if ($('strip')) { if (sx != null) $('strip').scrollLeft = sx; var s = $('strip').querySelector('[aria-pressed=true]'); if (s) { var a = s.getBoundingClientRect(), b = $('strip').getBoundingClientRect(); if (a.left < b.left || a.right > b.right) $('strip').scrollLeft += a.left - b.left - b.width / 2 + a.width / 2; } }
+  var n = DB.items.filter(function (i) { return i.st === 'ok' && due(i); }).length;
+  $('nav').innerHTML = TABS.map(function (x) { return '<button type="button" data-a="tab" data-v="' + x[0] + '"' + (x[0] === tab ? ' aria-current="page"' : '') + '>' + IC[x[0]] + '<span>' + x[1] + '</span>' + (x[0] === 'wash' && n ? '<span class="bdg" aria-label="' + fa(n) + ' لباس وقت شستن">' + fa(n) + '</span>' : '') + '</button>'; }).join('');
+}
+function go(t) { tab = t; if (t === 'today' || t === 'build') anim = {all: 'drop'}; closeAll(); render('top'); }
+function upd(i) { sug = null; save(); render(); if (ST.length) draw(); }
+
+/* ═══════════ رویدادها ═══════════ */
+function tgl(a, v) { var n = a.indexOf(v); if (n < 0) a.push(v); else a.splice(n, 1); a.sort(); }
+function useSet(p, id) { B = {p: normSet(live(p)), slot: 'top', lock: {}, all: false, view: 'make', id: id || null}; go('build'); }
+var A = {
+  tab: function (v) { go(v); }, close: close, yes: function () { var f = top_().yes; close(); f(); },
+  occ: function (v) { DB.cfg.occ = v; sug = null; anim = {all: 'drop'}; save(); render(); },
+  sug: function (v) { v = +v; sugI = (sugI + v + sug.length) % sug.length; anim = {all: v > 0 ? 'in-l' : 'in-r'}; render(); },
+  wearSug: function () { wear(sug[sugI].p); }, editSug: function () { useSet(sug[sugI].p); }, unwear: unwear,
+  add: function () { form(newDraft(tab === 'closet' && F.cat || 'shirt'), true); },
+  item: detail, stats: stats, trip: tripSheet,
+  fcat: function (v) { F.cat = F.cat === v ? '' : v; render(); }, fuse: function (v) { F.use = v; render(); },
+  bview: function (v) { B.view = v; anim = {all: 'drop'}; render(); }, openSet: function (v) { var o = DB.outfits.find(function (x) { return x.id === v; }); useSet(o.p, v); },
+  wearSet: function (v) { wear(DB.outfits.find(function (x) { return x.id === v; }).p); },
+  slot: function (v, e) { B.slot = e.dataset.k; render(); }, piece: function (v) { step(+v); }, pick: function (v) { setPiece(B.slot, v || null, 0); if (!v) delete B.lock[B.slot]; render(); },
+  lock: function () { if (B.lock[B.slot]) delete B.lock[B.slot]; else B.lock[B.slot] = 1; render(); }, ball: function () { B.all = !B.all; render(); },
+  complete: function () {
+    var fix = {}, l = Object.keys(B.lock).filter(function (k) { return B.p[k]; }); if (!l.length && B.p[B.slot]) l = [B.slot]; l.forEach(function (k) { fix[k] = B.p[k]; });
+    var r = suggest({fix: fix}); if (!r.length) return toast('با لباس‌های آماده ست کاملی پیدا نشد');
+    var c = r.filter(function (x) { return SK.some(function (k) { return x.p[k] !== B.p[k]; }); }).slice(0, 6), p = (c.length ? c[Math.floor(Math.random() * c.length)] : r[0]).p; anim = {};
+    SK.forEach(function (k) { if (p[k] !== B.p[k]) anim[k] = 'drop'; }); B.p = normSet(p); render();
+  },
+  wearB: function () { wear(B.p); }, clearB: function () { useSet({}); },
+  saveSet: function () {
+    var o = DB.outfits.find(function (x) { return x.id === B.id; });
+    open({t: 'ذخیرهٔ ست', d: {name: o ? o.name : ''}, body: function () { return '<div class="f"><label for="sn">نام ست</label><input class="inp" id="sn" data-t="name" maxlength="60" placeholder="مثلاً جلسهٔ شنبه" value="' + esc(this.d.name) + '"></div>'; }, foot: function () { return btn('saveSet2', 'ذخیره', 'block'); }});
+  },
+  saveSet2: function () { var n = top_().d.name.trim(), o = DB.outfits.find(function (x) { return x.id === B.id; }); if (!n) n = 'ست ' + fa(DB.outfits.length + 1); if (o) { o.name = n; o.p = normSet(B.p); } else { B.id = uid(); DB.outfits.unshift({id: B.id, name: n, p: normSet(B.p), sample: false}); } var s = save(); close(); render(); if (s) toast('«' + n + '» ذخیره شد'); },
+  delSet: function () { ask('حذف ست', 'این ست حذف شود؟ لباس‌هایش در کمد می‌مانند.', 'حذف ست', function () { DB.outfits = DB.outfits.filter(function (x) { return x.id !== B.id; }); B.id = null; save(); render(); }); },
+  'with': function (v) { var i = item(v), p = {}; if (i.cat === 'suit') { p.mid = v + ':j'; p.bottom = v + ':p'; } else p[CATS[i.cat].slot] = v; useSet(p); B.slot = CATS[i.cat].slot; SK.forEach(function (k) { if (p[k]) B.lock[k] = 1; }); A.complete(); },
+  wear1: function (v) { var i = item(v), p = {}; if (i.cat === 'suit') { p.mid = v + ':j'; p.bottom = v + ':p'; } else p[CATS[i.cat].slot] = v; if (i.last === today()) return toast('امروز ثبت شده است'); wear(p); if (ST.length) draw(); },
+  fit: function (v) { item(top_().id).fit = v; upd(); }, st: function (v) { item(top_().id).st = v; upd(); },
+  hide: function (v) { item(top_().id).hide = v === 'date' ? addDays(today(), 30) : v || null; upd(); },
+  edit: function (v) { form(JSON.parse(JSON.stringify(item(v))), false); },
+  copy: function (v) { var d = JSON.parse(JSON.stringify(item(v))), n = newDraft(d.cat); ['id','worn','total','last','washed','st','fit','hide','made','sample'].forEach(function (k) { d[k] = n[k]; }); d.name = ''; close(); form(d, true); },
+  del: function (v) { ask('حذف لباس', '«' + esc(iname(item(v))) + '» برای همیشه از کمد حذف شود؟', 'حذف لباس', function () { DB.items = DB.items.filter(function (x) { return x.id !== v; }); closeAll(); upd(); toast('حذف شد'); }); },
+  fc: function (v) { var d = top_().d, n = newDraft(v); n.id = d.id; n.c1 = d.c1; n.c2 = d.c2; n.pat = v === 'shoes' ? 'solid' : d.pat; n.name = d.name; n.note = d.note; top_().d = n; draw(); },
+  fk: function (v) { var d = top_().d; d.kind = v; if (d.cat === 'shirt') { if (v === 'tee') { d.occ = ['casual']; d.max = 1; } if (v === 'classic') d.occ = CATS.shirt.occ.slice(); } if (d.cat === 'shoes') d.occ = v === 'oxford' ? ['formal','office','party'] : v === 'sneaker' ? ['casual'] : ['office','casual','party']; if (d.cat === 'pants') d.occ = v === 'formal' ? ['formal','office','party'] : v === 'jeans' ? ['casual'] : ['office','casual']; draw(); },
+  fp: function (v) { top_().d.pat = v; draw(); }, fca: function (v) { top_().d.care = v; draw(); }, fs: function (v) { tgl(top_().d.se, +v); draw(); }, fo: function (v) { tgl(top_().d.occ, v); draw(); },
+  col: function (v, e) { top_().d[e.dataset.k] = v; draw(); },
+  fsave: function () { if (saveDraft()) { var m = memOnly; close(); render(); if (!m) toast('ذخیره شد'); } },
+  fmore: function () { var i = saveDraft(); if (i) { var d = newDraft(i.cat); d.kind = i.kind; d.occ = i.occ.slice(); d.se = i.se.slice(); d.max = i.max; d.care = i.care; top_().d = d; draw(); top_().el.querySelector('.bd').scrollTop = 0; render(); toast(iname(i) + ' ذخیره شد؛ بعدی را وارد کن'); } },
+  stp: function (v, e) { var k = e.dataset.k; if (k === 'max') { var d = top_().d; d.max = clamp(d.max + +v, 0, 99); draw(); } else { DB.cfg[k] = clamp(DB.cfg[k] + (k === 'forgot' ? 5 : 1) * v, k === 'forgot' ? 7 : 0, k === 'forgot' ? 365 : 60); sug = null; save(); render(); } },
+  clean: cleanSheet, cleanOk: function () { var s = top_(), i = item(s.id); i.max = s.d.max; i.worn = 0; i.washed = Date.now(); i.st = 'ok'; close(); upd(); toast('«' + iname(i) + '» آمادهٔ پوشیدن است'); },
+  away: function (v) { var i = item(v); i.st = i.care === 'dry' ? 'dry' : 'wash'; upd(); }, fixed: function (v) { item(v).st = 'ok'; upd(); }, once: function (v) { var i = item(v); i.worn = Math.max(0, i.max - 1); upd(); toast('یک بار دیگر می‌توانی بپوشی'); },
+  season: function (v) { DB.cfg.season = v === 'auto' ? 'auto' : +v; sug = null; save(); render(); },
+  ts: function (v) { top_().d.se = +v; draw(); }, thid: function () { top_().d.hid = !top_().d.hid; draw(); },
+  tsave: function () { var d = top_().d; if (d.to < d.from) return toast('تاریخ برگشت قبل از رفت است'); if (d.to < today()) return toast('این سفر تمام شده است'); DB.trip = {name: d.name.trim(), from: d.from, to: d.to, se: d.se, hid: d.hid}; close(); anim = {all: 'drop'}; upd(); toast('سفر ذخیره شد'); },
+  tend: function () { DB.trip = null; close(); upd(); toast('سفر تمام شد؛ لیست به حالت قبل برگشت'); },
+  samples: function () { samples(); go('today'); },
+  unsample: function () { ask('پاک کردن نمونه‌ها', 'همهٔ لباس‌های نمونه پاک شوند؟ لباس‌هایی که خودت ثبت یا ویرایش کرده‌ای می‌مانند.', 'پاک کردن', function () { DB.items = DB.items.filter(function (i) { return !i.sample; }); DB.outfits = DB.outfits.filter(function (o) { return setIds(o.p).length; }); DB.wears = DB.wears.filter(function (w) { return setIds(w.p).length; }); upd(); toast('نمونه‌ها پاک شدند'); }); },
+  bkSave: backup, bkLoad: function () { $('rfile').value = ''; $('rfile').click(); },
+  chk: function () { checkForUpdate(true); }, update: doUpdate
+};
+var moved = false;
+document.addEventListener('click', function (e) {
+  if (moved) { moved = false; return; }
+  if (e.target.classList && e.target.classList.contains('ovl')) return close();
+  var b = e.target.closest('[data-a]'); if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset.v, b);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && ST.length) return close();
+  if (e.key === 'Tab' && ST.length) { var f = [].filter.call(top_().el.querySelectorAll('button,input,select'), function (x) { return x.offsetParent; }), a = document.activeElement; if (e.shiftKey && (a === f[0] || !top_().el.contains(a))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
+});
+document.addEventListener('input', function (e) {
+  var t = e.target, s = top_(); if (!s) return;
+  if (t.dataset.t) s.d[t.dataset.t] = t.value;
+  if (t.dataset.c) { s.d[t.dataset.c] = hx(t.value); $('fpv').innerHTML = thumb(s.d) + '<p>' + esc(autoName(s.d)) + '</p>'; s.el.querySelector('[data-cn=' + t.dataset.c + ']').textContent = colorName(hx(t.value)); s.el.querySelectorAll('.sw[data-k=' + t.dataset.c + ']').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.v === s.d[t.dataset.c]); }); }
+});
+document.addEventListener('change', function (e) {
+  var w = e.target.closest('.dsel'), s = top_(); if (!w || !s) return; var v = readD(w), k = w.dataset.d;
+  if (k === 'hide') { if (v <= today()) { toast('تاریخی بعد از امروز انتخاب کن'); return draw(); } item(s.id).hide = v; return upd(); }
+  s.d[k] = v; if (k === 'from' && s.d.to < v) s.d.to = v; draw();
+});
+/* ورق زدن با انگشت روی آدمک؛ در چیدمان راست‌به‌چپ، کشیدن به راست = بعدی */
+var sw = null;
+document.addEventListener('pointerdown', function (e) { moved = false; var s = e.target.closest('[data-swipe]'); sw = s ? {k: s.dataset.swipe, x: e.clientX, y: e.clientY} : null; });
+document.addEventListener('pointerup', function (e) { if (!sw) return; var x = e.clientX - sw.x, y = e.clientY - sw.y, k = sw.k; sw = null; if (Math.abs(x) < 42 || Math.abs(x) < Math.abs(y) * 1.3) return; moved = true; setTimeout(function () { moved = false; }, 60); if (k === 'piece') step(x > 0 ? 1 : -1); else if (sug.length > 1) A.sug(x > 0 ? 1 : -1); });
+document.addEventListener('pointercancel', function () { sw = null; });
+document.addEventListener('touchstart', function () {}, {passive: true}); /* برای :active در iOS */
+
+/* ═══════════ پشتیبان ═══════════ */
+function backup() {
+  var name = 'closeen-backup-' + today() + '.json', txt = JSON.stringify({app: 'closeen', version: CURRENT_VERSION, at: new Date().toISOString(), db: DB}), f = null;
+  try { f = new File([txt], name, {type: 'application/json'}); } catch (e) {}
+  function dl() { var u = URL.createObjectURL(new Blob([txt], {type: 'application/json'})), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }
+  if (f && navigator.canShare && navigator.canShare({files: [f]})) navigator.share({files: [f]}).catch(function (e) { if (e.name !== 'AbortError') dl(); }); else dl();
+}
+$('rfile').addEventListener('change', function () {
+  var f = this.files[0]; if (!f) return; var r = new FileReader();
+  r.onload = function () {
+    var j; try { j = JSON.parse(r.result); } catch (e) {} if (!j || j.app !== 'closeen' || !j.db || !Array.isArray(j.db.items)) return toast('این فایل پشتیبان Closeen نیست');
+    var n = normDb(j.db); ask('بازیابی پشتیبان', 'داده‌های فعلی با این پشتیبان (' + fa(n.items.length) + ' لباس و ' + fa(n.outfits.length) + ' ست) جایگزین شوند؟', 'جایگزین کن', function () { DB = n; B.p = normSet({}); B.id = null; if (save()) toast('بازیابی شد'); sug = null; render(); });
+  };
+  r.readAsText(f);
+});
+
+/* ═══════════ لباس‌های نمونه ═══════════ */
+function samples() {
+  [['shirt','classic','#FAFAF7'],['shirt','classic','#A9CBE4','stripe','#FAFAF7'],['shirt','classic','#6A1F2C'],['shirt','polo','#1F4A38'],['shirt','tee','#8E9194'],
+   ['pants','formal','#4B4E52'],['pants','chino','#C9B08A'],['pants','jeans','#4F6D8C'],['shoes','oxford','#1C1C1E'],['shoes','loafer','#6B4429'],['shoes','sneaker','#FAFAF7'],
+   ['suit','two','#1E2B4A'],['blazer','two','#8E9194','check','#4B4E52'],['cardigan','btn','#6B6B3A'],['pullover','vneck','#C9982E'],['pullover','crew','#1E2B4A'],['jacket','puffer','#1C1C1E'],['jacket','leather','#6B4429'],['coat','long','#B08650']].forEach(function (x) {
+    var d = newDraft(x[0]), k = x[1]; d.kind = k; d.c1 = x[2]; if (x[3]) { d.pat = x[3]; d.c2 = x[4]; } d.sample = true;
+    if (k === 'classic') d.occ = ['formal','office','party','casual']; if (k === 'tee') { d.occ = ['casual']; d.max = 1; } if (k === 'formal' || k === 'oxford') d.occ = ['formal','office','party']; if (k === 'jeans' || k === 'sneaker') d.occ = ['casual']; if (k === 'loafer') d.occ = ['office','casual','party'];
+    DB.items.push(normItem(d));
+  });
+  sug = null; save();
+}
+
+/* ═══════════ به‌روزرسانی ═══════════ */
+function checkForUpdate(manual) {
+  if (window.PREVIEW) { if (manual) toast('در نسخهٔ آزمایشی به‌روزرسانی فعال نیست'); return; }
+  fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { return r.json(); }).then(function (d) {
+    var n = d.version && d.version !== CURRENT_VERSION; $('upd').classList.toggle('show', !!n);
+    if (manual) toast(n ? 'نسخهٔ ' + fa(d.version) + ' آماده است' : 'نسخهٔ تو به‌روز است', n ? 'نصب' : '', doUpdate);
+  }).catch(function () { if (manual) toast('بررسی نشد؛ اینترنت را چک کن'); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
+}
+/* کش قبلی پاک نمی‌شود تا نسخهٔ تازه واقعاً رسیده باشد (ریسک ثبت‌شده در architecture-conventions) */
+function doUpdate() {
+  var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 10000); toast('در حال دریافت نسخهٔ تازه…');
+  fetch('index.html?u=' + Date.now(), {cache: 'no-store', signal: c.signal}).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+    clearTimeout(t); return caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('closeen-') === 0; }).map(function (k) { return caches.open(k).then(function (x) { return x.put('./index.html', new Response(b, {headers: {'Content-Type': 'text/html; charset=utf-8'}})); }); })); });
+  }).then(function () { location.reload(); }).catch(function () { clearTimeout(t); toast('دریافت نشد؛ نسخهٔ فعلی سر جایش است'); });
+}
+function whatsNew() {
+  if (DB.cfg.seen === CURRENT_VERSION) return; var first = !DB.cfg.seen, w = WHATS_NEW.find(function (x) { return x.v === CURRENT_VERSION; });
+  DB.cfg.seen = CURRENT_VERSION; if (DB.items.length) save();
+  if (!first && w) open({t: 'تازه‌های نسخهٔ ' + fa(CURRENT_VERSION), body: function () { return '<ul>' + w.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }, foot: function () { return btn('close', 'باشه', 'block'); }});
+}
+
+/* ═══════════ شروع ═══════════ */
+render('top');
+setTimeout(function () { $('splash').classList.add('hide'); if (tab === 'today' && !ST.length) { anim = {all: 'drop'}; render(); } setTimeout(function () { $('splash').remove(); whatsNew(); }, 360); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 2000);
+var lastDay = today();
+document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') return; if (today() !== lastDay) { lastDay = today(); sug = null; if (!ST.length) render(); } checkForUpdate(false); });
+checkForUpdate(false);
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+if (!window.PREVIEW && 'serviceWorker' in navigator) {
+  var had = !!navigator.serviceWorker.controller, re = false;
+  navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(function () {});
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (!had) { had = true; return; } if (re) return; re = true; location.reload(); });
+}
+</script>
+</body>
+</html>
