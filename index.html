@@ -177,8 +177,8 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 <input type="file" id="rfile" accept=".json,application/json" hidden>
 <script>
 'use strict';
-var CURRENT_VERSION = '1.2.0';
-var WHATS_NEW = [{v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
+var CURRENT_VERSION = '1.2.1';
+var WHATS_NEW = [{v: '1.2.1', items: ['به‌روزرسانی مطمئن‌تر شد: نسخهٔ جدید بی‌اجازه وسط کار بارگذاری نمی‌شود', 'با اینترنت ضعیف، نسخهٔ قبلی تا رسیدن کامل نسخهٔ جدید سالم می‌ماند']}, {v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
 
 /* ═══════════ ابزارها ═══════════ */
 var FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
@@ -1041,16 +1041,19 @@ function samples() {
 }
 
 /* ═══════════ به‌روزرسانی ═══════════ */
+var updReady = false, lastChk = 0; /* updReady: نسخهٔ تازه نصب شده و فقط بارگذاری مجدد می‌خواهد */
 function checkForUpdate(manual) {
+  lastChk = Date.now();
   if (window.PREVIEW) { if (manual) toast('در نسخهٔ آزمایشی به‌روزرسانی فعال نیست'); return; }
   fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { return r.json(); }).then(function (d) {
-    var n = d.version && d.version !== CURRENT_VERSION; $('upd').classList.toggle('show', !!n);
+    var n = d.version && d.version !== CURRENT_VERSION; $('upd').classList.toggle('show', !!n || updReady);
     if (manual) toast(n ? 'نسخهٔ ' + fa(d.version) + ' آماده است' : 'نسخهٔ تو به‌روز است', n ? 'نصب' : '', doUpdate);
   }).catch(function () { if (manual) toast('بررسی نشد؛ اینترنت را چک کن'); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
 }
 /* کش قبلی پاک نمی‌شود تا نسخهٔ تازه واقعاً رسیده باشد (ریسک ثبت‌شده در architecture-conventions) */
 function doUpdate() {
+  if (updReady) { location.reload(); return; }
   var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 10000); toast('در حال دریافت نسخهٔ تازه…');
   fetch('index.html?u=' + Date.now(), {cache: 'no-store', signal: c.signal}).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
     clearTimeout(t); return caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('closeen-') === 0; }).map(function (k) { return caches.open(k).then(function (x) { return x.put('./index.html', new Response(b, {headers: {'Content-Type': 'text/html; charset=utf-8'}})); }); })); });
@@ -1066,13 +1069,25 @@ function whatsNew() {
 render('top');
 setTimeout(function () { $('splash').classList.add('hide'); if (tab === 'today' && !ST.length) { anim = {all: 'drop'}; render(); } setTimeout(function () { $('splash').remove(); whatsNew(); }, 360); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 2000);
 var lastDay = today();
-document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') return; if (today() !== lastDay) { lastDay = today(); sug = null; if (!ST.length) render(); } checkForUpdate(false); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible') return; if (today() !== lastDay) { lastDay = today(); sug = null; if (!ST.length) render(); } if (Date.now() - lastChk > 600000) checkForUpdate(false); });
 checkForUpdate(false);
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 if (!window.PREVIEW && 'serviceWorker' in navigator) {
   var had = !!navigator.serviceWorker.controller, re = false;
   navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(function () {});
-  navigator.serviceWorker.addEventListener('controllerchange', function () { if (!had) { had = true; return; } if (re) return; re = true; location.reload(); });
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!had) { had = true; return; } if (re) return;
+    /* controllerchange پیش از پاک شدن کش قبلی می‌آید؛ تا پایان activate صبر کن */
+    var w = navigator.serviceWorker.controller; if (!w) return;
+    new Promise(function (ok) { if (w.state === 'activated') return ok(); w.addEventListener('statechange', function () { if (w.state === 'activated') ok(); }); }).then(function () {
+      /* کش همین نسخه هست یعنی صفحه از قبل تازه است؛ وگرنه فقط هنگام splash خودکار، بعد از آن با لمس دکمه */
+      return caches.has('closeen-v' + CURRENT_VERSION);
+    }).then(function (cur) {
+      if (cur || re) return; var s = $('splash');
+      if (s && !s.classList.contains('hide')) { re = true; location.reload(); return; }
+      updReady = true; $('upd').textContent = 'نسخهٔ جدید آماده است'; $('upd').classList.add('show');
+    });
+  });
 }
 </script>
 </body>

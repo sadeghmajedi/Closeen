@@ -1,8 +1,6 @@
-const CACHE = 'closeen-v1.2.0';
+const CACHE = 'closeen-v1.2.1';
 const NET_TIMEOUT_MS = 4000;   // حداکثر انتظار برای شبکه پیش از نشان دادن نسخهٔ کش‌شده
 const FILES = [
-  './',
-  './index.html',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -13,10 +11,14 @@ const FILES = [
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    // هر فایل جدا، تا نبودِ یک فایل کل نصب را خراب نکند
-    caches.open(CACHE).then(cache => Promise.all(FILES.map(f => cache.add(new Request(f, {cache: 'reload'})).catch(() => null))))
+    // v1.2.1: صفحه اجباری است؛ اگر نرسد نصب ناموفق می‌شود و نسخهٔ قبلی با کش سالمش می‌ماند.
+    // بقیه (آیکون، فونت) اختیاری‌اند. skipWaiting فقط بعد از کامل شدن کش.
+    fetch(new Request('./index.html', {cache: 'reload'})).then(res => {
+      if (!res.ok) throw new Error('index.html ' + res.status);
+      return caches.open(CACHE).then(cache => Promise.all([cache.put('./', res.clone()), cache.put('./index.html', res)])
+        .then(() => Promise.all(FILES.map(f => cache.add(new Request(f, {cache: 'reload'})).catch(() => null)))));
+    }).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
