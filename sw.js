@@ -1,4 +1,4 @@
-const CACHE = 'closeen-v1.2.1';
+const CACHE = 'closeen-v1.2.2';
 const NET_TIMEOUT_MS = 4000;   // حداکثر انتظار برای شبکه پیش از نشان دادن نسخهٔ کش‌شده
 const FILES = [
   './manifest.json',
@@ -33,6 +33,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // فقط فایل‌های خود اپ؛ version.json هرگز کش نمی‌شود
   if (url.origin !== self.location.origin || url.pathname.endsWith('/version.json')) return;
+  if (url.search.startsWith('?u=')) return;   // دریافت نسخهٔ تازه (doUpdate): همیشه مستقیم از شبکه
 
   // Network-first برای HTML تا آپدیت فوراً دیده شود؛ آفلاین از کش
   // اینترنت مختل (درس PFM v1.38.2): اگر اینترنت وصل باشد ولی سایت جواب ندهد، قبلاً صفحه تا ابد سفید
@@ -45,7 +46,12 @@ self.addEventListener('fetch', e => {
     const fromCache = () => caches.match('./index.html').then(r => r || caches.match('./'));
     e.respondWith(new Promise(resolve => {
       let settled = false;
-      net.then(r => { if (!settled) { settled = true; resolve(r); } },
+      net.then(r => {
+                 if (settled) return;
+                 if (r.status < 400) { settled = true; resolve(r); return; }
+                 // v1.2.2: خطای سرور (مثل 503) هم مثل قطع شبکه است؛ اگر کش سالم هست همان باز شود
+                 fromCache().then(c => { if (!settled) { settled = true; resolve(c || r); } });
+               },
                () => fromCache().then(c => { if (!settled) { settled = true; resolve(c || Response.error()); } }));
       setTimeout(() => {
         if (settled) return;
