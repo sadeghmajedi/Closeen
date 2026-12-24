@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Closeen">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -45,8 +45,8 @@ header .grow { flex:1; }
 #upd { display:none; background:var(--linen); color:var(--ink); border-radius:99px; padding:6px 14px; font-size:14px; font-weight:600; }
 #upd.show { display:block; }
 main { flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:16px 16px 28px; }
-.credit { flex:none; text-align:center; font-size:12px; color:var(--ink-2); padding:3px 8px; border-top:1px solid var(--line); background:var(--linen); }
-nav { flex:none; display:flex; background:var(--card); border-top:1px solid var(--line); padding:4px 4px calc(4px + var(--sab)); }
+.credit { flex:none; text-align:center; font-size:12px; color:var(--ink-2); padding:3px 8px max(5px, calc(var(--sab) - 8px)); background:var(--linen); }
+nav { flex:none; display:flex; background:var(--card); border-block:1px solid var(--line); padding:4px; }
 nav button { flex:1; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:12px; color:var(--ink-2); border-radius:12px; position:relative; }
 nav button svg { width:24px; height:24px; }
 nav button[aria-current=page] { color:var(--copper-d); font-weight:700; }
@@ -125,6 +125,7 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 /* برگه */
 .ovl { position:fixed; inset:0; background:rgba(43,43,46,.5); z-index:20; display:flex; align-items:flex-end; justify-content:center; animation:fade .2s both; }
 .sheet { background:var(--linen); width:100%; max-width:640px; max-height:92vh; max-height:92dvh; border-radius:24px 24px 0 0; display:flex; flex-direction:column; animation:up .34s var(--ease) both; }
+.sheet:focus { outline:none; }
 .sheet .hd { display:flex; align-items:center; padding:12px 16px 6px; gap:10px; } .sheet .hd h2 { flex:1; font-size:19px; }
 .sheet .hd button { width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:var(--linen-d); } .sheet .hd svg { width:20px; height:20px; }
 .sheet .bd { overflow-y:auto; overscroll-behavior:contain; padding:8px 16px 18px; }
@@ -164,16 +165,16 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 <div id="app">
   <header><svg class="mark" viewBox="0 -350 870 560" role="img" aria-label="سین"><use href="#gS" fill="#D99A74"/></svg><div class="grow"><h1 id="ttl"></h1><p id="sub"></p></div><button id="upd" type="button" data-a="update">به‌روزرسانی</button></header>
   <main id="view" tabindex="-1"></main>
-  <div class="credit">طراحی و توسعه توسط <b>سید صادق ماجدی</b></div>
   <nav id="nav" aria-label="بخش‌ها"></nav>
+  <div class="credit">طراحی و توسعه توسط <b>سید صادق ماجدی</b></div>
 </div>
 <div id="sheets"></div>
 <div id="toast" role="status"><span></span><button type="button" hidden></button></div>
 <input type="file" id="rfile" accept=".json,application/json" hidden>
 <script>
 'use strict';
-var CURRENT_VERSION = '1.0.0';
-var WHATS_NEW = [{v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
+var CURRENT_VERSION = '1.1.0';
+var WHATS_NEW = [{v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
 
 /* ═══════════ ابزارها ═══════════ */
 var FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
@@ -251,7 +252,7 @@ var PATS = {solid: 'ساده', stripe: 'راه‌راه', check: 'چهارخان
 var CATS = {
   shirt:    {t: 'پیراهن', slot: 'top', wear: 2, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {classic: 'آستین‌بلند', short: 'آستین‌کوتاه', polo: 'پولوشرت', tee: 'تی‌شرت'}},
   pants:    {t: 'شلوار', slot: 'bottom', wear: 5, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {formal: 'پارچه‌ای', chino: 'کتان', jeans: 'جین'}},
-  shoes:    {t: 'کفش', slot: 'shoes', wear: 0, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {oxford: 'رسمی بنددار', loafer: 'کالج', sneaker: 'کتانی', boot: 'بوت'}},
+  shoes:    {t: 'کفش', slot: 'shoes', wear: 0, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {oxford: 'رسمی بنددار', loafer: 'کالج', ankle: 'نیم‌بوت', boot: 'بوت', sneaker: 'کتانی', snk: 'اسنیکرز'}},
   suit:     {t: 'کت‌وشلوار', slot: 'mid', wear: 8, care: 'dry', se: [0,2,3], occ: ['formal','office','party'], kinds: {two: 'دو دکمه', one: 'یک دکمه'}},
   blazer:   {t: 'کت تک', slot: 'mid', wear: 10, care: 'dry', se: [0,2,3], occ: ['office','party','casual'], kinds: {two: 'دو دکمه', one: 'یک دکمه'}},
   cardigan: {t: 'ژاکت', slot: 'mid', wear: 6, care: 'home', se: [2,3], occ: ['office','casual'], kinds: {btn: 'دکمه‌دار', zip: 'زیپ‌دار'}},
@@ -298,11 +299,20 @@ function blank() { return {v: 1, items: [], outfits: [], wears: [], trip: null, 
 function arr(a, ok) { return Array.isArray(a) ? a.filter(function (x) { return ok.indexOf(x) >= 0; }) : []; }
 function isIso(s) { return typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s); }
 function sid(s) { return String(s || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); }
+/* کفش: کتانی و اسنیکرز اسپرت‌اند و یادآوری واکسشان پیش‌فرض خاموش است */
+function sporty(k) { return k === 'sneaker' || k === 'snk'; }
+function polDef(cat, kind, last) { return cat === 'shoes' && !sporty(kind) ? {t: 'wax', n: 14, last: last} : null; }
+function normPol(x, cat, kind, made) {
+  if (cat !== 'shoes') return null; if (x.pol === undefined) return polDef(cat, kind, made); /* دادهٔ نسخهٔ 1.0.0 */
+  var p = x.pol; return p && typeof p === 'object' ? {t: p.t === 'polish' ? 'polish' : 'wax', n: clamp(Math.round(+p.n) || 14, 1, 365), last: isIso(p.last) ? p.last : made} : null;
+}
+/* یقهٔ دیپلمات فقط برای پیراهن دکمه‌دار (آستین‌بلند و آستین‌کوتاه) */
+function hasCol(i) { return i.cat === 'shirt' && (i.kind === 'classic' || i.kind === 'short'); }
 /* همهٔ داده‌ها (ذخیره‌شده یا از فایل پشتیبان) از این تابع‌ها رد می‌شوند */
 function normItem(x) {
   if (!x || !CATS[x.cat] || !sid(x.id)) return null;
-  var c = CATS[x.cat];
-  return {id: sid(x.id), cat: x.cat, kind: c.kinds[x.kind] ? x.kind : Object.keys(c.kinds)[0], name: String(x.name || '').slice(0, 60), c1: hx(x.c1), c2: hx(x.c2, '#FAFAF7'),
+  var c = CATS[x.cat], kd = c.kinds[x.kind] ? x.kind : Object.keys(c.kinds)[0];
+  return {id: sid(x.id), cat: x.cat, kind: kd, col: x.col === 'dip' ? 'dip' : 'std', pol: normPol(x, x.cat, kd, isIso(x.made) ? x.made : today()), name: String(x.name || '').slice(0, 60), c1: hx(x.c1), c2: hx(x.c2, '#FAFAF7'),
     pat: PATS[x.pat] ? x.pat : 'solid', se: arr(x.se, [0,1,2,3]), occ: arr(x.occ, Object.keys(OCC)), max: clamp(Math.round(+x.max) || 0, 0, 99), worn: clamp(Math.round(+x.worn) || 0, 0, 999),
     total: Math.max(0, Math.round(+x.total) || 0), last: isIso(x.last) ? x.last : null, washed: +x.washed || 0, care: x.care === 'dry' ? 'dry' : 'home',
     st: ['wash','dry','repair'].indexOf(x.st) >= 0 ? x.st : 'ok', fit: ['tight','loose'].indexOf(x.fit) >= 0 ? x.fit : 'ok', hide: x.hide === 'inf' || isIso(x.hide) ? x.hide : null,
@@ -335,7 +345,7 @@ function rid(ref) { return ref ? ref.split(':')[0] : null; }
 function rpart(ref) { return ref && ref.indexOf(':') > 0 ? ref.split(':')[1] : ''; }
 function rit(ref) { return ref ? item(rid(ref)) : null; }
 function iname(i) { return i.name || autoName(i); }
-function autoName(i) { var c = CATS[i.cat], k = i.cat === 'shirt' && (i.kind === 'polo' || i.kind === 'tee') ? c.kinds[i.kind] : i.cat === 'pants' && i.kind === 'jeans' ? 'شلوار جین' : i.cat === 'shoes' ? (i.kind === 'oxford' ? 'کفش رسمی' : i.kind === 'loafer' ? 'کفش کالج' : c.kinds[i.kind]) : c.t; return k + ' ' + colorName(i.c1) + (i.pat !== 'solid' ? ' ' + PATS[i.pat] : ''); }
+function autoName(i) { var c = CATS[i.cat], k = i.cat === 'shirt' && (i.kind === 'polo' || i.kind === 'tee') ? c.kinds[i.kind] : i.cat === 'pants' && i.kind === 'jeans' ? 'شلوار جین' : i.cat === 'shoes' ? (i.kind === 'oxford' ? 'کفش رسمی' : i.kind === 'loafer' ? 'کفش کالج' : c.kinds[i.kind]) : c.t; return k + (hasCol(i) && i.col === 'dip' ? ' یقه‌دیپلمات' : '') + ' ' + colorName(i.c1) + (i.pat !== 'solid' ? ' ' + PATS[i.pat] : ''); }
 function refName(r) { var i = rit(r); return i ? (rpart(r) === 'j' ? 'کتِ ' : rpart(r) === 'p' ? 'شلوارِ ' : '') + iname(i) : ''; }
 /* نسخه‌ای از ست که قطعه‌های حذف‌شده را ندارد */
 function live(p) { var o = {}; SK.forEach(function (k) { o[k] = rit(p[k]) ? p[k] : null; }); return o; }
@@ -346,6 +356,11 @@ function tripOn(d) { var t = DB.trip; return t && d >= t.from && d <= t.to ? t :
 function autoSeason(d) { return Math.floor((isoToJ(d).jm - 1) / 3); }
 function seasonNow() { var d = today(), t = tripOn(d); return t ? t.se : DB.cfg.season === 'auto' ? autoSeason(d) : DB.cfg.season; }
 function due(i) { return i.max > 0 && i.worn >= i.max; }
+/* واکس/پولیش: فقط بر اساس تاریخ؛ به پوشیدن و فصل ربطی ندارد و کفش را از لیست خارج نمی‌کند */
+function polNext(i) { return addDays(i.pol.last, i.pol.n); }
+function polDue(i) { return !!i.pol && i.st !== 'repair' && today() >= polNext(i); }
+function polT(i) { return i.pol.t === 'polish' ? 'پولیش' : 'واکس'; }
+function polLate(i) { var n = dayN(today()) - dayN(polNext(i)); return n > 0 ? fa(n) + ' روز از موعد گذشته' : 'موعدش امروز است'; }
 /* دلیل‌های خارج بودن از لیست؛ آرایهٔ خالی یعنی قابل استفاده */
 function why(i) {
   var r = [], d = today(), s = seasonNow(), t = tripOn(d);
@@ -391,7 +406,7 @@ var DRAW = {
     var neck = i.kind === 'tee' ? 'Q100 84 116 65' : 'L100 80L116 65';
     o += P('M84 65L67 74L66 122Q69 170 67 ' + hem + 'H133Q131 170 134 122L133 74L116 65' + (i.kind === 'tee' ? 'Q100 86 84 65Z' : 'L100 80Z'), p.f, p.s);
     if (i.kind === 'tee') return o + P('M84 65Q100 86 116 65', 0, p.s, 3);
-    o += mir(P('M84 63L100 80L89 93L79 69Z', i.kind === 'polo' ? p.d : p.f, p.s));
+    o += hasCol(i) && i.col === 'dip' ? mir(P('M85 53Q91 60 98.6 63L99.4 80Q90 76 82.5 66Z', p.f, p.s)) + dot(100, 71, 1.6, p.s) : mir(P('M84 63L100 80L89 93L79 69Z', i.kind === 'polo' ? p.d : p.f, p.s));
     var end = i.kind === 'polo' ? 122 : hem;
     o += P('M100 81V' + end, 0, p.s, 1.3);
     for (var y = 94; y < end - 6; y += i.kind === 'polo' ? 12 : 21) o += dot(103.4, y, 1.7, p.s);
@@ -439,14 +454,18 @@ var DRAW = {
     return mir(half) + mir(body) + dot(88, 190, 2.6, p.s) + dot(87.5, 214, 2.6, p.s);
   },
   shoes: function (i, p) { /* نمای روبه‌رو روی آدمک */
-    var sole = i.kind === 'sneaker' ? '#F1EFEA' : mix(p.c, '#000000', .5);
+    var sole = sporty(i.kind) ? '#F1EFEA' : mix(p.c, '#000000', .5);
     var o = P('M67 390H91L94 408Q95 419 80 419Q64 419 64 408Z', p.f, p.s) + P('M64 412Q79 421 94 412L93 419Q79 424 65 419Z', sole, p.s, 1);
     if (i.kind === 'boot') o = P('M67 368H91V394H67Z', p.f, p.s) + o;
-    o += i.kind === 'loafer' ? P('M69 401H90', 0, p.s, 3) : P('M75 397H86M74 402H87', 0, i.kind === 'sneaker' ? '#F1EFEA' : p.s, 1.7);
+    if (i.kind === 'ankle') o = P('M67 380H91V396H67Z', p.f, p.s) + o;
+    if (i.kind === 'snk') o += P('M62 409Q79 418 96 409L96 420Q79 426 62 420Z', sole, p.s, 1.2) + P('M63 415Q79 422 95 415', 0, p.c, 1.6);
+    o += i.kind === 'ankle' ? '' : i.kind === 'loafer' ? P('M69 401H90', 0, p.s, 3) : P('M75 397H86M74 402H87', 0, sporty(i.kind) ? '#F1EFEA' : p.s, 1.7);
     return mir(o);
   }
 };
 function shoeSide(i, p) {
+  if (i.kind === 'ankle') return P('M16 15H48L50 34Q58 43 80 46Q107 49 108 62H12Q11 40 16 15Z', p.f, p.s) + P('M26 16L28 38Q34 43 39 37L41 16Z', p.d, p.s, 1.3) + P('M30 17L31.500 39M35 17L35.500 39', 0, p.s, 1) + P('M10 61H109V67H40L36 72H11Z', mix(p.c, '#000000', .5), p.s, 1.2);
+  if (i.kind === 'snk') return P('M13 25Q20 33 32 28L45 18Q55 33 80 40Q108 45 109 58H12Q9 42 13 25Z', p.f, p.s) + P('M13 25Q17 41 14 57H29Q32 42 27 30Q19 32 13 25ZM84 41Q80 49 84 58H109Q108 46 84 41Z', p.d, p.s, 1.2) + P('M49 24L41 32M55 30L47 39M62 34L55 44', 0, '#F1EFEA', 2.6) + P('M36 55Q52 53 66 44', 0, '#F1EFEA', 3.4) + P('M7 56H111Q115 66 110 73H16Q6 73 7 56Z', '#F1EFEA', p.s, 1.3) + P('M10 65Q60 61 112 65', 0, p.c, 2.2);
   var sn = i.kind === 'sneaker', sole = sn ? '#F1EFEA' : mix(p.c, '#000000', .5), o = '';
   if (i.kind === 'boot') o += P('M14 6H50L52 36Q62 44 84 47Q108 50 108 62H12Q10 40 14 6Z', p.f, p.s) + P('M50 14L42 16M51 23L43 26M52 32L45 36', 0, p.s, 2);
   else o += P('M12 30Q20 36 30 32L44 24Q54 38 78 43Q108 48 108 62H12Q9 46 12 30Z', p.f, p.s) + (i.kind === 'loafer' ? P('M46 27Q40 40 52 50Q64 52 74 43', 0, p.s, 1.6) + P('M50 40L66 41', 0, p.s, 4) : P('M48 28L40 36M54 33L46 42M61 37L54 46', 0, sn ? '#F1EFEA' : p.s, 2.4));
@@ -458,7 +477,7 @@ function drawPart(i, part, fig) {
   else o = DRAW[i.cat === 'blazer' ? 'jk' : i.cat](i, p, fig);
   return p.defs + o;
 }
-var VB = {shirt: '30 56 140 184', pants: '54 198 92 202', suit: '26 54 148 346', blazer: '26 54 148 204', cardigan: '28 54 144 186', pullover: '28 44 144 196', jacket: '22 44 156 200', coat: '22 50 156 294'};
+var VB = {shirt: '30 50 140 190', pants: '54 198 92 202', suit: '26 54 148 346', blazer: '26 54 148 204', cardigan: '28 54 144 186', pullover: '28 44 144 196', jacket: '22 44 156 200', coat: '22 50 156 294'};
 function thumb(i, part) {
   if (i.cat === 'shoes') { var p = pal(i); return '<svg viewBox="4 0 112 78" aria-hidden="true">' + p.defs + shoeSide(i, p) + '</svg>'; }
   return '<svg viewBox="' + (part === 'p' ? VB.pants : part === 'j' ? VB.blazer : VB[i.cat]) + '" aria-hidden="true">' + drawPart(i, part || '', false) + '</svg>';
@@ -509,7 +528,7 @@ function judge(p) {
   if (pt === 1) add(3, 'یک لباس طرح‌دار، بقیه ساده'); else if (pt > 1) add(-6 * pt, fa(pt) + ' لباس طرح‌دار با هم');
   if (g.shoes) {
     var sh = lab(g.shoes.c1), brown = sh.h > 40 && sh.h < 90 && sh.C > 12 && sh.L < 62, bt = g.bottom && lab(g.bottom.c1);
-    if (g.shoes.kind === 'sneaker' && (g.bottom && g.bottom.cat === 'suit')) add(-9, 'کتانی با کت‌وشلوار غیررسمی می‌شود');
+    if (sporty(g.shoes.kind) &&(g.bottom && g.bottom.cat === 'suit')) add(-9, 'کتانی با کت‌وشلوار غیررسمی می‌شود');
     if (brown && bt && bt.h > 235 && bt.h < 305 && bt.C > 6) add(5, 'کفش قهوه‌ای با شلوار آبی یا سرمه‌ای خوب می‌نشیند');
     if (sh.L < 18 && bt && bt.h > 40 && bt.h < 95 && bt.C > 14) add(-6, 'کفش مشکی کنار شلوار قهوه‌ای یا کرم کمی سنگین است');
   }
@@ -549,7 +568,7 @@ function suggest(o) { /* {occ, fix:{slot:ref}} → لیست مرتب ست‌ها
     if (recent[p.top + '|' + p.bottom + '|' + p.mid]) continue;
     var j = judge(p); if (!j) continue;
     var m = rit(p.mid), b = rit(p.bottom), r = j.s;
-    if (o.occ === 'formal' || o.occ === 'office') { if (m && (m.cat === 'suit' || m.cat === 'blazer')) r += o.occ === 'formal' ? 14 : 6; else if (o.occ === 'formal') r -= 14; if (rit(p.shoes).kind === 'sneaker') r -= 10; }
+    if (o.occ === 'formal' || o.occ === 'office') { if (m && (m.cat === 'suit' || m.cat === 'blazer')) r += o.occ === 'formal' ? 14 : 6; else if (o.occ === 'formal') r -= 14; if (sporty(rit(p.shoes).kind)) r -= 10; }
     if (s === 3 && !m) r -= 9; if (s === 2 && !m && !p.outer) r -= 5;
     if (m && m.cat === 'suit' && b.id !== m.id) r -= 7; if (b.cat === 'suit' && (!m || m.id !== b.id)) r -= 9;
     if (lastD[rid(p.top)]) r -= 14;
@@ -650,6 +669,8 @@ function vToday() {
   }
   var w = DB.wears.filter(function (x) { return x.date === d; });
   if (w.length) h += '<h2 class="hs">امروز پوشیدی</h2>' + w.map(function (x) { return '<div class="card li"><div class="grow">' + (names(x.p) || 'لباس حذف‌شده') + '</div>' + btn('unwear', 'برگردان', 'sec sm', x.id) + '</div>'; }).join('');
+  var pd = DB.items.filter(polDue);
+  if (pd.length) h += '<h2 class="hs">وقت واکس و پولیش</h2>' + pd.map(polRow).join('');
   var last = DB.items.filter(function (i) { return ok(i) && i.max > 1 && i.max - i.worn === 1; });
   if (last.length) h += '<h2 class="hs">یک بار دیگر تا شستن</h2><div class="strip">' + last.map(function (i) { return mini(i.id, 'item'); }).join('') + '</div>';
   var fg = DB.items.filter(function (i) { return ok(i) && dayN(d) - dayN(i.last || i.made) >= DB.cfg.forgot; });
@@ -708,14 +729,18 @@ function setPiece(k, ref, dir) {
 function step(n) { var k = B.slot, r = stripRefs(k); if (k === 'mid' || k === 'outer') r = [null].concat(r); if (!r.length) return toast('در این بخش لباس آماده‌ای نیست'); var x = r.indexOf(B.p[k]); setPiece(k, r[x < 0 ? (n > 0 ? 0 : r.length - 1) : (x + n + r.length) % r.length], n); render(); }
 
 /* ═══════════ شست‌وشو ═══════════ */
+function polRow(i) { return '<div class="card li"><button type="button" class="th" data-a="item" data-v="' + i.id + '" aria-label="جزئیات ' + esc(iname(i)) + '">' + thumb(i) + '</button><div class="grow"><b>' + esc(iname(i)) + '</b><div class="mut">' + polLate(i) + '</div></div>' + btn('pold', polT(i) + ' زدم', 'sm', i.id) + '</div>'; }
 function vWash() {
   var dn = DB.items.filter(function (i) { return i.st === 'ok' && due(i); }), aw = DB.items.filter(function (i) { return i.st !== 'ok'; });
   function row(i, sub, b) { return '<div class="card"><div class="li"><button type="button" class="th" data-a="item" data-v="' + i.id + '" aria-label="جزئیات ' + esc(iname(i)) + '">' + thumb(i) + '</button><div class="grow"><b>' + esc(iname(i)) + '</b><div class="mut">' + sub + '</div></div></div><div class="row" style="margin-top:10px">' + b + '</div></div>'; }
   var h = '<h2 class="hs">وقت شستن <small>' + fa(dn.length) + ' لباس</small></h2>';
   h += dn.length ? dn.map(function (i) { return row(i, fa(i.worn) + ' بار پوشیده شده · ' + (i.care === 'dry' ? 'خشک‌شویی' : 'شست‌وشوی خانگی'), btn('clean', 'شسته شد', 'sm', i.id) + btn('away', i.care === 'dry' ? 'رفت خشک‌شویی' : 'در حال شستن', 'sec sm', i.id) + btn('once', 'یک بار دیگر', 'sec sm', i.id)); }).join('') : '<div class="card mut">فعلاً چیزی برای شستن نیست. هر بار «امروز پوشیدم» را بزنی، شمارش جلو می‌رود.</div>';
+  var pd = DB.items.filter(polDue), pn = DB.items.filter(function (i) { return i.pol && i.st !== 'repair' && !polDue(i); }).sort(function (a, b) { return polNext(a) < polNext(b) ? -1 : 1; });
+  if (pd.length) h += '<h2 class="hs">وقت واکس و پولیش <small>' + fa(pd.length) + ' کفش</small></h2>' + pd.map(polRow).join('');
   if (aw.length) h += '<h2 class="hs">بیرون از کمد</h2>' + aw.map(function (i) { return row(i, i.st === 'wash' ? 'در حال شستن' : i.st === 'dry' ? 'در خشک‌شویی' : 'نیاز به تعمیر', i.st === 'repair' ? btn('fixed', 'تعمیر شد', 'sm', i.id) : btn('clean', 'تمیز است و برگشت', 'sm', i.id)); }).join('');
   var nx = DB.items.filter(function (i) { return i.st === 'ok' && i.max > 0 && !due(i) && i.worn > 0; }).sort(function (a, b) { return (a.max - a.worn) - (b.max - b.worn); });
   if (nx.length) h += '<h2 class="hs">در راه</h2><div class="card">' + nx.map(function (i) { return '<div class="kv"><span>' + esc(iname(i)) + '</span><b>' + fa(i.max - i.worn) + ' بار مانده</b></div>'; }).join('') + '</div>';
+  if (pn.length) h += '<h2 class="hs">واکس بعدی کفش‌ها</h2><div class="card">' + pn.map(function (i) { return '<div class="kv"><span>' + esc(iname(i)) + '</span><b>' + polT(i) + '، ' + jfmt(polNext(i), true) + '</b></div>'; }).join('') + '</div>';
   return h;
 }
 
@@ -741,17 +766,17 @@ function top_() { return ST[ST.length - 1]; }
 function ask(t, msg, yes, fn) { open({t: t, body: function () { return '<p>' + msg + '</p>'; }, foot: function () { return '<div class="row">' + btn('yes', yes, 'bad') + btn('close', 'انصراف', 'sec') + '</div>'; }, yes: fn}); }
 
 /* انتخاب تاریخ شمسی */
-function dsel(id, iso) {
+function dsel(id, iso, past) { /* past: برای تاریخ‌های گذشته، سال قبل هم در فهرست باشد */
   var j = isoToJ(iso), y0 = isoToJ(today()).jy, o = '<div class="dsel" data-d="' + id + '">', n;
   o += '<select data-p="d" aria-label="روز">'; for (n = 1; n <= jMonthLen(j.jy, j.jm); n++) o += '<option value="' + n + '"' + (n === j.jd ? ' selected' : '') + '>' + fa(n) + '</option>';
   o += '</select><select data-p="m" aria-label="ماه">'; for (n = 1; n <= 12; n++) o += '<option value="' + n + '"' + (n === j.jm ? ' selected' : '') + '>' + JM[n - 1] + '</option>';
-  o += '</select><select data-p="y" aria-label="سال">'; for (n = Math.min(y0, j.jy); n <= Math.max(y0 + 3, j.jy); n++) o += '<option value="' + n + '"' + (n === j.jy ? ' selected' : '') + '>' + fa(n) + '</option>';
+  o += '</select><select data-p="y" aria-label="سال">'; for (n = Math.min(past ? y0 - 1 : y0, j.jy); n <= Math.max(past ? y0 : y0 + 3, j.jy); n++) o += '<option value="' + n + '"' + (n === j.jy ? ' selected' : '') + '>' + fa(n) + '</option>';
   return o + '</select></div>';
 }
 function readD(el) { var g = function (p) { return +el.querySelector('[data-p=' + p + ']').value; }, y = g('y'), m = g('m'); return jToIso(y, m, Math.min(g('d'), jMonthLen(y, m))); }
 
 /* فرم لباس */
-function newDraft(cat) { var c = CATS[cat]; return {id: uid(), cat: cat, kind: Object.keys(c.kinds)[0], name: '', c1: cat === 'shirt' ? '#A9CBE4' : cat === 'shoes' ? '#3F291D' : '#1E2B4A', c2: '#FAFAF7', pat: 'solid', se: c.se.slice(), occ: c.occ.slice(), max: c.wear, worn: 0, total: 0, last: null, washed: 0, care: c.care, st: 'ok', fit: 'ok', hide: null, note: '', made: today(), sample: false}; }
+function newDraft(cat) { var c = CATS[cat]; return {id: uid(), cat: cat, kind: Object.keys(c.kinds)[0], col: 'std', pol: polDef(cat, Object.keys(c.kinds)[0], today()), name: '', c1: cat === 'shirt' ? '#A9CBE4' : cat === 'shoes' ? '#3F291D' : '#1E2B4A', c2: '#FAFAF7', pat: 'solid', se: c.se.slice(), occ: c.occ.slice(), max: c.wear, worn: 0, total: 0, last: null, washed: 0, care: c.care, st: 'ok', fit: 'ok', hide: null, note: '', made: today(), sample: false}; }
 function pal2(k, v) {
   return '<div class="sws">' + COLORS.map(function (c) { return '<button type="button" class="sw" data-a="col" data-k="' + k + '" data-v="' + c[1] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '" aria-pressed="' + (c[1] === v) + '"></button>'; }).join('') + '</div><div class="cus"><input type="color" id="cc_' + k + '" data-c="' + k + '" value="' + v.toLowerCase() + '"><label for="cc_' + k + '" style="margin:0">رنگ دلخواه <span class="mut">نزدیک به: <span data-cn="' + k + '">' + colorName(v) + '</span></span></label></div>';
 }
@@ -761,11 +786,14 @@ function form(d, isNew) {
     return '<div class="pv" id="fpv">' + thumb(d) + '<p>' + esc(autoName(d)) + '</p></div>' +
       (isNew ? '<div class="f"><span class="lb">چه لباسی؟</span><div class="chips">' + Object.keys(CATS).map(function (k) { return chip('fc', k, CATS[k].t, d.cat === k); }).join('') + '</div></div>' : '') +
       '<div class="f"><span class="lb">مدل</span><div class="chips">' + Object.keys(c.kinds).map(function (k) { return chip('fk', k, c.kinds[k], d.kind === k); }).join('') + '</div></div>' +
+      (hasCol(d) ? '<div class="f"><span class="lb">یقه</span><div class="chips">' + chip('fy', 'std', 'معمولی', d.col !== 'dip') + chip('fy', 'dip', 'دیپلمات', d.col === 'dip') + '</div></div>' : '') +
       '<div class="f"><span class="lb">رنگ اصلی</span>' + pal2('c1', d.c1) + '</div>' +
       '<div class="f"><span class="lb">طرح</span><div class="chips">' + Object.keys(PATS).map(function (k) { return chip('fp', k, PATS[k], d.pat === k); }).join('') + '</div></div>' +
       (d.pat !== 'solid' ? '<div class="f"><span class="lb">رنگ طرح</span>' + pal2('c2', d.c2) + '</div>' : '') +
       '<div class="f"><span class="lb">فصل‌های مناسب</span><div class="chips">' + SEASONS.map(function (s, n) { return chip('fs', n, s, d.se.indexOf(n) >= 0); }).join('') + '</div></div>' +
       '<div class="f"><span class="lb">موقعیت‌ها</span><div class="chips">' + Object.keys(OCC).map(function (k) { return chip('fo', k, OCC[k], d.occ.indexOf(k) >= 0); }).join('') + '</div></div>' +
+      (d.cat === 'shoes' ? '<div class="f"><span class="lb">یادآوری واکس یا پولیش</span><div class="chips">' + chip('fw', '', 'خاموش', !d.pol) + chip('fw', 'wax', 'واکس', d.pol && d.pol.t === 'wax') + chip('fw', 'polish', 'پولیش', d.pol && d.pol.t === 'polish') + '</div></div>' +
+        (d.pol ? '<div class="f"><span class="lb">هر چند وقت یک بار؟</span><div class="chips" style="margin-bottom:10px">' + [[7,'هر هفته'],[14,'هر ۲ هفته'],[21,'هر ۳ هفته'],[30,'ماهی یک بار']].map(function (x) { return chip('fwn', x[0], x[1], d.pol.n === x[0]); }).join('') + '</div>' + stepper('pol', d.pol.n, 'روز') + '</div><div class="f"><span class="lb">آخرین بار کی انجام شد؟</span>' + dsel('pol', d.pol.last, true) + '<p class="mut" style="margin-top:6px">یادآوری بعدی: ' + jfmt(polNext(d), true) + '، چه کفش را پوشیده باشی چه نه.</p></div>' : '') : '') +
       '<div class="f"><span class="lb">بعد از چند بار پوشیدن شسته شود؟</span>' + stepper('max', d.max, 'بار', 'بدون یادآوری') + '</div>' +
       '<div class="f"><span class="lb">شست‌وشو</span><div class="chips">' + chip('fca', 'home', 'خانگی', d.care === 'home') + chip('fca', 'dry', 'خشک‌شویی', d.care === 'dry') + '</div></div>' +
       '<div class="f"><label for="fn">نام <span class="mut">(اختیاری)</span></label><input class="inp" id="fn" data-t="name" maxlength="60" placeholder="' + esc(autoName(d)) + '" value="' + esc(d.name) + '"></div>' +
@@ -787,8 +815,9 @@ function detail(id) {
       '<div class="f"><span class="lb">اندازه</span><div class="seg">' + [['ok','اندازه است'],['tight','تنگ شده'],['loose','گشاد شده']].map(function (x) { return '<button type="button" data-a="fit" data-v="' + x[0] + '" aria-pressed="' + (i.fit === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="f"><span class="lb">کنار گذاشتن از لیست</span><div class="chips">' + chip('hide', '', 'در لیست', !i.hide) + chip('hide', 'date', 'تا تاریخ…', hd) + chip('hide', 'inf', 'تا اطلاع ثانوی', i.hide === 'inf') + '</div>' + (hd ? '<div style="margin-top:10px">' + dsel('hide', i.hide) + '<p class="mut" style="margin-top:6px">در این تاریخ خودش به لیست برمی‌گردد.</p></div>' : '') + '</div>' +
       '<div class="f"><span class="lb">وضعیت</span><div class="chips">' + [['ok','در کمد'],['wash','در حال شستن'],['dry','خشک‌شویی'],['repair','نیاز به تعمیر']].map(function (x) { return chip('st', x[0], x[1], i.st === x[0]); }).join('') + '</div></div>' +
-      '<div class="card"><div class="kv"><span>تا شستن</span><b>' + (i.max ? fa(i.worn) + ' از ' + fa(i.max) + ' بار' : 'بدون یادآوری') + '</b></div><div class="kv"><span>کل دفعات پوشیدن</span><b>' + fa(i.total) + '</b></div><div class="kv"><span>آخرین بار</span><b>' + (i.last ? ago(i.last) : 'هنوز نپوشیده‌ای') + '</b></div><div class="kv"><span>فصل</span><b>' + i.se.map(function (s) { return SEASONS[s]; }).join('، ') + '</b></div><div class="kv"><span>موقعیت</span><b>' + i.occ.map(function (o) { return OCC[o]; }).join('، ') + '</b></div>' + (i.note ? '<div class="kv"><span>یادداشت</span><b>' + esc(i.note) + '</b></div>' : '') + '</div>' +
-      (i.worn && i.st === 'ok' ? '<div style="margin-top:10px">' + btn('clean', 'شسته شد (شمارش از صفر)', 'sec block', i.id) + '</div>' : '');
+      '<div class="card"><div class="kv"><span>تا شستن</span><b>' + (i.max ? fa(i.worn) + ' از ' + fa(i.max) + ' بار' : 'بدون یادآوری') + '</b></div>' + (i.pol ? '<div class="kv"><span>آخرین ' + polT(i) + '</span><b>' + ago(i.pol.last) + '</b></div><div class="kv"><span>' + polT(i) + ' بعدی</span><b>' + (polDue(i) ? polLate(i) : jfmt(polNext(i), true)) + '</b></div>' : '') + '<div class="kv"><span>کل دفعات پوشیدن</span><b>' + fa(i.total) + '</b></div><div class="kv"><span>آخرین بار</span><b>' + (i.last ? ago(i.last) : 'هنوز نپوشیده‌ای') + '</b></div><div class="kv"><span>فصل</span><b>' + i.se.map(function (s) { return SEASONS[s]; }).join('، ') + '</b></div><div class="kv"><span>موقعیت</span><b>' + i.occ.map(function (o) { return OCC[o]; }).join('، ') + '</b></div>' + (i.note ? '<div class="kv"><span>یادداشت</span><b>' + esc(i.note) + '</b></div>' : '') + '</div>' +
+      (i.pol ? '<div style="margin-top:10px">' + btn('pold', 'امروز ' + polT(i) + ' زدم', 'sec block', i.id) + '</div>' : '') +
+      (i.worn && i.st === 'ok' ?'<div style="margin-top:10px">' + btn('clean', 'شسته شد (شمارش از صفر)', 'sec block', i.id) + '</div>' : '');
   }, foot: function () { return '<div class="row">' + btn('edit', 'ویرایش', '', this.id) + btn('copy', 'کپی', 'sec', this.id) + btn('del', 'حذف', 'bad', this.id) + '</div>'; }});
 }
 /* بعد از شستن: تعیین دفعات نوبت بعد */
@@ -831,8 +860,8 @@ function render(keep) {
   anim = null;
   if (keep !== 'top') v.scrollTop = y; else v.scrollTop = 0;
   if ($('strip')) { if (sx != null) $('strip').scrollLeft = sx; var s = $('strip').querySelector('[aria-pressed=true]'); if (s) { var a = s.getBoundingClientRect(), b = $('strip').getBoundingClientRect(); if (a.left < b.left || a.right > b.right) $('strip').scrollLeft += a.left - b.left - b.width / 2 + a.width / 2; } }
-  var n = DB.items.filter(function (i) { return i.st === 'ok' && due(i); }).length;
-  $('nav').innerHTML = TABS.map(function (x) { return '<button type="button" data-a="tab" data-v="' + x[0] + '"' + (x[0] === tab ? ' aria-current="page"' : '') + '>' + IC[x[0]] + '<span>' + x[1] + '</span>' + (x[0] === 'wash' && n ? '<span class="bdg" aria-label="' + fa(n) + ' لباس وقت شستن">' + fa(n) + '</span>' : '') + '</button>'; }).join('');
+  var n = DB.items.filter(function (i) { return (i.st === 'ok' && due(i)) || polDue(i); }).length;
+  $('nav').innerHTML = TABS.map(function (x) { return '<button type="button" data-a="tab" data-v="' + x[0] + '"' + (x[0] === tab ? ' aria-current="page"' : '') + '>' + IC[x[0]] + '<span>' + x[1] + '</span>' + (x[0] === 'wash' && n ? '<span class="bdg" aria-label="' + fa(n) + ' مورد منتظر رسیدگی">' + fa(n) + '</span>' : '') + '</button>'; }).join('');
 }
 function go(t) { tab = t; if (t === 'today' || t === 'build') anim = {all: 'drop'}; closeAll(); render('top'); }
 function upd(i) { sug = null; save(); render(); if (ST.length) draw(); }
@@ -873,12 +902,16 @@ var A = {
   copy: function (v) { var d = JSON.parse(JSON.stringify(item(v))), n = newDraft(d.cat); ['id','worn','total','last','washed','st','fit','hide','made','sample'].forEach(function (k) { d[k] = n[k]; }); d.name = ''; close(); form(d, true); },
   del: function (v) { ask('حذف لباس', '«' + esc(iname(item(v))) + '» برای همیشه از کمد حذف شود؟', 'حذف لباس', function () { DB.items = DB.items.filter(function (x) { return x.id !== v; }); closeAll(); upd(); toast('حذف شد'); }); },
   fc: function (v) { var d = top_().d, n = newDraft(v); n.id = d.id; n.c1 = d.c1; n.c2 = d.c2; n.pat = v === 'shoes' ? 'solid' : d.pat; n.name = d.name; n.note = d.note; top_().d = n; draw(); },
-  fk: function (v) { var d = top_().d; d.kind = v; if (d.cat === 'shirt') { if (v === 'tee') { d.occ = ['casual']; d.max = 1; } if (v === 'classic') d.occ = CATS.shirt.occ.slice(); } if (d.cat === 'shoes') d.occ = v === 'oxford' ? ['formal','office','party'] : v === 'sneaker' ? ['casual'] : ['office','casual','party']; if (d.cat === 'pants') d.occ = v === 'formal' ? ['formal','office','party'] : v === 'jeans' ? ['casual'] : ['office','casual']; draw(); },
+  fk: function (v) { var d = top_().d; d.kind = v; if (d.cat === 'shirt') { if (v === 'tee') { d.occ = ['casual']; d.max = 1; } if (v === 'classic') d.occ = CATS.shirt.occ.slice(); } if (d.cat === 'shoes' && top_().isNew) d.pol = polDef('shoes', v, d.pol ? d.pol.last : today()); if (d.cat === 'shoes') d.occ = v === 'oxford' ? ['formal','office','party'] : sporty(v) ? ['casual'] : ['office','casual','party']; if (d.cat === 'pants') d.occ = v === 'formal' ? ['formal','office','party'] : v === 'jeans' ? ['casual'] : ['office','casual']; draw(); },
+  fy: function (v) { top_().d.col = v; draw(); },
+  fw: function (v) { var d = top_().d; d.pol = v ? {t: v, n: d.pol ? d.pol.n : 14, last: d.pol ? d.pol.last : today()} : null; draw(); },
+  fwn: function (v) { top_().d.pol.n = +v; draw(); },
+  pold: function (v) { var i = item(v), old = i.pol.last; if (old === today()) return toast('امروز ثبت شده است'); i.pol.last = today(); upd(); toast(polT(i) + ' ثبت شد. بعدی: ' + jfmt(polNext(i), true), 'برگردان', function () { var x = item(v); if (x && x.pol) { x.pol.last = old; upd(); } }); },
   fp: function (v) { top_().d.pat = v; draw(); }, fca: function (v) { top_().d.care = v; draw(); }, fs: function (v) { tgl(top_().d.se, +v); draw(); }, fo: function (v) { tgl(top_().d.occ, v); draw(); },
   col: function (v, e) { top_().d[e.dataset.k] = v; draw(); },
   fsave: function () { if (saveDraft()) { var m = memOnly; close(); render(); if (!m) toast('ذخیره شد'); } },
-  fmore: function () { var i = saveDraft(); if (i) { var d = newDraft(i.cat); d.kind = i.kind; d.occ = i.occ.slice(); d.se = i.se.slice(); d.max = i.max; d.care = i.care; top_().d = d; draw(); top_().el.querySelector('.bd').scrollTop = 0; render(); toast(iname(i) + ' ذخیره شد؛ بعدی را وارد کن'); } },
-  stp: function (v, e) { var k = e.dataset.k; if (k === 'max') { var d = top_().d; d.max = clamp(d.max + +v, 0, 99); draw(); } else { DB.cfg[k] = clamp(DB.cfg[k] + (k === 'forgot' ? 5 : 1) * v, k === 'forgot' ? 7 : 0, k === 'forgot' ? 365 : 60); sug = null; save(); render(); } },
+  fmore: function () { var i = saveDraft(); if (i) { var d = newDraft(i.cat); d.kind = i.kind; d.col = i.col; d.pol = i.pol ? {t: i.pol.t, n: i.pol.n, last: i.pol.last} : null; d.occ = i.occ.slice(); d.se = i.se.slice(); d.max = i.max; d.care = i.care; top_().d = d; draw(); top_().el.querySelector('.bd').scrollTop = 0; render(); toast(iname(i) + ' ذخیره شد؛ بعدی را وارد کن'); } },
+  stp: function (v, e) { var k = e.dataset.k; if (k === 'max') { var d = top_().d; d.max = clamp(d.max + +v, 0, 99); draw(); } else if (k === 'pol') { var q = top_().d.pol; q.n = clamp(q.n + +v, 1, 365); draw(); } else { DB.cfg[k] = clamp(DB.cfg[k] + (k === 'forgot' ? 5 : 1) * v, k === 'forgot' ? 7 : 0, k === 'forgot' ? 365 : 60); sug = null; save(); render(); } },
   clean: cleanSheet, cleanOk: function () { var s = top_(), i = item(s.id); i.max = s.d.max; i.worn = 0; i.washed = Date.now(); i.st = 'ok'; close(); upd(); toast('«' + iname(i) + '» آمادهٔ پوشیدن است'); },
   away: function (v) { var i = item(v); i.st = i.care === 'dry' ? 'dry' : 'wash'; upd(); }, fixed: function (v) { item(v).st = 'ok'; upd(); }, once: function (v) { var i = item(v); i.worn = Math.max(0, i.max - 1); upd(); toast('یک بار دیگر می‌توانی بپوشی'); },
   season: function (v) { DB.cfg.season = v === 'auto' ? 'auto' : +v; sug = null; save(); render(); },
@@ -908,6 +941,7 @@ document.addEventListener('input', function (e) {
 document.addEventListener('change', function (e) {
   var w = e.target.closest('.dsel'), s = top_(); if (!w || !s) return; var v = readD(w), k = w.dataset.d;
   if (k === 'hide') { if (v <= today()) { toast('تاریخی بعد از امروز انتخاب کن'); return draw(); } item(s.id).hide = v; return upd(); }
+  if (k === 'pol') { if (v > today()) toast('تاریخ آخرین بار نمی‌تواند بعد از امروز باشد'); else s.d.pol.last = v; return draw(); }
   s.d[k] = v; if (k === 'from' && s.d.to < v) s.d.to = v; draw();
 });
 /* ورق زدن با انگشت روی آدمک؛ در چیدمان راست‌به‌چپ، کشیدن به راست = بعدی */
@@ -936,10 +970,10 @@ $('rfile').addEventListener('change', function () {
 /* ═══════════ لباس‌های نمونه ═══════════ */
 function samples() {
   [['shirt','classic','#FAFAF7'],['shirt','classic','#A9CBE4','stripe','#FAFAF7'],['shirt','classic','#6A1F2C'],['shirt','polo','#1F4A38'],['shirt','tee','#8E9194'],
-   ['pants','formal','#4B4E52'],['pants','chino','#C9B08A'],['pants','jeans','#4F6D8C'],['shoes','oxford','#1C1C1E'],['shoes','loafer','#6B4429'],['shoes','sneaker','#FAFAF7'],
+   ['pants','formal','#4B4E52'],['pants','chino','#C9B08A'],['pants','jeans','#4F6D8C'],['shoes','oxford','#1C1C1E'],['shoes','loafer','#6B4429'],['shoes','sneaker','#FAFAF7'],['shoes','ankle','#3F291D'],['shoes','snk','#24509A'],
    ['suit','two','#1E2B4A'],['blazer','two','#8E9194','check','#4B4E52'],['cardigan','btn','#6B6B3A'],['pullover','vneck','#C9982E'],['pullover','crew','#1E2B4A'],['jacket','puffer','#1C1C1E'],['jacket','leather','#6B4429'],['coat','long','#B08650']].forEach(function (x) {
     var d = newDraft(x[0]), k = x[1]; d.kind = k; d.c1 = x[2]; if (x[3]) { d.pat = x[3]; d.c2 = x[4]; } d.sample = true;
-    if (k === 'classic') d.occ = ['formal','office','party','casual']; if (k === 'tee') { d.occ = ['casual']; d.max = 1; } if (k === 'formal' || k === 'oxford') d.occ = ['formal','office','party']; if (k === 'jeans' || k === 'sneaker') d.occ = ['casual']; if (k === 'loafer') d.occ = ['office','casual','party'];
+    if (k === 'classic') d.occ = ['formal','office','party','casual']; if (k === 'tee') { d.occ = ['casual']; d.max = 1; } if (k === 'formal' || k === 'oxford') d.occ = ['formal','office','party']; if (x[0] === 'shoes') d.pol = polDef('shoes', k, today()); if (k === 'jeans' || sporty(k)) d.occ = ['casual']; if (k === 'loafer') d.occ = ['office','casual','party'];
     DB.items.push(normItem(d));
   });
   sug = null; save();
