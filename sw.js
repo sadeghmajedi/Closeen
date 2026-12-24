@@ -1,4 +1,4 @@
-const CACHE = 'closeen-v1.1.0';
+const CACHE = 'closeen-v1.2.0';
 const NET_TIMEOUT_MS = 4000;   // حداکثر انتظار برای شبکه پیش از نشان دادن نسخهٔ کش‌شده
 const FILES = [
   './',
