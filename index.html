@@ -77,6 +77,7 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 .chip[aria-pressed=true] { background:var(--ink); color:#fff; box-shadow:none; font-weight:600; }
 .seg { display:flex; background:var(--linen-d); border-radius:14px; padding:4px; gap:4px; }
 .seg button { flex:1; min-height:42px; border-radius:11px; font-size:15px; }
+.seg.s4 { gap:2px; } .seg.s4 button { font-size:14px; flex:1 1 auto; padding:0 5px; }
 .seg button[aria-pressed=true] { background:var(--card); font-weight:700; }
 
 /* صحنهٔ آدمک */
@@ -177,8 +178,8 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 <input type="file" id="rfile" accept=".json,application/json" hidden>
 <script>
 'use strict';
-var CURRENT_VERSION = '1.2.2';
-var WHATS_NEW = [{v: '1.2.2', items: ['اگر سایت اپ موقتاً خطا بدهد، اپ از نسخهٔ ذخیره‌شده روی گوشی باز می‌شود.']}, {v: '1.2.1', items: ['به‌روزرسانی مطمئن‌تر شد: نسخهٔ جدید بی‌اجازه وسط کار بارگذاری نمی‌شود', 'با اینترنت ضعیف، نسخهٔ قبلی تا رسیدن کامل نسخهٔ جدید سالم می‌ماند']}, {v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
+var CURRENT_VERSION = '1.3.0';
+var WHATS_NEW = [{v: '1.3.0', items: ['پیراهن‌ها «اتوشده» یا «نیاز به اتو» هستند؛ بعد از شستن خودکار به «نیاز به اتو» می‌روند', 'امروز و ست‌ساز: پیشنهاد جدا از اتوشده‌ها و از «نیاز به اتو»', 'کمد: شمارش اتوشده‌ها، فیلتر «نیاز به اتو» و تغییر چند پیراهن با هم', 'شست‌وشو: پیشنهاد جایگزین برای اتو', 'دفعات تا شستن برای لباس‌های قبلی: پیراهن از ۲ به ۳ و شلوار از ۵ به ۸']}, {v: '1.2.2', items: ['اگر سایت اپ موقتاً خطا بدهد، اپ از نسخهٔ ذخیره‌شده روی گوشی باز می‌شود.']}, {v: '1.2.1', items: ['به‌روزرسانی مطمئن‌تر شد: نسخهٔ جدید بی‌اجازه وسط کار بارگذاری نمی‌شود', 'با اینترنت ضعیف، نسخهٔ قبلی تا رسیدن کامل نسخهٔ جدید سالم می‌ماند']}, {v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
 
 /* ═══════════ ابزارها ═══════════ */
 var FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
@@ -301,7 +302,7 @@ function neutral(h) {
 
 /* ═══════════ داده ═══════════ */
 var KEY = 'closeen_db', memOnly = false;
-function blank() { return {v: 1, items: [], outfits: [], wears: [], trip: null, cfg: {season: 'auto', noRepeat: 7, forgot: 60, occ: 'office', seen: '', at: 0, homes: HOMES.slice()}}; }
+function blank() { return {v: 1, items: [], outfits: [], wears: [], trip: null, cfg: {season: 'auto', noRepeat: 7, forgot: 60, occ: 'office', seen: '', at: 0, homes: HOMES.slice(), ironN: 7, mig: 13}}; }
 function arr(a, ok) { return Array.isArray(a) ? a.filter(function (x) { return ok.indexOf(x) >= 0; }) : []; }
 function isIso(s) { return typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s); }
 function sid(s) { return String(s || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); }
@@ -319,7 +320,7 @@ function normItem(x) {
   if (!x || !CATS[x.cat] || !sid(x.id)) return null;
   var c = CATS[x.cat], kd = c.kinds[x.kind] ? x.kind : Object.keys(c.kinds)[0];
   return {id: sid(x.id), cat: x.cat, kind: kd, col: x.col === 'dip' ? 'dip' : 'std', pol: normPol(x, x.cat, kd, isIso(x.made) ? x.made : today()), name: String(x.name || '').slice(0, 60), c1: hx(x.c1), c2: hx(x.c2, '#FAFAF7'),
-    pat: PATS[x.pat] ? x.pat : 'solid', se: arr(x.se, [0,1,2,3]), se2: arr(x.se2 === undefined ? x.se : x.se2, [0,1,2,3]), loc: x.loc === 1 ? 1 : 0, mob: !!x.mob, occ: arr(x.occ, Object.keys(OCC)), max: clamp(Math.round(+x.max) || 0, 0, 99), worn: clamp(Math.round(+x.worn) || 0, 0, 999),
+    pat: PATS[x.pat] ? x.pat : 'solid', se: arr(x.se, [0,1,2,3]), se2: arr(x.se2 === undefined ? x.se : x.se2, [0,1,2,3]), loc: x.loc === 1 ? 1 : 0, mob: !!x.mob, iron: x.cat !== 'shirt' || x.iron !== false, occ: arr(x.occ, Object.keys(OCC)), max: clamp(Math.round(+x.max) || 0, 0, 99), worn: clamp(Math.round(+x.worn) || 0, 0, 999),
     total: Math.max(0, Math.round(+x.total) || 0), last: isIso(x.last) ? x.last : null, washed: +x.washed || 0, care: x.care === 'dry' ? 'dry' : 'home',
     st: ['wash','dry','repair'].indexOf(x.st) >= 0 ? x.st : 'ok', fit: ['tight','loose'].indexOf(x.fit) >= 0 ? x.fit : 'ok', hide: x.hide === 'inf' || isIso(x.hide) ? x.hide : null,
     note: String(x.note || '').slice(0, 300), made: isIso(x.made) ? x.made : today(), sample: !!x.sample};
@@ -329,10 +330,12 @@ function normDb(d) {
   var b = blank(); if (!d || typeof d !== 'object') return b;
   b.items = (Array.isArray(d.items) ? d.items : []).map(normItem).filter(Boolean);
   b.outfits = (Array.isArray(d.outfits) ? d.outfits : []).filter(function (o) { return o && sid(o.id); }).map(function (o) { return {id: sid(o.id), name: String(o.name || '').slice(0, 60), p: normSet(o.p), sample: !!o.sample}; });
-  b.wears = (Array.isArray(d.wears) ? d.wears : []).filter(function (w) { return w && sid(w.id) && isIso(w.date); }).map(function (w) { return {id: sid(w.id), date: w.date, at: +w.at || 0, p: normSet(w.p), cnt: (Array.isArray(w.cnt) ? w.cnt : []).map(function (c) { return {id: sid(c && c.id), last: isIso(c && c.last) ? c.last : null}; })}; });
+  b.wears = (Array.isArray(d.wears) ? d.wears : []).filter(function (w) { return w && sid(w.id) && isIso(w.date); }).map(function (w) { return {id: sid(w.id), date: w.date, at: +w.at || 0, p: normSet(w.p), cnt: (Array.isArray(w.cnt) ? w.cnt : []).map(function (c) { return {id: sid(c && c.id), last: isIso(c && c.last) ? c.last : null, ir: !!(c && c.ir)}; })}; });
   var t = d.trip; if (t && isIso(t.from) && isIso(t.to) && [0,1,2,3].indexOf(t.se) >= 0) b.trip = {name: String(t.name || '').slice(0, 40), from: t.from, to: t.to, se: t.se, h: t.h === 1 ? 1 : 0, hid: t.hid !== false};
   var c = d.cfg || {}, hn = Array.isArray(c.homes) ? c.homes : [];
-  b.cfg = {season: [0,1,2,3].indexOf(c.season) >= 0 ? c.season : 'auto', noRepeat: clamp(c.noRepeat == null ? 7 : Math.round(+c.noRepeat) || 0, 0, 60), forgot: clamp(Math.round(+c.forgot) || 60, 7, 365), occ: OCC[c.occ] ? c.occ : 'office', seen: String(c.seen || ''), at: c.at === 1 ? 1 : 0, homes: HOMES.map(function (n, k) { return String(hn[k] || '').trim().slice(0, 20) || n; })};
+  b.cfg = {season: [0,1,2,3].indexOf(c.season) >= 0 ? c.season : 'auto', noRepeat: clamp(c.noRepeat == null ? 7 : Math.round(+c.noRepeat) || 0, 0, 60), forgot: clamp(Math.round(+c.forgot) || 60, 7, 365), occ: OCC[c.occ] ? c.occ : 'office', seen: String(c.seen || ''), at: c.at === 1 ? 1 : 0, homes: HOMES.map(function (n, k) { return String(hn[k] || '').trim().slice(0, 20) || n; }), ironN: clamp(c.ironN == null ? 7 : Math.round(+c.ironN) || 0, 0, 60), mig: 13};
+  /* یک بار، داده‌های قبل از 1.3.0: پیش‌فرض‌های قدیمی شستن به پیراهن ۳ و شلوار ۸ می‌روند */
+  if (!(+c.mig >= 13)) b.items.forEach(function (i) { if (i.cat === 'shirt' && i.max === 2) i.max = 3; if (i.cat === 'pants' && i.max === 5) i.max = 8; });
   return b;
 }
 var DB = (function () {
@@ -386,6 +389,12 @@ function why(i) {
   return r;
 }
 function ok(i) { return !why(i).length; }
+/* اتو (فقط پیراهن‌ها): «نیاز به اتو» لباس را از لیست خارج نمی‌کند، ولی جدا پیشنهاد می‌شود */
+function needIron(i) { return i.cat === 'shirt' && !i.iron; }
+function ready(i) { return ok(i) && !needIron(i); }
+function ironed(h) { return DB.items.filter(function (i) { return i.cat === 'shirt' && i.iron && i.loc === h && i.st === 'ok' && !due(i); }).length; }
+/* پیراهن‌های تمیز و مناسبِ محل و فصل فعلی که می‌شود اتو کرد؛ اول آنکه مدت بیشتری پوشیده نشده */
+function ironNext() { return DB.items.filter(function (i) { return needIron(i) && ok(i); }).sort(function (a, b) { return (a.last || '') < (b.last || '') ? -1 : (a.last || '') > (b.last || '') ? 1 : 0; }); }
 /* نزدیک‌ترین تاریخ گذشته پاک و سفرِ تمام‌شده بسته می‌شود */
 function tidy() {
   var d = today(), ch = false;
@@ -552,10 +561,12 @@ function judge(p) {
 function setOcc(p) { var ids = setIds(p); return Object.keys(OCC).filter(function (o) { return ids.length && ids.every(function (id) { return item(id).occ.indexOf(o) >= 0; }); }); }
 
 /* ═══════════ پیشنهاد ست ═══════════ */
-function refsFor(k, all) {
+var IR = true; /* پیشنهاد پیراهن از «اتوشده»ها (true) یا از «نیاز به اتو» (false)؛ با هر باز شدن اپ به اتوشده برمی‌گردد */
+function refsFor(k, all, both) {
   var r = [];
   DB.items.forEach(function (i) {
     if (!all && !ok(i)) return;
+    if (!all && !both && i.cat === 'shirt' && i.iron !== IR) return;
     if (i.cat === 'suit') { if (k === 'mid') r.push(i.id + ':j'); if (k === 'bottom') r.push(i.id + ':p'); }
     else if (CATS[i.cat].slot === k) r.push(i.id);
   });
@@ -603,7 +614,7 @@ function wear(p) {
   var d = today(), cnt = [], fin = []; p = live(p);
   setIds(p).forEach(function (id) {
     if (DB.wears.some(function (w) { return w.date === d && w.cnt.some(function (c) { return c.id === id; }); })) return; /* هر لباس روزی یک بار شمرده می‌شود */
-    var i = item(id); cnt.push({id: id, last: i.last}); i.worn++; i.total++; i.last = d; if (due(i)) fin.push(iname(i));
+    var i = item(id); cnt.push({id: id, last: i.last, ir: needIron(i)}); i.iron = true; i.worn++; /* پوشیده شده، پس اتو شده بوده */ i.total++; i.last = d; if (due(i)) fin.push(iname(i));
   });
   var w = {id: uid(), date: d, at: Date.now(), p: p, cnt: cnt}; DB.wears.push(w);
   if (DB.wears.length > 1500) DB.wears = DB.wears.slice(-1500);
@@ -612,7 +623,7 @@ function wear(p) {
 }
 function unwear(id) {
   var w = DB.wears.find(function (x) { return x.id === id; }); if (!w) return;
-  w.cnt.forEach(function (c) { var i = item(c.id); if (!i) return; if (i.washed < w.at) i.worn = Math.max(0, i.worn - 1); i.total = Math.max(0, i.total - 1); if (i.last === w.date) i.last = c.last; });
+  w.cnt.forEach(function (c) { var i = item(c.id); if (!i) return; if (i.washed < w.at) { i.worn = Math.max(0, i.worn - 1); if (c.ir) i.iron = false; } i.total = Math.max(0, i.total - 1); if (i.last === w.date) i.last = c.last; });
   DB.wears = DB.wears.filter(function (x) { return x !== w; }); sug = null; save(); render(); toast('برگردانده شد');
 }
 
@@ -665,22 +676,33 @@ function emptyCloset() {
 }
 function missing(occ) {
   var m = ['top','bottom','shoes'].filter(function (k) { return !refsFor(k).some(function (r) { return rit(r).occ.indexOf(occ) >= 0; }); });
+  if (m[0] === 'top' && refsFor('top', false, true).some(function (r) { return rit(r).occ.indexOf(occ) >= 0; })) {
+    if (IR) return 'پیراهن اتوشدهٔ مناسب «' + OCC[occ] + '» نداری. «نیاز به اتو» را بزن تا از بقیه پیشنهاد بدهم.';
+    return 'پیراهنی مناسب «' + OCC[occ] + '» که نیاز به اتو داشته باشد نیست. «اتوشده» را بزن.';
+  }
   if (!m.length) return 'همهٔ ترکیب‌های ممکن را در ' + fa(DB.cfg.noRepeat) + ' روز اخیر پوشیده‌ای. تعداد روزها را از تنظیمات کم کن یا موقعیت دیگری را انتخاب کن.';
   return 'برای موقعیت «' + OCC[occ] + '» این‌ها در دسترس نیست: ' + m.map(function (k) { return SLOTS[k]; }).join('، ') + '. شاید در منزل دیگر، در شست‌وشو یا خارج از فصل باشد، یا این موقعیت برایش انتخاب نشده باشد.';
 }
 /* دو دکمهٔ منزل؛ on: منزل انتخاب‌شده */
 function homeSeg(a, on, label) { return '<div class="seg" role="group" aria-label="' + label + '">' + [0, 1].map(function (h) { return '<button type="button" data-a="' + a + '" data-v="' + h + '" aria-pressed="' + (on === h) + '">' + esc(hname(h)) + '</button>'; }).join('') + '</div>'; }
+/* انتخاب منبع پیراهن؛ فقط وقتی دیده می‌شود که پیراهنِ نیاز به اتو وجود داشته باشد */
+function ironSeg() {
+  if (!DB.items.some(needIron)) { IR = true; return ''; }
+  var r = refsFor('top', false, true).map(rit), n = r.filter(needIron).length;
+  return '<div class="seg" role="group" aria-label="پیراهن از کدام گروه">' + [[1, 'اتوشده', r.length - n], [0, 'نیاز به اتو', n]].map(function (x) { return '<button type="button" data-a="ir" data-v="' + x[0] + '" aria-pressed="' + (IR === !!x[0]) + '">' + x[1] + ' (' + fa(x[2]) + ')</button>'; }).join('') + '</div>';
+}
+function ironNote(p) { var i = rit(p.top); return i && needIron(i) ? '<div class="note li" style="margin-top:10px"><span class="grow">این پیراهن قبل از پوشیدن اتو لازم دارد.</span>' + btn('irond', 'اتو کردم', 'sm', i.id) + '</div>' : ''; }
 function vToday() {
   if (!DB.items.length) return emptyCloset();
   var h = '<div style="margin-bottom:12px">' + homeSeg('goHome', DB.cfg.at, 'الان کجا هستی؟') + '</div>', t = DB.trip, d = today(), occ = DB.cfg.occ;
   if (t) h += '<div class="note" style="margin-bottom:14px">' + (tripOn(d) ? '<b>حالت سفر' + (t.name ? '؛ ' + esc(t.name) : '') + '</b> تا ' + jfmt(t.to, true) + '، لباس‌های ' + SEASONS[t.se] + '، ' + esc(hname(t.h)) + ' فعال‌اند.' : 'سفر' + (t.name ? ' ' + esc(t.name) : '') + ' از ' + jfmt(t.from, true) + ' شروع می‌شود.') + ' <button type="button" class="link" data-a="trip">ویرایش</button></div>';
-  h += occList();
+  var is = ironSeg(); h += occList() + (is ? '<div style="margin-top:12px">' + is + '</div>' : '');
   if (!sug) { sug = suggest({occ: occ}); sugI = 0; }
   if (!sug.length) h += '<div class="card" style="margin-top:12px"><b>ستی برای امروز پیدا نشد</b><p class="mut" style="margin:4px 0 12px">' + missing(occ) + '</p><div class="row">' + btn('tab', 'دیدن کمد', 'sec sm', 'closet') + btn('add', 'افزودن لباس', 'sm') + '</div></div>';
   else {
     var p = sug[sugI].p;
     h += '<div class="stage" data-swipe="sug" style="margin-top:12px">' + figure(p, anim) + (sug.length > 1 ? '<button type="button" class="arrow prv" data-a="sug" data-v="-1" aria-label="ست قبلی">' + IC.r + '</button><button type="button" class="arrow nx" data-a="sug" data-v="1" aria-label="ست بعدی">' + IC.l + '</button>' : '') + '</div>' +
-      '<p class="mut" style="text-align:center;margin-top:8px">' + names(p) + '</p>' + scoreBox(p) +
+      '<p class="mut" style="text-align:center;margin-top:8px">' + names(p) + '</p>' + ironNote(p) + scoreBox(p) +
       '<div class="row" style="margin-top:12px">' + btn('wearSug', 'امروز پوشیدم') + btn('editSug', 'تغییر در ست‌ساز', 'sec') + '</div>';
   }
   var w = DB.wears.filter(function (x) { return x.date === d; });
@@ -701,19 +723,21 @@ function vCloset() {
   if (!DB.items.length) return emptyCloset();
   var I = DB.items.filter(function (i) { return F.home === '' || i.loc === +F.home; });
   var h = '<div class="seg" role="group" aria-label="کدام کمد" style="margin-bottom:14px">' + [['','هر دو کمد'],['0',esc(hname(0))],['1',esc(hname(1))]].map(function (x) { return '<button type="button" data-a="fhome" data-v="' + x[0] + '" aria-pressed="' + (F.home === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    '<h2 class="hs">' + fa(I.length) + ' لباس <small>' + fa(I.filter(ok).length) + ' تا الان قابل استفاده</small></h2><div class="cats">';
+    '<h2 class="hs">' + fa(I.length) + ' لباس <small>' + fa(I.filter(ready).length) + ' تا الان قابل استفاده</small></h2><div class="cats">';
   Object.keys(CATS).forEach(function (k) {
     var l = I.filter(function (i) { return i.cat === k; }); if (!l.length && F.cat !== k) return;
-    h += '<button type="button" data-a="fcat" data-v="' + k + '" aria-pressed="' + (F.cat === k) + '"><b>' + fa(l.length) + '</b>' + CATS[k].t + '<small>' + fa(l.filter(ok).length) + ' آماده</small></button>';
+    h += '<button type="button" data-a="fcat" data-v="' + k + '" aria-pressed="' + (F.cat === k) + '"><b>' + fa(l.length) + '</b>' + CATS[k].t + '<small>' + fa(l.filter(ready).length) + ' آماده</small></button>';
   });
-  h += '</div><div class="row" style="margin:12px 0">' + btn('stats', 'آمار کامل', 'sec sm') + btn('selMode', F.sel ? 'پایان انتخاب' : 'انتخاب چند لباس', 'sec sm') + '</div>';
-  h += '<div class="seg" role="group" aria-label="نمایش">' + [['all','همه'],['on','قابل استفاده'],['off','خارج از لیست']].map(function (x) { return '<button type="button" data-a="fuse" data-v="' + x[0] + '" aria-pressed="' + (F.use === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
-  var l = I.filter(function (i) { return (!F.cat || i.cat === F.cat) && (F.use === 'all' || ok(i) === (F.use === 'on')); });
+  var sh = I.some(function (i) { return i.cat === 'shirt'; }) && (!F.cat || F.cat === 'shirt'), hs = F.home === '' ? [0, 1] : [+F.home];
+  if (!sh && F.use === 'iron') F.use = 'all';
+  h += '</div>' + (sh ? '<div class="card" style="margin-top:12px"><b>پیراهن‌های اتوشده</b>' + hs.filter(function (x) { return DB.items.some(function (i) { return i.cat === 'shirt' && i.loc === x; }); }).map(function (x) { var n = ironed(x), N = DB.cfg.ironN; return '<div class="kv"><span>' + esc(hname(x)) + '</span><b>' + fa(n) + ' از ' + fa(N) + (n > N ? ' <span>(بیشتر از جا)</span>' : '') + '</b></div>'; }).join('') + '</div>' : '') + '<div class="row" style="margin:12px 0">' + btn('stats', 'آمار کامل', 'sec sm') + btn('selMode', F.sel ? 'پایان انتخاب' : 'انتخاب چند لباس', 'sec sm') + '</div>';
+  h += '<div class="seg' + (sh ? ' s4' : '') + '" role="group" aria-label="نمایش">' + [['all','همه'],['on',F.cat === 'shirt' ? 'اتوشده' : sh ? 'آماده' : 'قابل استفاده']].concat(sh ? [['iron','نیاز به اتو']] : [], [['off','خارج از لیست']]).map(function (x) { return '<button type="button" data-a="fuse" data-v="' + x[0] + '" aria-pressed="' + (F.use === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  var l = I.filter(function (i) { return (!F.cat || i.cat === F.cat) && (F.use === 'all' || (F.use === 'on' ? ready(i) : F.use === 'iron' ? needIron(i) : !ok(i))); });
   var co = Object.keys(CATS); l.sort(function (a, b) { return co.indexOf(a.cat) - co.indexOf(b.cat) || lab(b.c1).L - lab(a.c1).L; });
-  h += l.length ? '<div class="grid" style="margin-top:12px">' + l.map(function (i) { return '<button type="button" class="tile' + (ok(i) || F.sel ? '' : ' off') + '" data-a="' + (F.sel ? 'selTile' : 'item') + '" data-v="' + i.id + '"' + (F.sel ? ' aria-pressed="' + !!F.sel[i.id] + '"' : '') + '>' + (F.sel ? '<span class="ck">' + IC.ok + '</span>' : '') + thumb(i) + '<b>' + esc(iname(i)) + '</b>' + (ok(i) ? pips(i) : '<span>' + tags(i) + '</span>') + '</button>'; }).join('') + '</div>' : '<p class="mut" style="text-align:center;padding:30px 0">با این فیلتر لباسی نیست.</p>';
+  h += l.length ? '<div class="grid" style="margin-top:12px">' + l.map(function (i) { return '<button type="button" class="tile' + (ok(i) || F.sel ? '' : ' off') + '" data-a="' + (F.sel ? 'selTile' : 'item') + '" data-v="' + i.id + '"' + (F.sel ? ' aria-pressed="' + !!F.sel[i.id] + '"' : '') + '>' + (F.sel ? '<span class="ck">' + IC.ok + '</span>' : '') + thumb(i) + '<b>' + esc(iname(i)) + '</b>' + (ready(i) ? pips(i) : '<span>' + tags(i) + (needIron(i) ? ' <span class="tag w">نیاز به اتو</span>' : '') + '</span>') + '</button>'; }).join('') + '</div>' : '<p class="mut" style="text-align:center;padding:30px 0">با این فیلتر لباسی نیست.</p>';
   if (F.sel) {
     var n = Object.keys(F.sel).length, all = l.length && l.every(function (i) { return F.sel[i.id]; });
-    return h + '<div class="fab selb"><div class="kv"><b>' + (n ? fa(n) + ' لباس انتخاب شده' : 'لباس‌ها را انتخاب کن') + '</b><button type="button" class="link" data-a="selAll">' + (all ? 'هیچ‌کدام' : 'همهٔ این فهرست') + '</button></div><div class="row">' + btn('selLoc', 'به ' + esc(hname(0)), 'sm', 0) + btn('selLoc', 'به ' + esc(hname(1)), 'sm', 1) + '</div><div class="row">' + btn('selMob', 'همراه شوند', 'sec sm', 1) + btn('selMob', 'ثابت شوند', 'sec sm', 0) + '</div></div>';
+    return h + '<div class="fab selb"><div class="kv"><b>' + (n ? fa(n) + ' لباس انتخاب شده' : 'لباس‌ها را انتخاب کن') + '</b><button type="button" class="link" data-a="selAll">' + (all ? 'هیچ‌کدام' : 'همهٔ این فهرست') + '</button></div><div class="row">' + btn('selLoc', 'به ' + esc(hname(0)), 'sm', 0) + btn('selLoc', 'به ' + esc(hname(1)), 'sm', 1) + '</div><div class="row">' + btn('selMob', 'همراه شوند', 'sec sm', 1) + btn('selMob', 'ثابت شوند', 'sec sm', 0) + '</div>' + (Object.keys(F.sel).some(function (x) { var i = item(x); return i && i.cat === 'shirt'; }) ? '<div class="row">' + btn('selIron', 'اتوشده', 'sec sm', 1) + btn('selIron', 'نیاز به اتو', 'sec sm', 0) + '</div>' : '') + '</div>';
   }
   return h + '<div class="fab">' + btn('add', IC.plus + 'افزودن ' + (F.cat ? CATS[F.cat].t : 'لباس'), 'cop') + '</div>';
 }
@@ -728,18 +752,19 @@ function vBuild() {
   if (!DB.items.length) return emptyCloset();
   var h = '<div class="seg" role="group" style="margin-bottom:12px">' + [['make','چیدن ست'],['mine','ست‌های من (' + fa(DB.outfits.length) + ')']].map(function (x) { return '<button type="button" data-a="bview" data-v="' + x[0] + '" aria-pressed="' + (B.view === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
   if (B.view === 'mine') return h + (DB.outfits.length ? '<div class="grid">' + DB.outfits.map(function (o) {
-    var p = live(o.p), j = judge(p), n = setIds(p).filter(function (id) { return !ok(item(id)); }).length, lost = SK.some(function (k) { return o.p[k] && !p[k]; });
-    return '<div class="oc"><button type="button" data-a="openSet" data-v="' + o.id + '" style="width:100%">' + figure(p).replace('class="fig"', '') + '<b>' + esc(o.name || 'ست بی‌نام') + '</b></button><div class="mut">' + (j ? 'هماهنگی ' + fa(j.s) : '') + '</div>' + (n || lost ? '<span class="tag w">' + (lost ? 'یک قطعه حذف شده' : fa(n) + ' قطعه خارج از لیست') + '</span>' : '<span class="tag">آماده</span>') + '<div class="x">' + btn('wearSet', 'پوشیدم', 'sm', o.id) + '</div></div>';
+    var p = live(o.p), j = judge(p), n = setIds(p).filter(function (id) { return !ok(item(id)); }).length, lost = SK.some(function (k) { return o.p[k] && !p[k]; }), ni = p.top && needIron(rit(p.top));
+    return '<div class="oc"><button type="button" data-a="openSet" data-v="' + o.id + '" style="width:100%">' + figure(p).replace('class="fig"', '') + '<b>' + esc(o.name || 'ست بی‌نام') + '</b></button><div class="mut">' + (j ? 'هماهنگی ' + fa(j.s) : '') + '</div>' + (n || lost ? '<span class="tag w">' + (lost ? 'یک قطعه حذف شده' : fa(n) + ' قطعه خارج از لیست') + '</span>' : ni ? '<span class="tag w">پیراهن نیاز به اتو</span>' : '<span class="tag">آماده</span>') + '<div class="x">' + btn('wearSet', 'پوشیدم', 'sm', o.id) + '</div></div>';
   }).join('') + '</div>' : '<div class="empty card"><p class="mut">هنوز ستی ذخیره نکرده‌ای. یکی بچین و «ذخیره» را بزن.</p>' + btn('bview', 'چیدن اولین ست', '', 'make') + '</div>');
   B.p = live(B.p);
-  var k = B.slot, r = stripRefs(k), any = setIds(B.p).length;
+  var is = ironSeg(), k = B.slot, r = stripRefs(k), any = setIds(B.p).length;
+  if (is) h += '<div style="margin-bottom:12px">' + is + '</div>';
   h += '<div class="stage" data-swipe="piece">' + figure(B.p, anim, true) + '<button type="button" class="arrow prv" data-a="piece" data-v="-1" aria-label="' + SLOTS[k] + ' قبلی">' + IC.r + '</button><button type="button" class="arrow nx" data-a="piece" data-v="1" aria-label="' + SLOTS[k] + ' بعدی">' + IC.l + '</button></div>';
   h += '<div class="slots" role="group" aria-label="کدام قطعه عوض شود">' + SK.map(function (s) { var i = rit(B.p[s]); return '<button type="button" data-a="slot" data-k="' + s + '" aria-pressed="' + (s === k) + '">' + (B.lock[s] ? '<span class="lk">' + IC.lock + '</span>' : '') + (i ? thumb(i, rpart(B.p[s])) : '<span class="mut" style="padding-top:10px">خالی</span>') + '<span>' + SLOTS[s] + '</span></button>'; }).join('') + '</div>';
   h += '<div class="hs" style="margin:14px 0 4px;font-size:16px"><span>' + SLOT_LONG[k] + '</span>' + (B.p[k] ? '<button type="button" class="link" data-a="lock" aria-pressed="' + !!B.lock[k] + '">' + (B.lock[k] ? 'رها کن' : 'همین بماند') + '</button>' : '') + '</div>';
   h += r.length ? '<div class="strip" id="strip"><button type="button" data-a="pick" data-v="" aria-pressed="' + !B.p[k] + '"><span class="mut" style="margin:auto">هیچ‌کدام</span></button>' + r.map(function (x) { return mini(x, 'pick', x === B.p[k]); }).join('') + '</div>' : '<p class="mut">در این بخش لباس آماده‌ای نیست. گزینهٔ زیر را روشن کن یا لباس اضافه کن.</p>';
   h += '<button type="button" class="tog" role="switch" aria-checked="' + B.all + '" data-a="ball"><span>لباس‌های خارج از لیست هم نشان داده شوند</span><i></i></button>';
   h += btn('complete', IC.dice + (any ? 'بقیه را تو بچین' : 'یک ست بچین'), 'cop block');
-  h += warnOut(B.p) + scoreBox(B.p);
+  h += warnOut(B.p) + ironNote(B.p) + scoreBox(B.p);
   if (any) { var oc = setOcc(B.p); if (oc.length) h += '<p class="mut" style="margin-top:8px">مناسب برای: ' + oc.map(function (o) { return OCC[o]; }).join('، ') + '</p>';
     h += '<div class="row" style="margin-top:12px">' + btn('wearB', 'امروز پوشیدم') + btn('saveSet', B.id ? 'ذخیرهٔ تغییرات' : 'ذخیرهٔ ست', 'sec') + '</div><div class="row" style="margin-top:10px">' + btn('clearB', 'شروع از نو', 'sec sm') + (B.id ? btn('delSet', 'حذف این ست', 'bad sm') : '') + '</div>'; }
   return h;
@@ -758,6 +783,8 @@ function vWash() {
   function row(i, sub, b) { return '<div class="card"><div class="li"><button type="button" class="th" data-a="item" data-v="' + i.id + '" aria-label="جزئیات ' + esc(iname(i)) + '">' + thumb(i) + '</button><div class="grow"><b>' + esc(iname(i)) + '</b><div class="mut">' + sub + away(i) + '</div></div></div><div class="row" style="margin-top:10px">' + b + '</div></div>'; }
   var h = '<h2 class="hs">وقت شستن <small>' + fa(dn.length) + ' لباس</small></h2>';
   h += dn.length ? dn.map(function (i) { return row(i, fa(i.worn) + ' بار پوشیده شده · ' + (i.care === 'dry' ? 'خشک‌شویی' : 'شست‌وشوی خانگی'), btn('clean', 'شسته شد', 'sm', i.id) + btn('away', i.care === 'dry' ? 'رفت خشک‌شویی' : 'در حال شستن', 'sec sm', i.id) + btn('once', 'یک بار دیگر', 'sec sm', i.id)); }).join('') : '<div class="card mut">فعلاً چیزی برای شستن نیست. هر بار «امروز پوشیدم» را بزنی، شمارش جلو می‌رود.</div>';
+  var fr = DB.cfg.ironN - ironed(DB.cfg.at), nxI = fr > 0 ? ironNext() : [];
+  if (nxI.length) h += '<h2 class="hs">جایگزین برای اتو <small>' + fa(ironed(DB.cfg.at)) + ' از ' + fa(DB.cfg.ironN) + ' اتوشده در ' + esc(hname(DB.cfg.at)) + '</small></h2>' + nxI.slice(0, Math.min(5, fr + 2)).map(function (i) { return '<div class="card li"><button type="button" class="th" data-a="item" data-v="' + i.id + '" aria-label="جزئیات ' + esc(iname(i)) + '">' + thumb(i) + '</button><div class="grow"><b>' + esc(iname(i)) + '</b><div class="mut">' + (i.last ? 'آخرین بار ' + ago(i.last) : 'هنوز نپوشیده‌ای') + '</div></div>' + btn('irond', 'اتو کردم', 'sm', i.id) + '</div>'; }).join('');
   var pd = DB.items.filter(polDue), pn = DB.items.filter(function (i) { return i.pol && i.st !== 'repair' && !polDue(i); }).sort(function (a, b) { return polNext(a) < polNext(b) ? -1 : 1; });
   if (pd.length) h += '<h2 class="hs">وقت واکس و پولیش <small>' + fa(pd.length) + ' کفش</small></h2>' + pd.map(polRow).join('');
   if (aw.length) h += '<h2 class="hs">بیرون از کمد</h2>' + aw.map(function (i) { return row(i, i.st === 'wash' ? 'در حال شستن' : i.st === 'dry' ? 'در خشک‌شویی' : 'نیاز به تعمیر', i.st === 'repair' ? btn('fixed', 'تعمیر شد', 'sm', i.id) : btn('clean', 'تمیز است و برگشت', 'sm', i.id)); }).join('');
@@ -773,7 +800,7 @@ function vSet() {
   return '<h2 class="hs">منزل‌ها</h2><div class="card">' + [0, 1].map(function (k) { return '<div class="f"' + (k ? ' style="margin:0"' : '') + '><label for="hn' + k + '">' + CLIM[k] + ' <span class="mut">(' + fa(DB.items.filter(function (i) { return i.loc === k; }).length) + ' لباس)</span></label><input class="inp" id="hn' + k + '" data-h="' + k + '" maxlength="20" value="' + esc(hname(k)) + '"></div>'; }).join('') + '</div>' +
     '<h2 class="hs">فصل</h2><div class="card"><p class="mut" style="margin-bottom:10px">خودکار یعنی از تاریخ شمسی گوشی. فصل‌های مناسب هر لباس برای هر منزل جدا تعیین می‌شود.</p><div class="chips">' + chip('season', 'auto', 'خودکار (' + SEASONS[a] + ')', c.season === 'auto') + SEASONS.map(function (s, n) { return chip('season', n, s, c.season === n); }).join('') + '</div></div>' +
     '<div class="card">' + (DB.trip ? '<b>سفر' + (DB.trip.name ? ' ' + esc(DB.trip.name) : '') + '</b><p class="mut">' + jfmt(DB.trip.from, true) + ' تا ' + jfmt(DB.trip.to, true) + ' · مثل ' + SEASONS[DB.trip.se] + '، ' + esc(hname(DB.trip.h)) + '</p>' : '<b>حالت سفر</b><p class="mut">چند روز به شهری با هوای متفاوت می‌روی؟ لباس‌های آن فصل موقتاً فعال می‌شوند.</p>') + '<div style="margin-top:10px">' + btn('trip', DB.trip ? 'ویرایش سفر' : 'تنظیم سفر', 'sec sm block') + '</div></div>' +
-    '<h2 class="hs">پیشنهادها</h2><div class="card"><div class="f"><span class="lb">تا چند روز ست تکراری پیشنهاد نشود؟</span>' + stepper('noRepeat', c.noRepeat, 'روز') + '</div><div class="f" style="margin:0"><span class="lb">بعد از چند روز نپوشیدن، «فراموش‌شده» حساب شود؟</span>' + stepper('forgot', c.forgot, 'روز') + '</div></div>' +
+    '<h2 class="hs">پیشنهادها</h2><div class="card"><div class="f"><span class="lb">تا چند روز ست تکراری پیشنهاد نشود؟</span>' + stepper('noRepeat', c.noRepeat, 'روز') + '</div><div class="f"><span class="lb">در هر منزل برای چند پیراهن اتوشده جا داری؟</span>' + stepper('ironN', c.ironN, 'پیراهن') + '</div><div class="f" style="margin:0"><span class="lb">بعد از چند روز نپوشیدن، «فراموش‌شده» حساب شود؟</span>' + stepper('forgot', c.forgot, 'روز') + '</div></div>' +
     '<h2 class="hs">پشتیبان</h2><div class="card"><p class="mut" style="margin-bottom:10px">همه‌چیز فقط روی همین گوشی است. اگر اپ را از صفحهٔ هوم پاک کنی، داده‌ها هم پاک می‌شوند؛ هر چند وقت یک بار فایل پشتیبان بگیر.</p><div class="row">' + btn('bkSave', 'ذخیرهٔ پشتیبان', 'sm') + btn('bkLoad', 'بازیابی', 'sec sm') + '</div></div>' +
     (smp ? '<div style="margin-top:10px">' + btn('unsample', 'پاک کردن لباس‌های نمونه', 'bad block') + '</div>' : '') +
     '<h2 class="hs">درباره اپلیکیشن</h2><div class="card"><p style="margin-bottom:10px">Closeen کمد دیجیتال شخصی است: آمار لباس‌ها، ساختن ست، پیشنهاد بر اساس رنگ و فصل، و یادآوری وقت شستن. امتیاز هماهنگی از چند قاعدهٔ سادهٔ ترکیب رنگ حساب می‌شود و فقط راهنماست؛ سلیقهٔ خودت مقدم است.</p><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><svg viewBox="0 -470 1415 690" style="width:64px;flex:none" role="img" aria-label="سین"><use href="#gW" fill="#94502B"/></svg><p class="mut">«سین» در زبان پهلوی به معنای پرندهٔ شکاری بزرگ است.</p></div><div class="kv"><span>نسخه</span><b>' + fa(CURRENT_VERSION) + '</b></div>' + btn('chk', 'بررسی به‌روزرسانی', 'sec sm block') + '</div>';
@@ -800,7 +827,7 @@ function dsel(id, iso, past) { /* past: برای تاریخ‌های گذشته�
 function readD(el) { var g = function (p) { return +el.querySelector('[data-p=' + p + ']').value; }, y = g('y'), m = g('m'); return jToIso(y, m, Math.min(g('d'), jMonthLen(y, m))); }
 
 /* فرم لباس */
-function newDraft(cat) { var c = CATS[cat]; return {id: uid(), cat: cat, kind: Object.keys(c.kinds)[0], col: 'std', pol: polDef(cat, Object.keys(c.kinds)[0], today()), name: '', c1: cat === 'shirt' ? '#A9CBE4' : cat === 'shoes' ? '#3F291D' : '#1E2B4A', c2: '#FAFAF7', pat: 'solid', se: c.se.slice(), se2: (c.se2 || c.se).slice(), loc: DB.cfg.at, mob: false, occ: c.occ.slice(), max: c.wear, worn: 0, total: 0, last: null, washed: 0, care: c.care, st: 'ok', fit: 'ok', hide: null, note: '', made: today(), sample: false}; }
+function newDraft(cat) { var c = CATS[cat]; return {id: uid(), cat: cat, kind: Object.keys(c.kinds)[0], col: 'std', pol: polDef(cat, Object.keys(c.kinds)[0], today()), name: '', c1: cat === 'shirt' ? '#A9CBE4' : cat === 'shoes' ? '#3F291D' : '#1E2B4A', c2: '#FAFAF7', pat: 'solid', se: c.se.slice(), se2: (c.se2 || c.se).slice(), loc: DB.cfg.at, mob: false, iron: true, occ: c.occ.slice(), max: c.wear, worn: 0, total: 0, last: null, washed: 0, care: c.care, st: 'ok', fit: 'ok', hide: null, note: '', made: today(), sample: false}; }
 function pal2(k, v) {
   return '<div class="sws">' + COLORS.map(function (c) { return '<button type="button" class="sw" data-a="col" data-k="' + k + '" data-v="' + c[1] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '" aria-pressed="' + (c[1] === v) + '"></button>'; }).join('') + '</div><div class="cus"><input type="color" id="cc_' + k + '" data-c="' + k + '" value="' + v.toLowerCase() + '"><label for="cc_' + k + '" style="margin:0">رنگ دلخواه <span class="mut">نزدیک به: <span data-cn="' + k + '">' + colorName(v) + '</span></span></label></div>';
 }
@@ -817,6 +844,7 @@ function form(d, isNew) {
       '<div class="f"><span class="lb">الان در کدام کمد است؟</span>' + homeSeg('floc', d.loc, 'محل لباس') + '<div class="chips" style="margin-top:10px">' + chip('fmob', 0, 'ثابت', !d.mob) + chip('fmob', 1, 'همراه', d.mob) + '</div><p class="mut" style="margin-top:6px">«همراه» یعنی معمولاً بین دو منزل جابه‌جا می‌شود.</p></div>' +
       [0, 1].map(function (h) { return '<div class="f"><span class="lb">فصل‌های مناسب در ' + esc(hname(h)) + ' <span class="mut">(' + CLIM[h] + ')</span></span><div class="chips">' + SEASONS.map(function (s, n) { return chip(h ? 'fs2' : 'fs', n, s, seOf(d, h).indexOf(n) >= 0); }).join('') + '</div></div>'; }).join('') +
       '<div class="f"><span class="lb">موقعیت‌ها</span><div class="chips">' + Object.keys(OCC).map(function (k) { return chip('fo', k, OCC[k], d.occ.indexOf(k) >= 0); }).join('') + '</div></div>' +
+      (d.cat === 'shirt' ? '<div class="f"><span class="lb">اتو</span><div class="chips">' + chip('fir', 1, 'اتوشده', d.iron) + chip('fir', 0, 'نیاز به اتو', !d.iron) + '</div></div>' : '') +
       (d.cat === 'shoes' ? '<div class="f"><span class="lb">یادآوری واکس یا پولیش</span><div class="chips">' + chip('fw', '', 'خاموش', !d.pol) + chip('fw', 'wax', 'واکس', d.pol && d.pol.t === 'wax') + chip('fw', 'polish', 'پولیش', d.pol && d.pol.t === 'polish') + '</div></div>' +
         (d.pol ? '<div class="f"><span class="lb">هر چند وقت یک بار؟</span><div class="chips" style="margin-bottom:10px">' + [[7,'هر هفته'],[14,'هر ۲ هفته'],[21,'هر ۳ هفته'],[30,'ماهی یک بار']].map(function (x) { return chip('fwn', x[0], x[1], d.pol.n === x[0]); }).join('') + '</div>' + stepper('pol', d.pol.n, 'روز') + '</div><div class="f"><span class="lb">آخرین بار کی انجام شد؟</span>' + dsel('pol', d.pol.last, true) + '<p class="mut" style="margin-top:6px">یادآوری بعدی: ' + jfmt(polNext(d), true) + '، چه کفش را پوشیده باشی چه نه.</p></div>' : '') : '') +
       '<div class="f"><span class="lb">بعد از چند بار پوشیدن شسته شود؟</span>' + stepper('max', d.max, 'بار', 'بدون یادآوری') + '</div>' +
@@ -837,6 +865,7 @@ function detail(id) {
     var w = tags(i), hd = i.hide && i.hide !== 'inf';
     return '<div class="pv">' + thumb(i) + '<p>' + esc(iname(i)) + '</p></div>' + (w ? '<p class="note" style="margin-bottom:14px">الان خارج از لیست است: ' + w + '</p>' : '') +
       '<div class="row" style="margin-bottom:18px">' + btn('with', 'ست با این', 'cop', i.id) + btn('wear1', 'امروز پوشیدم', 'sec', i.id) + '</div>' +
+      (i.cat === 'shirt' ? '<div class="f"><span class="lb">اتو</span><div class="seg">' + [[1,'اتوشده'],[0,'نیاز به اتو']].map(function (x) { return '<button type="button" data-a="iron" data-v="' + x[0] + '" aria-pressed="' + (i.iron === !!x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' : '') +
       '<div class="f"><span class="lb">محل</span>' + homeSeg('loc', i.loc, 'محل لباس') + '<div class="chips" style="margin-top:10px">' + chip('mob', 0, 'ثابت', !i.mob) + chip('mob', 1, 'همراه', i.mob) + '</div></div>' +
       '<div class="f"><span class="lb">اندازه</span><div class="seg">' + [['ok','اندازه است'],['tight','تنگ شده'],['loose','گشاد شده']].map(function (x) { return '<button type="button" data-a="fit" data-v="' + x[0] + '" aria-pressed="' + (i.fit === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="f"><span class="lb">کنار گذاشتن از لیست</span><div class="chips">' + chip('hide', '', 'در لیست', !i.hide) + chip('hide', 'date', 'تا تاریخ…', hd) + chip('hide', 'inf', 'تا اطلاع ثانوی', i.hide === 'inf') + '</div>' + (hd ? '<div style="margin-top:10px">' + dsel('hide', i.hide) + '<p class="mut" style="margin-top:6px">در این تاریخ خودش به لیست برمی‌گردد.</p></div>' : '') + '</div>' +
@@ -849,7 +878,7 @@ function detail(id) {
 /* بعد از شستن: تعیین دفعات نوبت بعد */
 function cleanSheet(id) {
   var i = item(id);
-  open({t: 'شسته شد', id: id, d: {max: i.max}, body: function () { return '<div class="pv">' + thumb(i) + '<p>' + esc(iname(i)) + '</p></div><div class="f"><span class="lb">این بار بعد از چند بار پوشیدن خبرت کنم؟</span>' + stepper('max', this.d.max, 'بار', 'بدون یادآوری') + '</div>'; }, foot: function () { return btn('cleanOk', 'آمادهٔ پوشیدن است', 'block'); }});
+  open({t: 'شسته شد', id: id, d: {max: i.max}, body: function () { return '<div class="pv">' + thumb(i) + '<p>' + esc(iname(i)) + '</p></div><div class="f"><span class="lb">این بار بعد از چند بار پوشیدن خبرت کنم؟</span>' + stepper('max', this.d.max, 'بار', 'بدون یادآوری') + '</div>'; }, foot: function () { return i.cat === 'shirt' ? '<div class="row">' + btn('cleanOk', 'تمیز است، نیاز به اتو', '', 0) + btn('cleanOk', 'اتو هم شد', 'sec', 1) + '</div>' : btn('cleanOk', 'آمادهٔ پوشیدن است', 'block', 1); }});
 }
 /* رفتن به منزل دیگر: لباس‌های همراهی که به فصل مقصد می‌خورند از قبل تیک خورده‌اند */
 function moveSheet(to) {
@@ -969,9 +998,14 @@ var A = {
   fp: function (v) { top_().d.pat = v; draw(); }, fca: function (v) { top_().d.care = v; draw(); }, fs: function (v) { tgl(top_().d.se, +v); draw(); }, fo: function (v) { tgl(top_().d.occ, v); draw(); },
   col: function (v, e) { top_().d[e.dataset.k] = v; draw(); },
   fsave: function () { if (saveDraft()) { var m = memOnly; close(); render(); if (!m) toast('ذخیره شد'); } },
-  fmore: function () { var i = saveDraft(); if (i) { var d = newDraft(i.cat); d.kind = i.kind; d.col = i.col; d.pol = i.pol ? {t: i.pol.t, n: i.pol.n, last: i.pol.last} : null; d.occ = i.occ.slice(); d.se = i.se.slice(); d.se2 = i.se2.slice(); d.loc = i.loc; d.mob = i.mob; d.max = i.max; d.care = i.care; top_().d = d; draw(); top_().el.querySelector('.bd').scrollTop = 0; render(); toast(iname(i) + ' ذخیره شد؛ بعدی را وارد کن'); } },
+  fmore: function () { var i = saveDraft(); if (i) { var d = newDraft(i.cat); d.kind = i.kind; d.col = i.col; d.pol = i.pol ? {t: i.pol.t, n: i.pol.n, last: i.pol.last} : null; d.occ = i.occ.slice(); d.se = i.se.slice(); d.se2 = i.se2.slice(); d.loc = i.loc; d.mob = i.mob; d.iron = i.iron; d.max = i.max; d.care = i.care; top_().d = d; draw(); top_().el.querySelector('.bd').scrollTop = 0; render(); toast(iname(i) + ' ذخیره شد؛ بعدی را وارد کن'); } },
   stp: function (v, e) { var k = e.dataset.k; if (k === 'max') { var d = top_().d; d.max = clamp(d.max + +v, 0, 99); draw(); } else if (k === 'pol') { var q = top_().d.pol; q.n = clamp(q.n + +v, 1, 365); draw(); } else { DB.cfg[k] = clamp(DB.cfg[k] + (k === 'forgot' ? 5 : 1) * v, k === 'forgot' ? 7 : 0, k === 'forgot' ? 365 : 60); sug = null; save(); render(); } },
-  clean: cleanSheet, cleanOk: function () { var s = top_(), i = item(s.id); i.max = s.d.max; i.worn = 0; i.washed = Date.now(); i.st = 'ok'; close(); upd(); toast('«' + iname(i) + '» آمادهٔ پوشیدن است'); },
+  clean: cleanSheet, cleanOk: function (v) { var s = top_(), i = item(s.id); i.max = s.d.max; i.worn = 0; i.washed = Date.now(); i.st = 'ok'; i.iron = i.cat !== 'shirt' || v === '1'; close(); upd(); toast('«' + iname(i) + '» ' + (i.iron ? 'آمادهٔ پوشیدن است' : 'تمیز است و نیاز به اتو دارد')); },
+  /* اتو */
+  ir: function (v) { IR = v === '1'; sug = null; anim = {all: 'drop'}; var i = rit(B.p.top); if (tab === 'build' && i && !B.lock.top && i.iron !== IR) B.p.top = null; render(); },
+  iron: function (v) { item(top_().id).iron = v === '1'; upd(); }, fir: function (v) { top_().d.iron = v === '1'; draw(); },
+  irond: function (v) { var i = item(v); i.iron = true; upd(); toast('«' + iname(i) + '» اتوشده است', 'برگردان', function () { var x = item(v); if (x) { x.iron = false; upd(); } }); },
+  selIron: function (v) { Object.keys(F.sel).forEach(function (x) { var i = item(x); if (!i || i.cat !== 'shirt') delete F.sel[x]; }); selDo('iron', v === '1', function (n) { return n + ' پیراهن ' + (v === '1' ? 'اتوشده' : 'نیاز به اتو') + ' شد'; }); },
   away: function (v) { var i = item(v); i.st = i.care === 'dry' ? 'dry' : 'wash'; upd(); }, fixed: function (v) { item(v).st = 'ok'; upd(); }, once: function (v) { var i = item(v); i.worn = Math.max(0, i.max - 1); upd(); toast('یک بار دیگر می‌توانی بپوشی'); },
   season: function (v) { DB.cfg.season = v === 'auto' ? 'auto' : +v; sug = null; save(); render(); },
   ts: function (v) { top_().d.se = +v; draw(); }, th: function (v) { top_().d.h = +v; draw(); }, thid: function () { top_().d.hid = !top_().d.hid; draw(); },

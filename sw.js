@@ -1,4 +1,8 @@
-const CACHE = 'closeen-v1.2.2';
+const CACHE = 'closeen-v1.3.0';
+const VERSION = CACHE.slice('closeen-v'.length);
+// v1.3.0: محتوای HTML پیش از ذخیره کنترل می‌شود (پاسخ 200 با محتوای اشتباه یا نسخهٔ قدیمی کش را خراب نکند)
+const htmlVersion = t => /<\/html>\s*$/.test(t) ? (t.match(/CURRENT_VERSION = '(\d+\.\d+\.\d+)'/) || [])[1] || null : null;
+const older = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i]; return false; };
 const NET_TIMEOUT_MS = 4000;   // حداکثر انتظار برای شبکه پیش از نشان دادن نسخهٔ کش‌شده
 const FILES = [
   './manifest.json',
@@ -15,7 +19,10 @@ self.addEventListener('install', e => {
     // بقیه (آیکون، فونت) اختیاری‌اند. skipWaiting فقط بعد از کامل شدن کش.
     fetch(new Request('./index.html', {cache: 'reload'})).then(res => {
       if (!res.ok) throw new Error('index.html ' + res.status);
-      return caches.open(CACHE).then(cache => Promise.all([cache.put('./', res.clone()), cache.put('./index.html', res)])
+      return res.clone().text().then(t => {
+        if (htmlVersion(t) !== VERSION) throw new Error('index.html: ' + htmlVersion(t));   // نسخهٔ قبلی می‌ماند و بعداً دوباره تلاش می‌شود
+        return caches.open(CACHE);
+      }).then(cache => Promise.all([cache.put('./', res.clone()), cache.put('./index.html', res)])
         .then(() => Promise.all(FILES.map(f => cache.add(new Request(f, {cache: 'reload'})).catch(() => null)))));
     }).then(() => self.skipWaiting())
   );
@@ -40,7 +47,10 @@ self.addEventListener('fetch', e => {
   // می‌ماند. حالا حداکثر NET_TIMEOUT_MS منتظر شبکه می‌مانیم و بعد نسخهٔ کش‌شده؛ شبکه در پس‌زمینه کش را به‌روز می‌کند.
   if (e.request.mode === 'navigate' || e.request.destination === 'document') {
     const net = fetch(e.request).then(res => {
-      if (res && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); }
+      if (res && res.status === 200) {
+        const copy = res.clone();
+        res.clone().text().then(t => { const v = htmlVersion(t); if (v && !older(v, VERSION)) return caches.open(CACHE).then(c => c.put('./index.html', copy)); }).catch(() => {});
+      }
       return res;
     });
     const fromCache = () => caches.match('./index.html').then(r => r || caches.match('./'));
