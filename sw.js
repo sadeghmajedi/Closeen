@@ -1,4 +1,4 @@
-const CACHE = 'closeen-v1.3.0';
+const CACHE = 'closeen-v1.4.0';
 const VERSION = CACHE.slice('closeen-v'.length);
 // v1.3.0: محتوای HTML پیش از ذخیره کنترل می‌شود (پاسخ 200 با محتوای اشتباه یا نسخهٔ قدیمی کش را خراب نکند)
 const htmlVersion = t => /<\/html>\s*$/.test(t) ? (t.match(/CURRENT_VERSION = '(\d+\.\d+\.\d+)'/) || [])[1] || null : null;
