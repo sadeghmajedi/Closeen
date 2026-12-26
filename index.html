@@ -179,8 +179,8 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 <input type="file" id="rfile" accept=".json,application/json" hidden>
 <script>
 'use strict';
-var CURRENT_VERSION = '1.4.0';
-var WHATS_NEW = [{v: '1.4.0', items: ['ترتیب تب‌های کمد: اتوشده، نیاز به اتو، خارج از لیست، همه؛ کمد با «اتوشده» باز می‌شود', 'وضعیت اتو برای شلوار، کت‌وشلوار و کت تک هم اضافه شد', '«نیاز به اتو» در امروز و ست‌ساز: ست‌هایی که حداقل یک قطعه‌شان اتو لازم دارد']}, {v: '1.3.0', items: ['پیراهن‌ها «اتوشده» یا «نیاز به اتو» هستند؛ بعد از شستن خودکار به «نیاز به اتو» می‌روند', 'امروز و ست‌ساز: پیشنهاد جدا از اتوشده‌ها و از «نیاز به اتو»', 'کمد: شمارش اتوشده‌ها، فیلتر «نیاز به اتو» و تغییر چند پیراهن با هم', 'شست‌وشو: پیشنهاد جایگزین برای اتو', 'دفعات تا شستن برای لباس‌های قبلی: پیراهن از ۲ به ۳ و شلوار از ۵ به ۸']}, {v: '1.2.2', items: ['اگر سایت اپ موقتاً خطا بدهد، اپ از نسخهٔ ذخیره‌شده روی گوشی باز می‌شود.']}, {v: '1.2.1', items: ['به‌روزرسانی مطمئن‌تر شد: نسخهٔ جدید بی‌اجازه وسط کار بارگذاری نمی‌شود', 'با اینترنت ضعیف، نسخهٔ قبلی تا رسیدن کامل نسخهٔ جدید سالم می‌ماند']}, {v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
+var CURRENT_VERSION = '1.5.0';
+var WHATS_NEW = [{v: '1.5.0', items: ['طراحی تازهٔ همهٔ لباس‌ها، کفش‌ها و آدمک', '«سلیقهٔ من» در تنظیمات: ترکیب‌هایی که نمی‌پسندی و اهمیت قاعده‌های رنگ', 'دکمهٔ «این ست را دوست ندارم»', 'شلوارک در دستهٔ شلوار', 'کفش بنددار یا بدون بند برای همهٔ مدل‌ها به‌جز کالج']}, {v: '1.4.0', items: ['ترتیب تب‌های کمد: اتوشده، نیاز به اتو، خارج از لیست، همه؛ کمد با «اتوشده» باز می‌شود', 'وضعیت اتو برای شلوار، کت‌وشلوار و کت تک هم اضافه شد', '«نیاز به اتو» در امروز و ست‌ساز: ست‌هایی که حداقل یک قطعه‌شان اتو لازم دارد']}, {v: '1.3.0', items: ['پیراهن‌ها «اتوشده» یا «نیاز به اتو» هستند؛ بعد از شستن خودکار به «نیاز به اتو» می‌روند', 'امروز و ست‌ساز: پیشنهاد جدا از اتوشده‌ها و از «نیاز به اتو»', 'کمد: شمارش اتوشده‌ها، فیلتر «نیاز به اتو» و تغییر چند پیراهن با هم', 'شست‌وشو: پیشنهاد جایگزین برای اتو', 'دفعات تا شستن برای لباس‌های قبلی: پیراهن از ۲ به ۳ و شلوار از ۵ به ۸']}, {v: '1.2.2', items: ['اگر سایت اپ موقتاً خطا بدهد، اپ از نسخهٔ ذخیره‌شده روی گوشی باز می‌شود.']}, {v: '1.2.1', items: ['به‌روزرسانی مطمئن‌تر شد: نسخهٔ جدید بی‌اجازه وسط کار بارگذاری نمی‌شود', 'با اینترنت ضعیف، نسخهٔ قبلی تا رسیدن کامل نسخهٔ جدید سالم می‌ماند']}, {v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
 
 /* ═══════════ ابزارها ═══════════ */
 var FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
@@ -259,8 +259,8 @@ var PATS = {solid: 'ساده', stripe: 'راه‌راه', check: 'چهارخان
 /* wear: پیش‌فرض دفعات پوشیدن تا شستن (قابل تغییر برای هر لباس)؛ ۰ = بدون یادآوری */
 var CATS = {
   shirt:    {t: 'پیراهن', slot: 'top', wear: 3, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {classic: 'آستین‌بلند', short: 'آستین‌کوتاه', polo: 'پولوشرت', tee: 'تی‌شرت'}},
-  pants:    {t: 'شلوار', slot: 'bottom', wear: 8, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {formal: 'پارچه‌ای', chino: 'کتان', jeans: 'جین'}},
-  shoes:    {t: 'کفش', slot: 'shoes', wear: 0, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {oxford: 'رسمی بنددار', loafer: 'کالج', ankle: 'نیم‌بوت', boot: 'بوت', sneaker: 'کتانی', snk: 'اسنیکرز'}},
+  pants:    {t: 'شلوار', slot: 'bottom', wear: 8, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {formal: 'پارچه‌ای', chino: 'کتان', jeans: 'جین', short: 'شلوارک'}},
+  shoes:    {t: 'کفش', slot: 'shoes', wear: 0, care: 'home', se: [0,1,2,3], occ: ['office','casual'], kinds: {oxford: 'رسمی', loafer: 'کالج', ankle: 'نیم‌بوت', boot: 'بوت', sneaker: 'کتانی', snk: 'اسنیکرز'}},
   suit:     {t: 'کت‌وشلوار', slot: 'mid', wear: 8, care: 'dry', se: [0,2,3], se2: [0,1,2,3], occ: ['formal','office','party'], kinds: {two: 'دو دکمه', one: 'یک دکمه'}},
   blazer:   {t: 'کت تک', slot: 'mid', wear: 10, care: 'dry', se: [0,2,3], se2: [0,1,2,3], occ: ['office','party','casual'], kinds: {two: 'دو دکمه', one: 'یک دکمه'}},
   cardigan: {t: 'ژاکت', slot: 'mid', wear: 6, care: 'home', se: [3], se2: [0,2,3], occ: ['office','casual'], kinds: {btn: 'دکمه‌دار', zip: 'زیپ‌دار'}},
@@ -303,12 +303,30 @@ function neutral(h) {
 
 /* ═══════════ داده ═══════════ */
 var KEY = 'closeen_db', memOnly = false;
-function blank() { return {v: 1, items: [], outfits: [], wears: [], trip: null, cfg: {season: 'auto', noRepeat: 7, forgot: 60, occ: 'office', seen: '', at: 0, homes: HOMES.slice(), ironN: 7, mig: 13}}; }
+function blank() { return {v: 1, items: [], outfits: [], wears: [], trip: null, cfg: {season: 'auto', noRepeat: 7, forgot: 60, occ: 'office', seen: '', at: 0, homes: HOMES.slice(), ironN: 7, mig: 13, taste: normTaste()}}; }
+/* سلیقهٔ من. انتخابگرها: «دسته» یا «دسته.مدل». قاعده یعنی یک لباس از a با یک لباس از b پیشنهاد نشود */
+var TRULES = [
+  {id: 'r1', a: ['shirt.polo'], b: ['blazer','suit'], t: 'پولوشرت با کت تک یا کت‌وشلوار'},
+  {id: 'r2', a: ['shoes.sneaker','shoes.snk'], b: ['suit'], t: 'کتانی یا اسنیکرز با کت‌وشلوار'},
+  {id: 'r3', a: ['pants.short'], b: ['blazer','suit','jacket','coat'], t: 'شلوارک با کت یا بالاپوش'},
+  {id: 'r4', a: ['pants.short'], b: ['shoes.oxford','shoes.ankle','shoes.boot'], t: 'شلوارک با کفش رسمی، نیم‌بوت یا بوت'}
+];
+var TW = {acc: 'رنگ‌های شاخص و خنثی', con: 'تضاد پیراهن و شلوار', suit: 'هم‌رنگی کت و شلوار', pat: 'لباس‌های طرح‌دار', shoe: 'رنگ کفش با شلوار'};
+function selList() { var r = []; Object.keys(CATS).forEach(function (c) { r.push(c); if (c === 'shirt' || c === 'pants' || c === 'shoes') Object.keys(CATS[c].kinds).forEach(function (k) { r.push(c + '.' + k); }); }); return r; }
+function selT(s) { var q = s.split('.'), c = CATS[q[0]], k = q[1] && c.kinds[q[1]]; return !k ? (q[0] === 'shirt' || q[0] === 'pants' || q[0] === 'shoes' ? 'هر ' : '') + c.t : (q[0] === 'pants' && q[1] !== 'short' ? 'شلوار ' : s === 'shirt.classic' || s === 'shirt.short' ? 'پیراهن ' : s === 'shoes.oxford' || s === 'shoes.loafer' ? 'کفش ' : '') + k; }
+function normTaste(t) {
+  t = t || {}; var ok = selList(), w = {}; Object.keys(TW).forEach(function (k) { w[k] = t.w && (t.w[k] === 0 || t.w[k] === 2) ? t.w[k] : 1; });
+  return {off: arr(t.off, TRULES.map(function (r) { return r.id; })), w: w,
+    own: (Array.isArray(t.own) ? t.own : []).filter(function (r) { return r && sid(r.id) && ok.indexOf(r.a) >= 0 && ok.indexOf(r.b) >= 0; }).slice(0, 60).map(function (r) { return {id: sid(r.id), a: r.a, b: r.b}; }),
+    no: (Array.isArray(t.no) ? t.no : []).filter(function (k) { return typeof k === 'string' && /^[a-z0-9:]+\|[a-z0-9:]*\|[a-z0-9:]+$/i.test(k); }).slice(-300)};
+}
 function arr(a, ok) { return Array.isArray(a) ? a.filter(function (x) { return ok.indexOf(x) >= 0; }) : []; }
 function isIso(s) { return typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s); }
 function sid(s) { return String(s || '').replace(/[^a-z0-9]/gi, '').slice(0, 24); }
 /* کفش: کتانی و اسنیکرز اسپرت‌اند و یادآوری واکسشان پیش‌فرض خاموش است */
 function sporty(k) { return k === 'sneaker' || k === 'snk'; }
+/* بند کفش: کالج همیشه بدون بند؛ پیش‌فرض نیم‌بوت هم بدون بند (کش کنار) */
+function laceDef(k) { return k !== 'loafer' && k !== 'ankle'; }
 function polDef(cat, kind, last) { return cat === 'shoes' && !sporty(kind) ? {t: 'wax', n: 14, last: last} : null; }
 function normPol(x, cat, kind, made) {
   if (cat !== 'shoes') return null; if (x.pol === undefined) return polDef(cat, kind, made); /* دادهٔ نسخهٔ 1.0.0 */
@@ -320,7 +338,7 @@ function hasCol(i) { return i.cat === 'shirt' && (i.kind === 'classic' || i.kind
 function normItem(x) {
   if (!x || !CATS[x.cat] || !sid(x.id)) return null;
   var c = CATS[x.cat], kd = c.kinds[x.kind] ? x.kind : Object.keys(c.kinds)[0];
-  return {id: sid(x.id), cat: x.cat, kind: kd, col: x.col === 'dip' ? 'dip' : 'std', pol: normPol(x, x.cat, kd, isIso(x.made) ? x.made : today()), name: String(x.name || '').slice(0, 60), c1: hx(x.c1), c2: hx(x.c2, '#FAFAF7'),
+  return {id: sid(x.id), cat: x.cat, kind: kd, col: x.col === 'dip' ? 'dip' : 'std', lace: x.cat !== 'shoes' || kd === 'loafer' ? false : x.lace === undefined ? laceDef(kd) : !!x.lace, pol: normPol(x, x.cat, kd, isIso(x.made) ? x.made : today()), name: String(x.name || '').slice(0, 60), c1: hx(x.c1), c2: hx(x.c2, '#FAFAF7'),
     pat: PATS[x.pat] ? x.pat : 'solid', se: arr(x.se, [0,1,2,3]), se2: arr(x.se2 === undefined ? x.se : x.se2, [0,1,2,3]), loc: x.loc === 1 ? 1 : 0, mob: !!x.mob, iron: !canIron(x) || x.iron !== false, occ: arr(x.occ, Object.keys(OCC)), max: clamp(Math.round(+x.max) || 0, 0, 99), worn: clamp(Math.round(+x.worn) || 0, 0, 999),
     total: Math.max(0, Math.round(+x.total) || 0), last: isIso(x.last) ? x.last : null, washed: +x.washed || 0, care: x.care === 'dry' ? 'dry' : 'home',
     st: ['wash','dry','repair'].indexOf(x.st) >= 0 ? x.st : 'ok', fit: ['tight','loose'].indexOf(x.fit) >= 0 ? x.fit : 'ok', hide: x.hide === 'inf' || isIso(x.hide) ? x.hide : null,
@@ -334,7 +352,8 @@ function normDb(d) {
   b.wears = (Array.isArray(d.wears) ? d.wears : []).filter(function (w) { return w && sid(w.id) && isIso(w.date); }).map(function (w) { return {id: sid(w.id), date: w.date, at: +w.at || 0, p: normSet(w.p), cnt: (Array.isArray(w.cnt) ? w.cnt : []).map(function (c) { return {id: sid(c && c.id), last: isIso(c && c.last) ? c.last : null, ir: !!(c && c.ir)}; })}; });
   var t = d.trip; if (t && isIso(t.from) && isIso(t.to) && [0,1,2,3].indexOf(t.se) >= 0) b.trip = {name: String(t.name || '').slice(0, 40), from: t.from, to: t.to, se: t.se, h: t.h === 1 ? 1 : 0, hid: t.hid !== false};
   var c = d.cfg || {}, hn = Array.isArray(c.homes) ? c.homes : [];
-  b.cfg = {season: [0,1,2,3].indexOf(c.season) >= 0 ? c.season : 'auto', noRepeat: clamp(c.noRepeat == null ? 7 : Math.round(+c.noRepeat) || 0, 0, 60), forgot: clamp(Math.round(+c.forgot) || 60, 7, 365), occ: OCC[c.occ] ? c.occ : 'office', seen: String(c.seen || ''), at: c.at === 1 ? 1 : 0, homes: HOMES.map(function (n, k) { return String(hn[k] || '').trim().slice(0, 20) || n; }), ironN: clamp(c.ironN == null ? 7 : Math.round(+c.ironN) || 0, 0, 60), mig: 13};
+  b.cfg = {season: [0,1,2,3].indexOf(c.season) >= 0 ? c.season : 'auto', noRepeat: clamp(c.noRepeat == null ? 7 : Math.round(+c.noRepeat) || 0, 0, 60), forgot: clamp(Math.round(+c.forgot) || 60, 7, 365), occ: OCC[c.occ] ? c.occ : 'office', seen: String(c.seen || ''), at: c.at === 1 ? 1 : 0, homes: HOMES.map(function (n, k) { return String(hn[k] || '').trim().slice(0, 20) || n; }), ironN: clamp(c.ironN == null ? 7 : Math.round(+c.ironN) || 0, 0, 60), mig: 13, taste: normTaste(c.taste)};
+  b.cfg.taste.no = b.cfg.taste.no.filter(function (k) { return k.split('|').every(function (r) { return !r || b.items.some(function (i) { return i.id === rid(r); }); }); });
   /* یک بار، داده‌های قبل از 1.3.0: پیش‌فرض‌های قدیمی شستن به پیراهن ۳ و شلوار ۸ می‌روند */
   if (!(+c.mig >= 13)) b.items.forEach(function (i) { if (i.cat === 'shirt' && i.max === 2) i.max = 3; if (i.cat === 'pants' && i.max === 5) i.max = 8; });
   return b;
@@ -355,7 +374,7 @@ function rid(ref) { return ref ? ref.split(':')[0] : null; }
 function rpart(ref) { return ref && ref.indexOf(':') > 0 ? ref.split(':')[1] : ''; }
 function rit(ref) { return ref ? item(rid(ref)) : null; }
 function iname(i) { return i.name || autoName(i); }
-function autoName(i) { var c = CATS[i.cat], k = i.cat === 'shirt' && (i.kind === 'polo' || i.kind === 'tee') ? c.kinds[i.kind] : i.cat === 'pants' && i.kind === 'jeans' ? 'شلوار جین' : i.cat === 'shoes' ? (i.kind === 'oxford' ? 'کفش رسمی' : i.kind === 'loafer' ? 'کفش کالج' : c.kinds[i.kind]) : c.t; return k + (hasCol(i) && i.col === 'dip' ? ' یقه‌دیپلمات' : '') + ' ' + colorName(i.c1) + (i.pat !== 'solid' ? ' ' + PATS[i.pat] : ''); }
+function autoName(i) { var c = CATS[i.cat], k = i.cat === 'shirt' && (i.kind === 'polo' || i.kind === 'tee') ? c.kinds[i.kind] : i.cat === 'pants' && i.kind === 'jeans' ? 'شلوار جین' : i.cat === 'pants' && i.kind === 'short' ? 'شلوارک' : i.cat === 'shoes' ? (i.kind === 'oxford' ? 'کفش رسمی' : i.kind === 'loafer' ? 'کفش کالج' : c.kinds[i.kind]) : c.t; return k + (hasCol(i) && i.col === 'dip' ? ' یقه‌دیپلمات' : '') + (i.cat === 'shoes' && i.kind !== 'loafer' && !!i.lace !== laceDef(i.kind) ? (i.lace ? ' بنددار' : ' بدون بند') : '') + ' ' + colorName(i.c1) + (i.pat !== 'solid' ? ' ' + PATS[i.pat] : ''); }
 function refName(r) { var i = rit(r); return i ? (rpart(r) === 'j' ? 'کتِ ' : rpart(r) === 'p' ? 'شلوارِ ' : '') + iname(i) : ''; }
 /* نسخه‌ای از ست که قطعه‌های حذف‌شده را ندارد */
 function live(p) { var o = {}; SK.forEach(function (k) { o[k] = rit(p[k]) ? p[k] : null; }); return o; }
@@ -407,7 +426,6 @@ function tidy() {
 
 /* ═══════════ طرح لباس‌ها (SVG) ═══════════ */
 var pid = 0;
-function mir(s) { return s + '<g transform="matrix(-1 0 0 1 200 0)">' + s + '</g>'; }
 function pal(i) {
   var L = lab(i.c1).L, dark = L < 34, defs = '', f = i.c1, c = i.c2;
   if (i.pat !== 'solid') {
@@ -420,97 +438,186 @@ function pal(i) {
   }
   return {f: f, defs: defs, s: dark ? mix(i.c1, '#FFFFFF', .3) : mix(i.c1, '#000000', .34), d: dark ? mix(i.c1, '#FFFFFF', .2) : mix(i.c1, '#000000', .14), c: i.c1};
 }
-function P(d, f, s, w) { return '<path d="' + d + '" fill="' + (f || 'none') + '"' + (s ? ' stroke="' + s + '" stroke-width="' + (w || 1.5) + '" stroke-linejoin="round" stroke-linecap="round"' : '') + '/>'; }
-function dot(x, y, r, f) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>'; }
-var DRAW = {
-  shirt: function (i, p, fig) {
-    var hem = fig && (i.kind === 'classic') ? 210 : 232, longS = i.kind === 'classic';
-    var sl = longS ? 'M67 74Q56 78 53 93L38 205L53 210L69 122Z' : 'M67 74Q55 78 51 94L43 134L64 141L70 118Z';
-    var o = mir(P(sl, p.f, p.s) + (longS ? P('M39.5 195L54.5 200', 0, p.s, 1.3) : ''));
-    var neck = i.kind === 'tee' ? 'Q100 84 116 65' : 'L100 80L116 65';
-    o += P('M84 65L67 74L66 122Q69 170 67 ' + hem + 'H133Q131 170 134 122L133 74L116 65' + (i.kind === 'tee' ? 'Q100 86 84 65Z' : 'L100 80Z'), p.f, p.s);
-    if (i.kind === 'tee') return o + P('M84 65Q100 86 116 65', 0, p.s, 3);
-    o += hasCol(i) && i.col === 'dip' ? mir(P('M85 53Q91 60 98.6 63L99.4 80Q90 76 82.5 66Z', p.f, p.s)) + dot(100, 71, 1.6, p.s) : mir(P('M84 63L100 80L89 93L79 69Z', i.kind === 'polo' ? p.d : p.f, p.s));
-    var end = i.kind === 'polo' ? 122 : hem;
-    o += P('M100 81V' + end, 0, p.s, 1.3);
-    for (var y = 94; y < end - 6; y += i.kind === 'polo' ? 12 : 21) o += dot(103.4, y, 1.7, p.s);
-    if (i.kind !== 'polo') o += P('M112 112H126V126L119 130L112 126Z', 0, p.s, 1.1);
-    return o;
-  },
-  pants: function (i, p) {
-    var o = P('M68 203H132L138 246L134 395H109L101 264H99L91 395H66L62 246Z', p.f, p.s) + P('M67 213H133', 0, p.s, 1.2) + P('M100 213V262', 0, p.s, 1.2) + dot(100, 208, 1.8, p.s);
-    if (i.kind === 'formal') o += mir(P('M81 224L79 392', 0, p.d, 1.8) + P('M72 214L66 236', 0, p.s, 1.1));
-    if (i.kind === 'chino') o += mir(P('M76 214L65 238', 0, p.s, 1.3) + P('M66 388H91', 0, p.s, 1));
-    if (i.kind === 'jeans') { var t = '#C98B45'; o += mir('<g stroke-dasharray="3 2">' + P('M69 215Q72 232 86 230L87 215', 0, t, 1.3) + P('M65.5 250L69 390', 0, t, 1.1) + P('M67 388H91', 0, t, 1.1) + '</g>'); }
-    return o;
-  },
-  jk: function (i, p) { /* کت تک و کتِ کت‌وشلوار */
-    var by = i.kind === 'one' ? 182 : 170;
-    var half = P('M67 73Q53 77 49 94L33 211L53 216L70 124Z', p.f, p.s) + dot(41, 204, 1.4, p.s) + dot(42, 198, 1.4, p.s);
-    var body = P('M85 62L65 73Q65 146 60 244Q78 254 94 249L100.8 ' + by + 'Z', p.f, p.s) + P('M85 62L77 69L71 108L81 113L77 120L100.6 ' + by + 'Z', p.d, p.s, 1.3) + P('M66 204H83V211H66', 0, p.s, 1.2);
-    return mir(half) + '<g transform="matrix(-1 0 0 1 200 0)">' + body + P('M72 128H83', 0, p.s, 1.6) + '</g>' + body + dot(99, by - 1, 2.4, p.s) + (i.kind === 'one' ? '' : dot(97, by + 20, 2.4, p.s));
-  },
-  cardigan: function (i, p) {
-    var half = P('M67 73Q54 77 50 93L35 203L53 208L70 124Z', p.f, p.s) + P('M36.5 193L54.5 198', 0, p.s, 1.3);
-    var body = P('M84 62L65 73Q66 140 62 232H100V126Z', p.f, p.s) + P('M84 62L100 126V232', 0, p.d, 5) + P('M62 223H100', 0, p.s, 1.3);
-    var o = mir(half) + mir(body) + P('M100 126V232', 0, p.s, 1.3);
-    if (i.kind === 'zip') return o + P('M100 126V232', 0, p.s, 2.6) + P('M100 128V138', 0, '#C9B08A', 3);
-    for (var y = 136; y < 226; y += 21) o += dot(100, y, 2.6, p.s);
-    return o;
-  },
-  pullover: function (i, p) {
-    var half = P('M67 73Q54 77 50 93L35 203L53 208L70 124Z', p.f, p.s) + P('M36.5 193L54.5 198', 0, p.s, 1.3);
-    var nk = i.kind === 'vneck' ? 'L100 104L82 62Z' : 'Q100 94 82 62Z';
-    var o = mir(half) + P('M82 62L65 73Q66 140 62 230Q100 236 138 230Q134 140 135 73L118 62' + nk, p.f, p.s) + P(i.kind === 'vneck' ? 'M82 62L100 104L118 62' : 'M82 62Q100 94 118 62', 0, p.d, 4) + P('M63 220Q100 226 137 220', 0, p.s, 1.3);
-    if (i.kind === 'turtle') o += P('M85 48Q100 53 115 48L118 63Q100 88 82 63Z', p.f, p.s) + P('M84 56Q100 62 116 56', 0, p.s, 1.1);
-    return o;
-  },
-  jacket: function (i, p) {
-    var half = P('M66 71Q50 74 45 93L29 206L53 213L71 126Z', p.f, p.s), o, body = P('M83 58L62 71Q62 140 58 234Q74 239 89 236V84Z', p.f, p.s) + P('M83 58L79 52Q88 50 92 62L89 86Z', p.d, p.s, 1.3);
-    if (i.kind === 'puffer') { half += P('M44 100L70 108M41 124L68 132M37 148L65 156M34 172L61 180M31 194L56 202', 0, p.s, 1.2); body += P('M63 100Q76 105 89 100M62 126Q76 131 89 126M61 152Q75 157 89 152M60 178Q75 183 89 178M59 204Q74 209 89 204', 0, p.s, 1.2); }
-    if (i.kind === 'bomber') { half += P('M30.5 194L55 201', 0, p.s, 1.6); body += P('M59 222Q74 227 89 224', 0, p.s, 1.6) + P('M68 176L78 200', 0, p.s, 1.6); }
-    if (i.kind === 'leather') { body += P('M83 58L89 84L87 120L70 100L76 90L72 84Z', p.d, p.s, 1.3) + P('M66 160L82 152', 0, '#C9CBCC', 1.8) + P('M65 196L80 190', 0, '#C9CBCC', 1.8); }
-    return mir(half) + mir(body + P('M89 86V236', 0, i.kind === 'puffer' ? p.s : '#A9A9A6', 1.8));
-  },
-  coat: function (i, p) {
-    var h = i.kind === 'long' ? 334 : 286, half = P('M66 71Q50 74 46 93L30 212L54 218L71 126Z', p.f, p.s);
-    var body = P('M84 58L62 71Q62 160 54 ' + h + 'Q74 ' + (h + 6) + ' 91 ' + (h + 2) + 'L92 170L84 58Z', p.f, p.s) + P('M84 58L74 66L68 116L80 122L76 130L92 172Z', p.d, p.s, 1.3) + P('M62 214L80 218V226L61 222', 0, p.s, 1.3);
-    return mir(half) + mir(body) + dot(88, 190, 2.6, p.s) + dot(87.5, 214, 2.6, p.s);
-  },
-  shoes: function (i, p) { /* نمای روبه‌رو روی آدمک */
-    var sole = sporty(i.kind) ? '#F1EFEA' : mix(p.c, '#000000', .5);
-    var o = P('M67 390H91L94 408Q95 419 80 419Q64 419 64 408Z', p.f, p.s) + P('M64 412Q79 421 94 412L93 419Q79 424 65 419Z', sole, p.s, 1);
-    if (i.kind === 'boot') o = P('M67 368H91V394H67Z', p.f, p.s) + o;
-    if (i.kind === 'ankle') o = P('M67 380H91V396H67Z', p.f, p.s) + o;
-    if (i.kind === 'snk') o += P('M62 409Q79 418 96 409L96 420Q79 426 62 420Z', sole, p.s, 1.2) + P('M63 415Q79 422 95 415', 0, p.c, 1.6);
-    o += i.kind === 'ankle' ? '' : i.kind === 'loafer' ? P('M69 401H90', 0, p.s, 3) : P('M75 397H86M74 402H87', 0, sporty(i.kind) ? '#F1EFEA' : p.s, 1.7);
-    return mir(o);
+/* طرح لباس‌ها از v1.5.0: سایه‌روشن با گرادیان و بدون filter (برای سرعت روی گوشی). نیمهٔ چپ کشیده و با mr آینه می‌شود.
+   D.<دسته>(لباس، fig) مختصات آدمک ۲۰۰×۴۳۰؛ D.shoeSide نمای کنار کفش برای فهرست‌ها */
+var ND = (function () {
+  var gid = 0;
+  function mr(s) { return s + '<g transform="matrix(-1 0 0 1 200 0)">' + s + '</g>'; }
+  function T(c) { /* رنگ‌های مشتق از رنگ لباس */
+    var L = lab(c).L, dk = L < 30;
+    return {c: c, dk: dk, L: L, line: dk ? mix(c, '#FFFFFF', .2) : mix(c, '#000000', L > 80 ? .3 : .42), deep: mix(c, '#000000', dk ? .45 : .3), lite: mix(c, '#FFFFFF', dk ? .13 : .22), lap: dk ? mix(c, '#FFFFFF', .07) : mix(c, '#000000', .06)};
   }
-};
-function shoeSide(i, p) {
-  if (i.kind === 'ankle') return P('M16 15H48L50 34Q58 43 80 46Q107 49 108 62H12Q11 40 16 15Z', p.f, p.s) + P('M26 16L28 38Q34 43 39 37L41 16Z', p.d, p.s, 1.3) + P('M30 17L31.500 39M35 17L35.500 39', 0, p.s, 1) + P('M10 61H109V67H40L36 72H11Z', mix(p.c, '#000000', .5), p.s, 1.2);
-  if (i.kind === 'snk') return P('M13 25Q20 33 32 28L45 18Q55 33 80 40Q108 45 109 58H12Q9 42 13 25Z', p.f, p.s) + P('M13 25Q17 41 14 57H29Q32 42 27 30Q19 32 13 25ZM84 41Q80 49 84 58H109Q108 46 84 41Z', p.d, p.s, 1.2) + P('M49 24L41 32M55 30L47 39M62 34L55 44', 0, '#F1EFEA', 2.6) + P('M36 55Q52 53 66 44', 0, '#F1EFEA', 3.4) + P('M7 56H111Q115 66 110 73H16Q6 73 7 56Z', '#F1EFEA', p.s, 1.3) + P('M10 65Q60 61 112 65', 0, p.c, 2.2);
-  var sn = i.kind === 'sneaker', sole = sn ? '#F1EFEA' : mix(p.c, '#000000', .5), o = '';
-  if (i.kind === 'boot') o += P('M14 6H50L52 36Q62 44 84 47Q108 50 108 62H12Q10 40 14 6Z', p.f, p.s) + P('M50 14L42 16M51 23L43 26M52 32L45 36', 0, p.s, 2);
-  else o += P('M12 30Q20 36 30 32L44 24Q54 38 78 43Q108 48 108 62H12Q9 46 12 30Z', p.f, p.s) + (i.kind === 'loafer' ? P('M46 27Q40 40 52 50Q64 52 74 43', 0, p.s, 1.6) + P('M50 40L66 41', 0, p.s, 4) : P('M48 28L40 36M54 33L46 42M61 37L54 46', 0, sn ? '#F1EFEA' : p.s, 2.4));
-  return o + (sn ? P('M9 60H110Q112 71 104 71H14Q8 71 9 60Z', sole, p.s, 1.3) : P('M10 61H109V67H40L36 72H11Z', sole, p.s, 1.2));
-}
+  function grads(t, k, knit) {
+    var b = t.dk ? .5 : t.L > 80 ? .17 : .3, w = t.dk ? .15 : .2;
+    function st(o, c, a) { return '<stop offset="' + o + '" stop-color="' + c + '" stop-opacity="' + a + '"/>'; }
+    return '<defs><linearGradient id="b' + k + '" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="101" y2="0">' + st(0, '#000', b) + st(.28, '#000', b * .25) + st(.55, '#fff', w) + st(.85, '#fff', w * .3) + st(1, '#000', b * .15) + '</linearGradient>' +
+      '<linearGradient id="t' + k + '" x1="0" y1=".45" x2="1" y2=".58">' + st(0, '#000', b * .9) + st(.36, '#fff', w * 1.1) + st(.6, '#fff', 0) + st(1, '#000', b * 1.25) + '</linearGradient>' +
+      '<linearGradient id="l' + k + '" gradientUnits="userSpaceOnUse" x1="62" y1="0" x2="99" y2="0">' + st(0, '#000', b) + st(.4, '#fff', w) + st(.55, '#fff', w * .6) + st(1, '#000', b * 1.15) + '</linearGradient>' +
+      '<linearGradient id="v' + k + '" x1="0" y1="0" x2="0" y2="1">' + st(0, '#fff', w * .9) + st(.45, '#fff', 0) + st(1, '#000', b * .9) + '</linearGradient>' + (knit ? '<pattern id="k' + k + '" width="2.600" height="3" patternUnits="userSpaceOnUse"><path d="M0 0L1.300 1.500L2.600 0" fill="none" stroke="' + (t.dk ? '#fff' : '#000') + '" stroke-opacity=".09" stroke-width=".6"/></pattern><pattern id="r' + k + '" width="2" height="4" patternUnits="userSpaceOnUse"><path d="M.5 0V4" stroke="#000" stroke-opacity="' + (t.dk ? .4 : .2) + '" stroke-width=".8"/></pattern>' : '') + '</defs>';
+  }
+  function a(d, f, x) { return '<path d="' + d + '" fill="' + f + '" ' + (x || '') + '/>'; }
+  function ln(d, c, w, o, x) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (w || .8) + '" stroke-opacity="' + (o == null ? 1 : o) + '" stroke-linecap="round" stroke-linejoin="round" ' + (x || '') + '/>'; }
+  /* چین نرم: عدسی‌های باریک تودرتو که دو سرشان محو می‌شود (به‌جای فیلتر) */
+  function fold(d, t, w) {
+    var o = t.dk ? .085 : t.L > 80 ? .028 : .05, h = t.dk ? .035 : .06, out = ''; w = w || 1;
+    d.split('M').slice(1).forEach(function (q) {
+      var n = q.match(/-?[\d.]+/g).map(Number), dx = n[6] - n[0], dy = n[7] - n[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+      function lens(k, off, c, op) { var e = off + k, g = off - k; return a('M' + n[0] + ' ' + n[1] + 'C' + [n[2] + nx * e, n[3] + ny * e, n[4] + nx * e, n[5] + ny * e, n[6], n[7]].map(function (v) { return v.toFixed(1); }).join(' ') + 'C' + [n[4] + nx * g, n[5] + ny * g, n[2] + nx * g, n[3] + ny * g, n[0], n[1]].map(function (v) { return v.toFixed(1); }).join(' ') + 'Z', c, 'opacity="' + op + '"'); }
+      out += lens(3.4 * w, 0, '#000', o) + lens(2.2 * w, -.3, '#000', o) + lens(1.1 * w, -.6, '#000', o * 1.2) + lens(1.6 * w, 3.6 * w, '#fff', h);
+    });
+    return out;
+  }
+  function part(d, f, t, sh, edge) { return a(d, f) + a(d, 'url(#' + sh + ')') + ln(edge || d, t.line, .7, .75); }
+  function btn(x, y, r, t) { var c = t.dk ? mix(t.c, '#FFFFFF', .28) : t.L > 60 ? '#F7F4EC' : t.deep; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" stroke="' + t.line + '" stroke-width=".5"/><circle cx="' + (x - .5) + '" cy="' + y + '" r=".32" fill="' + t.line + '"/><circle cx="' + (x + .5) + '" cy="' + y + '" r=".32" fill="' + t.line + '"/>'; }
+  function wrap(i, fn) { var k = 'n' + (++gid), t = T(i.c1), p = pal(i); return p.defs + grads(t, k, ['cardigan','pullover','jacket'].indexOf(i.cat) >= 0) + fn(p.f, t, k); }
+
+  var SLW = 'M71 70C57 73 52 84 50 101C47 130 42 170 36 205C41 210 50 212 56 210C61 178 68 149 72 123Z';
+  /* کشبافت: نوار پایین، سرآستین و یقه */
+  function rib(d, t, k) { return a(d, t.lap) + a(d, 'url(#r' + k + ')') + ln(d, t.line, .6, .6); }
+  var SL = 'M71 72C59 75 54 85 52 101C49 130 44 168 39 202C43 206 51 208 56 207C61 176 67 147 71 122Z';
+  var SS = 'M71 72C60 75 55 84 53 99L48 131C54 136 64 138 70 137L72 118Z';
+  function edgeL(hem) { return 'M86 60C81 66 75 70 68 72.500C62 88 66 112 67.500 132C68 160 67 190 66 ' + hem + 'C77 ' + (hem + 3) + ' 91 ' + (hem + 3.500) + ' 100.500 ' + (hem + 3.500); }
+  function body(hem) { return edgeL(hem) + 'V74C94 72 89 67 86 60Z'; }
+  function neckIn(t) { return a('M86 60C90 55 110 55 114 60C111 70 106 76 100 80C94 76 89 70 86 60Z', t.deep) + a('M87 60C91 57 109 57 113 60C110 64 90 64 87 60Z', '#000', 'opacity=".18"'); }
+
+  var D = {
+    shirt: function (i, fig) { return wrap(i, function (f, t, k) {
+      var cl = i.kind === 'classic', polo = i.kind === 'polo', tee = i.kind === 'tee', hem = fig && cl ? 211 : tee || polo ? 218 : 224, o = '';
+      o += neckIn(t) + (fig ? NECK : '');
+      o += mr(part(cl ? SL : SS, f, t, 't' + k) + (cl ? fold('M51 122C56 128 62 131 68 130M50 140C55 146 60 148 65 145', t, .8) + a('M41 192C47 196 54 198 58 197L56 207C51 208 43 206 39 202Z', t.lite, 'opacity=".5"') + ln('M41 192C47 196 54 198 58 197', t.line, .8) : ln('M48.800 127C55 132 64 134 70.300 133', t.line, .7, .8, tee ? 'stroke-dasharray="1.6 1"' : '')));
+      o += mr(part(body(hem), f, t, 'b' + k, edgeL(hem)));
+      o += fold('M67 118C74 124 84 138 90 160M133 122C127 130 118 140 113 154M68 176C76 180 86 190 92 206M132 168C125 172 116 184 111 200', t, 1.1) + mr(fold('M72 84C71 96 71 108 73 120', t, .8)) + (fig && cl ? mr(fold('M74 210C76 200 80 190 85 180', t, .8)) : '');
+      if (!fig || !cl) o += ln('M66.300 ' + (hem - 4) + 'C80 ' + (hem - .3) + ' 120 ' + (hem - .3) + ' 133.700 ' + (hem - 4), t.line, .6, .7, 'stroke-dasharray="1.6 1"');
+      if (tee) return o + a('M85 60C89 74 95 79 100 79C105 79 111 74 115 60L118 61.500C114 79 107 84 100 84C93 84 86 79 82 61.500Z', t.lap) + ln('M85 60C89 74 95 79 100 79C105 79 111 74 115 60M82 61.500C86 79 93 84 100 84C107 84 114 79 118 61.500', t.line, .7);
+      var end = polo ? 122 : hem + 3;
+      o += a('M96.800 80H103.200V' + end + 'H96.800Z', t.lite, 'opacity=".28"') + ln('M96.800 82V' + end + (polo ? 'H103.200V82' : '') , t.line, .6, .65) + (polo ? '' : ln('M103.200 82V' + end, t.line, .5, .4));
+      for (var y = polo ? 92 : 97; y < end - 5; y += polo ? 12 : 20) o += btn(100, y, 1.7, t);
+      if (i.col === 'dip' && !polo) return o + mr(part('M86 52C90 57 96 60 100.300 61V77C94 75 88 70 84.500 62Z', f, t, 'v' + k)) + btn(100, 69, 1.5, t);
+      o += '<g transform="translate(0 2)" opacity=".16">' + mr(a('M86 55C89 64 95 73 100 79L88 95C83 87 79 78 78.500 69C81 65 84 60 86 55Z', '#000')) + '</g>';
+      o += mr(part('M86 54C89 64 95 72.500 100 78.500L88.500 93C83.500 86 79.500 77 79 68.500C81 64 84 59 86 54Z', polo ? t.lap : f, t, 'v' + k));
+      if (!polo) o += ln('M110 110H124V123L117 127L110 123Z', t.line, .7, .6);
+      return o;
+    }); },
+    pants: function (i, fig, form) { return wrap(i, function (f, t, k) {
+      var d = 'M69 205C67 221 64.500 236 64.500 254C66 300 70 350 73 393C79 396.500 88 396.500 93.500 393C95.500 350 98.500 300 100.400 264V205Z', o = mr(part(d, f, t, 'l' + k));
+      o += mr(fold('M99 256C91 254 80 246 74 236M99 268C92 272 82 274 71 270', t, .9) + fold('M74 378C80 384 88 385 94 380M75 362C80 366 87 367 93 364', t, .8) + (i.kind === 'jeans' ? a('M74 262C80 258 86 262 87 285C88 312 84 335 81 340C77 330 73 295 74 262Z', '#fff', 'opacity=".13"') : ln('M82 226C81 280 82 340 83 392', t.dk ? '#fff' : '#000', .9, t.dk ? .16 : .22) + ln('M83 226C82 280 83 340 84 392', '#fff', .7, t.dk ? .05 : .2)));
+      o += a('M69 204.500H131L131.400 213H68.600Z', t.lap) + a('M69 204.500H131L131.400 213H68.600Z', 'url(#v' + k + ')') + ln('M68.600 213H131.400', t.line, .7) + mr(ln('M80 205V215', t.line, 1.6));
+      o += ln('M100 213V256C98 260 97 262 96 264', t.line, .8, .8) + btn(100, 208.800, 1.6, t);
+      if (i.kind === 'jeans') { var s = '#D39A55'; o += mr(ln('M70 214C72 228 82 232 90 230L91 214', t.line, .7) + ln('M71.500 215C74 226 82 230 88.500 228.500', s, .7, .9, 'stroke-dasharray="1.8 1"') + ln('M67 236C67 300 72 350 75 391', s, .6, .7, 'stroke-dasharray="1.8 1"') + ln('M73.500 389C80 392 88 392 93.500 389', s, .7, .9, 'stroke-dasharray="1.8 1"')) + ln('M104 214V244C104 250 101 254 99 256', s, .7, .9, 'stroke-dasharray="1.8 1"'); }
+      else o += mr(ln('M77 214L67 237', t.line, .9) + ln('M78 214.500L68 238', '#fff', .6, .25));
+      return o;
+    }); },
+    shorts: function (i) { return wrap(i, function (f, t, k) {
+      var o = mr(part('M69 205C66 224 62 250 60.500 288C70 293 87 294 97 291L100.400 262V205Z', f, t, 'l' + k) + fold('M99 254C90 252 80 244 73 232M98 268C90 273 78 274 66 268', t, .9) + a('M61 279C71 284 88 285 97.800 282L97 291C87 294 70 293 60.500 288Z', t.lite, 'opacity=".3"') + ln('M61 279C71 284 88 285 97.800 282', t.line, .8) + ln('M77 214L67 237', t.line, .9));
+      return o + a('M69 204.500H131L131.400 213H68.600Z', t.lap) + ln('M68.600 213H131.400', t.line, .7) + mr(ln('M80 205V215', t.line, 1.6)) + ln('M100 213V254', t.line, .8, .8) + btn(100, 208.800, 1.6, t);
+    }); },
+    blazer: function (i) { return wrap(i, function (f, t, k) {
+      var by = 170, o = '';
+      o += mr(part('M70 71C57 74 51 85 49 102C46 132 41 172 35 210C40 215 50 217 56 215C62 180 68 150 72 124Z', f, t, 't' + k) + fold('M50 126C56 133 63 136 70 134M46 148C52 155 59 157 65 153', t, .9) + [0, 1, 2].map(function (n) { return btn(42.500 + n * .7, 208 - n * 5.500, 1.2, t); }).join(''));
+      var B = 'M87 59C80 66 73 70 66 73C63 98 67 128 68 150C68 180 63 212 60.500 238C68 246 80 249.500 90 247C97 242 100 214 100.800 ' + (by + 10) + 'V' + by + 'C96 140 91 95 87 59Z';
+      var half = part(B, f, t, 'b' + k) + fold('M67 140C78 146 90 158 99 170M67 176C78 172 90 172 99 175', t, 1.1) + fold('M70 78C68 92 68 108 70 124', t, .8) +
+        ln('M72 78C68 100 72 140 73 168', t.line, .5, .35) + part('M65 205L84 207.500L83.600 214.500L64.400 212Z', f, t, 'v' + k) +
+        '<g transform="translate(-1.500 2.500)" opacity=".2">' + a('M88 84L85 104L71 105C78 134 90 156 100 170Z', '#000') + '</g>' +
+        part('M89 82L85.500 103.500L70.500 105C77 134 89.500 156 100.500 171C97.500 140 93.500 108 89 82Z', t.lap, t, 'v' + k) +
+        part('M87 57C80 61 76 67 75.500 72L76.500 94L86 101.500L91 86Z', t.lap, t, 'v' + k);
+      return o + '<g transform="matrix(-1 0 0 1 200 0)">' + half + ln('M73 126L84 123.500', t.line, 1.8) + '</g>' + '<g opacity=".18" transform="translate(1.600 1)">' + a('M100.800 ' + by + 'V' + (by + 10) + 'C100 214 97 242 90 247L92 247C100 240 102 210 102.400 180Z', '#000') + '</g>' + half + btn(98.600, by + 1, 2.1, t) + btn(97.800, by + 20, 2.1, t);
+    }); },
+    cardigan: function (i) { return wrap(i, function (f, t, k) {
+      var o = mr(part(SLW, f, t, 't' + k) + a(SLW, 'url(#k' + k + ')') + fold('M49 126C55 133 62 136 69 134M45 148C51 155 58 157 64 153', t, .8) + rib('M38.500 194C44 198 53 200 58.300 199L56 210C50 212 41 210 36 205Z', t, k));
+      var e = 'M86 59C79 65 73 69 67 72C62 88 64 112 66 134C67 162 66 196 64 226C76 230 90 231 100.500 231', d = e + 'V126C95 104 89 80 86 59Z';
+      o += mr(part(d, f, t, 'b' + k, e) + a(d, 'url(#k' + k + ')') + rib('M64.300 215C76 219.500 90 220.500 100.500 220.500V231C90 231 76 230 64 226Z', t, k)) + fold('M67 130C74 138 84 150 91 166M133 134C127 142 118 152 111 170', t, 1.1);
+      o += mr(part('M86 59C89 80 95 104 100.500 126V231H95.300V128C89.500 107 84 84 81.500 62.500Z', t.lap, t, 'v' + k)) + (i.kind === 'zip' ? ln('M100 126V231', t.dk ? '#8F9296' : '#6E6A64', 1.7) + ln('M100 128V138', '#C9CBCC', 2.6) : '');
+      if (i.kind !== 'zip') for (var y = 135; y < 226; y += 20) o += btn(100, y, 2.2, t);
+      return o;
+    }); },
+    pullover: function (i) { return wrap(i, function (f, t, k) {
+      var v = i.kind === 'vneck', o = mr(part(SLW, f, t, 't' + k) + a(SLW, 'url(#k' + k + ')') + fold('M49 126C55 133 62 136 69 134M45 148C51 155 58 157 64 153', t, .8) + rib('M38.500 194C44 198 53 200 58.300 199L56 210C50 212 41 210 36 205Z', t, k));
+      var e = 'M85 59C79 65 73 69 67 72C62 88 64 112 66 134C67 162 66 196 64 224C76 228 90 229 100.500 229', d = e + (v ? 'V106C94 92 88 76 85 59Z' : i.kind === 'turtle' ? 'V66C94 66 88 64 85 59Z' : 'V82C93 81 87 73 85 59Z');
+      o += mr(part(d, f, t, 'b' + k, e) + a(d, 'url(#k' + k + ')') + rib('M64.300 213C76 217.500 90 218.500 100.500 218.500V229C90 229 76 228 64 224Z', t, k)) + fold('M67 118C75 126 86 142 92 164M133 122C127 130 117 144 111 160M66 178C75 183 86 192 93 206', t, 1.1);
+      if (i.kind === 'turtle') return o + part('M87.500 46C93 49.500 107 49.500 112.500 46C113 53 114 58 117.500 62C110 75 90 75 82.500 62C86 58 87 53 87.500 46Z', f, t, 't' + k) + a('M87.500 46C93 49.500 107 49.500 112.500 46C113 53 114 58 117.500 62C110 75 90 75 82.500 62C86 58 87 53 87.500 46Z', 'url(#k' + k + ')') + ln('M85.500 58C92 65 108 65 114.500 58', t.line, .8, .7);
+      return o + (v ? mr(rib('M85 59C88 76 94 92 100.500 106V112C92 97 84 80 81 62.500Z', t, k)) : rib('M85 59C87 74 93 81 100 81C107 81 113 74 115 59L119 62.500C116 80 108 87 100 87C92 87 84 80 81 62.500Z', t, k));
+    }); },
+    jacket: function (i) { return wrap(i, function (f, t, k) {
+      var pf = i.kind === 'puffer', le = i.kind === 'leather', o, B = 'M86 57C79 63 72 67 65 70C60 90 62 120 62 140C62 175 60 205 58.500 231C68 236 80 237.500 91 236.500V94C89 80 87 68 86 57Z';
+      var S = 'M71 69C55 71 49 84 47 102C44 134 39 172 33 207C39 213 50 215 57 212C63 180 70 150 74 124Z', q = '';
+      function quilt(d) { return ln(d, '#000', 2.600, t.dk ? .35 : .16) + ln(d, t.line, .7, .8) + '<g transform="translate(0 3)">' + ln(d, '#fff', 2.400, t.dk ? .1 : .16) + '</g>'; }
+      o = part(S, f, t, 't' + k);
+      if (pf) o += quilt('M47.500 100C55 105 66 107 75 105M44.500 124C52 129 63 132 71 130M41 149C48 154 58 157 66 155M37.500 174C44 179 54 182 61.500 180M35 194C42 199 51 201 59 199');
+      else o += fold('M47 126C54 134 62 137 71 135M43 150C50 157 58 160 66 156', t, .9);
+      if (i.kind === 'bomber') o += rib('M35.300 196C42 200 53 202 59.500 200.500L57 212C50 215 39 213 33 207Z', t, k);
+      if (le) o += ln('M37 206L41 184', '#C9CBCC', 1.1);
+      o = mr(o);
+      q = part(B, f, t, 'b' + k);
+      if (pf) q += quilt('M62 96C71 101 82 102 91 100M61.700 121C71 126 82 127 91 125M62 147C71 152 82 153 91 151M61.300 173C71 178 82 179 91 177M60.300 199C70 204 82 205 91 203');
+      else q += fold('M63 132C71 140 80 152 86 168M62 176C70 181 79 190 85 204', t, 1);
+      if (i.kind === 'bomber') q += rib('M59 221C68 226 80 227.500 91 226.500V236.500C80 237.500 68 236 58.500 231Z', t, k) + ln('M68 172L76 198', t.line, 1.6) + ln('M69.500 172L77.500 198', '#fff', .7, .2) + rib('M86 57L83.500 50C88 48 92 51 93 57L92 94C89 82 87 70 86 57Z', t, k);
+      else if (le) q += part('M87 57C80 61 76 66 75 71L74 92L83 98L75 104C80 116 86 122 91 126V94C89 80 88 68 87 57Z', t.lap, t, 'v' + k) + ln('M66 158L80 151M65 200L79 194', '#C9CBCC', 1.500) + ln('M67 80C65 100 66 120 66 140', '#fff', 3, .08);
+      else q += part('M86 57L82.500 48C87 45 93 49 94 56L92.500 94C89 82 87 70 86 57Z', t.lap, t, 'v' + k) + ln('M65 188L78 182', t.line, 1.500);
+      return o + mr(q + ln('M91 ' + (le ? 126 : 95) + 'V236', '#000', 2.200, .35) + ln('M91 ' + (le ? 126 : 95) + 'V236', le ? '#C9CBCC' : '#A9ABAD', 1.100));
+    }); },
+    coat: function (i) { return wrap(i, function (f, t, k) {
+      var h = i.kind === 'long' ? 330 : 284, S = 'M71 69C55 71 49 84 47 102C44 134 38 176 32 213C38 219 50 221 57 218C63 182 70 150 74 124Z';
+      var B = 'M86 57C79 63 72 67 65 70C61 95 64 130 64 150C63 205 58 ' + (h - 50) + ' 55 ' + h + 'C66 ' + (h + 5) + ' 80 ' + (h + 6) + ' 92 ' + (h + 4) + 'C94 ' + (h - 50) + ' 94.500 215 94 174C92 130 88 90 86 57Z';
+      return mr(part(S, f, t, 't' + k) + fold('M47 128C54 136 62 139 71 137M42 154C49 161 57 164 65 160', t, .9) + ln('M35 203C42 208 53 210 59 208', t.line, .7, .7)) + mr(part(B, f, t, 'b' + k) + fold('M65 142C74 150 84 162 91 176M62 236C64 262 62 290 61 ' + (h - 6) + 'M80 226C81 254 79 284 78 ' + (h - 4), t, 1.1) + part('M62.500 210L82 213.500L81.600 221.500L62 218Z', f, t, 'v' + k) + '<g transform="translate(-1.500 2.500)" opacity=".2">' + a('M88 84L85 106L69 108C76 138 86 160 94 174Z', '#000') + '</g>' + part('M89 82L85.500 105.500L68 107C75 138 85 160 94.500 175C93 140 92 108 89 82Z', t.lap, t, 'v' + k) + part('M87 55C79 60 74 65 73 71L74.500 96L86 103.500L91 86Z', t.lap, t, 'v' + k)) + btn(88.500, 192, 2.300, t) + btn(88.800, 216, 2.300, t) + btn(88.800, 240, 2.300, t);
+    }); },
+    shoes: function (i) { return wrap(i, function (f, t, k) {
+      var sp = sporty(i.kind), hv = i.kind === 'snk', so = sp ? '#F3F1EC' : mix(t.c, '#000000', .6), hi = i.kind === 'boot' ? 366 : i.kind === 'ankle' ? 377 : 0, o = '<ellipse cx="80" cy="420.500" rx="19" ry="3" fill="#000" opacity=".14"/>';
+      if (hi) o += part('M68.500 ' + hi + 'C74 ' + (hi + 2.500) + ' 86 ' + (hi + 2.500) + ' 91.500 ' + hi + 'L91.500 398H69Z', f, t, 't' + k);
+      o += part('M70 388C68 396 64.500 403 64.500 411C64.500 419 71 421 80.500 421C90 421 96 419 96 411C96 403 93 396 91 388Z', f, t, 't' + k) + a('M64.500 411C66 419 73 420 80.500 420C88 420 95 419 96 411C97 420 92 423 80.500 423C69 423 63.500 420 64.500 411Z', so);
+      if (hv) o += a('M62.500 408C66 417 74 418.500 80.500 418.500C87 418.500 95 417 98 408C100 420 93 425 80.500 425C68 425 61 420 62.500 408Z', so) + ln('M63 414C68 421.500 93 421.500 97.700 414', t.c, 1.300, .8);
+      o += ln('M64.500 411.500C67 419 74 419.500 80.500 419.500C87 419.500 94 419 96 411.500', t.line, .5) + (sp ? a('M69 412C70 404 75 401.500 80.500 401.500C86 401.500 91 404 92 412C88 417 73 417 69 412Z', '#fff', 'opacity=".22"') : '<ellipse cx="77" cy="408" rx="6" ry="4" fill="#fff" opacity="' + (t.dk ? .16 : .22) + '"/>');
+      if (i.kind === 'loafer') o += part('M67 397C74 401 87 401 94 397L95 402C87 406 74 406 66 402Z', t.lap, t, 'v' + k) + a('M77 400.500H84V403H77Z', t.deep);
+      else if (i.lace) o += ln('M75 391H86M74.500 395H86.500M74 399H87' + (hi ? 'M75 387H86M75.500 383H85.500' : ''), sp ? (t.L > 85 ? '#C9C4BA' : '#FFFFFF') : t.line, 1.300);
+      else o += ln('M70 393C75 398 86 398 91 393', t.line, 1) + a('M68.500 394L73.500 397L71.500 403L66.500 401ZM92.500 394L87.500 397L89.500 403L94.500 401Z', t.deep, 'opacity=".7"');
+      return mr(o);
+    }); },
+    shoeSide: function (i) { return wrap(i, function (f, t, k) {
+      var K = i.kind, sh = '<ellipse cx="60" cy="73.500" rx="52" ry="3.300" fill="#000" opacity=".13"/>', o, lw = t.L > 85 ? '#C9C4BA' : '#FFFFFF', W = T('#F3F1EC');
+      function gore(d) { return a(d, t.deep) + ln(d, t.line, .7) ; }
+      function lace(l, c, w) { return l.map(function (q) { return ln('M' + q[0] + ' ' + (q[1] + .9) + 'L' + (q[0] - 7) + ' ' + (q[1] + 6.900), '#000', w * .6, .25) + ln('M' + q[0] + ' ' + q[1] + 'L' + (q[0] - 7) + ' ' + (q[1] + 6), c, w); }).join(''); }
+      if (sporty(K)) {
+        var up = i.lace ? 'M12 27C17 33 25 33 33 29L46 20C52 30 63 38 79 42C96 45 109 49 110 60H11C8 48 9 36 12 27Z' : 'M12 30C19 36 31 37 43 34L47 24C57 29 68 36 81 41C97 45 109 49 110 60H11C8 49 9 38 12 30Z';
+        o = part(up, f, t, 'v' + k) + part((i.lace ? 'M12 27C16 40 15 50 13 60H30C33 48 31 38 27 31.500C21 33 16 31 12 27Z' : 'M12 30C15 41 15 51 13 60H29C32 49 31 41 28 35.500C22 35.500 16 33 12 30Z'), t.lap, t, 'v' + k);
+        o += i.lace ? ln('M82 43C78 50 79 56 82 60', t.line, .8) + ln('M46 20C42 28 40 34 42 42C50 46 58 52 62 60', t.line, .8) + lace([[49, 25], [54, 30], [60, 34.500], [66, 38]], lw, 2.100) : gore('M45 34L55 40L62 50C59 53 56 53 53 51L42 40Z') + ln('M46.500 25C46 30 45 33 43.500 35', '#fff', 1.500, .2);
+        if (K === 'snk') return sh + o + a('M33 57C46 55 58 49 66 42L71 44C62 53 50 59 36 60Z', W.c, 'opacity=".9"') + part('M7 55C30 58 80 58 111 55C116 62 115 71 108 73H16C7 72 4 64 7 55Z', W.c, W, 'v' + k) + ln('M7 64C40 60 80 60 114 65', t.c, 2) + ln('M20 72V69M32 72V69M44 72V69M56 72V69M68 72V69M80 72V69M92 72V69', '#B9B3A8', 1);
+        return sh + o + part('M8 58H111C114 64 113 70 107 71.500H15C9 71 7 65 8 58Z', W.c, W, 'v' + k) + ln('M9 63C40 65 80 65 112 63', '#B9B3A8', .7);
+      }
+      var sole = a('M10 61H112C113 64 112 66 110 66.500H42L40 73H13C11 70 10 66 10 61Z', mix(t.c, '#000000', .68)) + ln('M10.500 62.500H112', '#C9A77A', .8, .8), gl = a('M92 47.500C100 48.500 106 51.500 107 55.500C102 53.500 96 52.500 90 52.500Z', '#fff', 'opacity="' + (t.dk ? .2 : .28) + '"');
+      if (K === 'boot' || K === 'ankle') {
+        var b = K === 'boot';
+        o = part(b ? 'M14 5C24 8 41 8 51 5C51 20 50 29 53 35C60 43 74 45 86 48C101 51 110 54 111 62H12C9 44 11 24 14 5Z' : 'M16 16C26 19 40 19 48 16L51 34C58 42 72 45 84 47.500C100 50 110 53 111 62H12C10 46 12 30 16 16Z', f, t, 'v' + k);
+        o += i.lace ? ln(b ? 'M43 7C42 20 41 30 44 38C52 46 62 48 72 46' : 'M41 18C40 28 41 34 45 40C53 47 62 48 71 46', t.line, .8) + lace(b ? [[50, 12], [50, 19], [50.500, 26], [53, 33], [60, 38.500]] : [[48, 21], [49, 27], [52, 33], [59, 38.500]], t.line, 1.800) : gore(b ? 'M26 8L28 32C32 38 38 37 41 31L42 7.500Z' : 'M26 18L28 38C32 43 37 42 40 37L41 18Z') + ln(b ? 'M31 9V33M36 9V32' : 'M31 20V39M36 20V38', '#000', .6, .3) + ln(b ? 'M15 6C13 3 18 1 20 6' : 'M17 17C15 13 20 11 22 17', t.line, 1.500);
+        return sh + o + gl + ln('M19 24C18 36 18 48 20 57', '#fff', 2.200, .12) + sole;
+      }
+      if (K === 'loafer') return sh + part('M13 32C20 38 32 39 43 35L48 30C56 36 68 40 82 43C98 46 110 50 111 62H12C9 51 10 41 13 32Z', f, t, 'v' + k) + ln('M43 35C46 44 58 47 72 46C84 45 96 47 102 52', t.line, .9) + part('M44 33C48 32 53 34 58 37L52 58C46 57 41 55 37 51C41 46 43 40 44 33Z', t.lap, t, 'v' + k) + a('M46 43L52 45L50.500 49L44.500 47Z', t.deep) + gl + sole;
+      o = part(i.lace ? 'M13 28C20 34 29 34 36 30L46 23C53 33 66 39 82 43C98 46 110 50 111 62H12C9 50 10 38 13 28Z' : 'M13 30C20 36 32 37 43 33L48 26C57 34 68 40 82 43C98 46 110 50 111 62H12C9 50 10 40 13 30Z', f, t, 'v' + k) + ln('M85 44C80 50 80 57 83 62', t.line, 1) + ln('M86.500 44.500C82 50 82 57 85 62', t.line, .5, .6);
+      o += i.lace ? ln('M36 30C33 42 34 52 38 62', t.line, .8) + ln('M46 23C44 32 46 40 54 44C62 47 68 47 74 44', t.line, .8) + lace([[50, 27], [55, 31.500], [61, 35.500]], t.line, 1.700) : gore('M42 34L50 39L55 49C51 51 48 50 46 48L38 38Z');
+      return sh + o + gl + ln('M20 38C22 46 22 52 21 58', '#fff', 2.200, .12) + sole;
+    }); }
+  };
+  var NECK = '<path d="M92 46C92 56 91 62 88 66L100 84L112 66C109 62 108 56 108 46Z" fill="#D2C8B8"/><path d="M92 49C95 55 105 55 108 49V60C104 65 96 65 92 60Z" fill="#8E836F" opacity=".35"/>';
+  var MAN = (function () {
+    var c = '#D9D0C2', l = '#BDB2A0', g = '<defs><linearGradient id="mg" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="101" y2="0"><stop offset="0" stop-color="#8E836F" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#8E836F" stop-opacity=".08"/></linearGradient><linearGradient id="ma" x1="0" y1=".45" x2="1" y2=".55"><stop offset="0" stop-color="#8E836F" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#8E836F" stop-opacity=".35"/></linearGradient><radialGradient id="mh" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#EFE8DC"/><stop offset=".6" stop-color="#D9D0C2"/><stop offset="1" stop-color="#B3A793"/></radialGradient></defs>';
+    var b = 'M92 46C92 60 90 66 80 70C70 73 65 78 65 90C65 122 70 150 72 178C71 198 67 214 67 236C67 262 71 290 72 312C70 340 75 370 77 398H91C92 372 95 340 94 314C96 290 98 268 100.400 248V46Z', ar = 'M69 76C58 81 55 94 53 118C50 150 47 178 43 203C40 212 40 224 45 229C49 231 52 224 54 212C58 184 65 150 69 122Z';
+    return g + '<ellipse cx="100" cy="421" rx="52" ry="4" fill="#000" opacity=".08"/>' + mr(a(ar, c) + a(ar, 'url(#ma)') + ln(ar, l, .6) + a(b, c) + a(b, 'url(#mg)')) + a('M92 50C95 56 105 56 108 50V60C104 64 96 64 92 60Z', '#8E836F', 'opacity=".3"') + '<path d="M100 8C111 8 117.500 17 117 29C116.500 41 108 52 100 52C92 52 83.500 41 83 29C82.500 17 89 8 100 8Z" fill="url(#mh)"/>';
+  })();
+  return {D: D, MAN: MAN};
+})();
 function drawPart(i, part, fig) {
-  var p = pal(i), o;
-  if (i.cat === 'suit') o = part === 'p' ? DRAW.pants({kind: 'formal'}, p) : part === 'j' ? DRAW.jk(i, p) : DRAW.pants({kind: 'formal'}, p) + DRAW.jk(i, p);
-  else o = DRAW[i.cat === 'blazer' ? 'jk' : i.cat](i, p, fig);
-  return p.defs + o;
+  var D = ND.D, tr = i.cat === 'suit' && part !== 'j' ? D.pants(Object.assign({}, i, {kind: 'formal'})) : '';
+  if (i.cat === 'suit') return tr + (part === 'p' ? '' : D.blazer(i));
+  return D[i.cat === 'pants' && i.kind === 'short' ? 'shorts' : i.cat](i, fig);
 }
-var VB = {shirt: '30 50 140 190', pants: '54 198 92 202', suit: '26 54 148 346', blazer: '26 54 148 204', cardigan: '28 54 144 186', pullover: '28 44 144 196', jacket: '22 44 156 200', coat: '22 50 156 294'};
+var VB = {shirt: '30 48 140 188', pants: '54 200 92 202', short: '54 200 92 100', suit: '26 52 148 350', blazer: '26 52 148 204', cardigan: '28 50 144 190', pullover: '28 42 144 196', jacket: '22 42 156 202', coat: '22 50 156 296'};
 function thumb(i, part) {
-  if (i.cat === 'shoes') { var p = pal(i); return '<svg viewBox="4 0 112 78" aria-hidden="true">' + p.defs + shoeSide(i, p) + '</svg>'; }
-  return '<svg viewBox="' + (part === 'p' ? VB.pants : part === 'j' ? VB.blazer : VB[i.cat]) + '" aria-hidden="true">' + drawPart(i, part || '', false) + '</svg>';
+  if (i.cat === 'shoes') return '<svg viewBox="2 0 118 78" aria-hidden="true">' + ND.D.shoeSide(i) + '</svg>';
+  return '<svg viewBox="' + (part === 'p' ? VB.pants : part === 'j' ? VB.blazer : i.kind === 'short' && i.cat === 'pants' ? VB.short : VB[i.cat]) + '" aria-hidden="true">' + drawPart(i, part || '', false) + '</svg>';
 }
-var BODY = (function () { var c = '#CFC5B6', s = '#B7AB99'; return P('M92 48V68L68 78Q62 120 69 205L66 246L70 396H90L99 264H101L110 396H130L134 246L131 205Q138 120 132 78L108 68V48Z', c, s, 1.2) + mir(P('M68 77Q57 82 55 96L41 206Q36 224 44 226Q51 226 53 210L69 122Z', c, s, 1.2)) + '<ellipse cx="100" cy="32" rx="17" ry="22" fill="' + c + '" stroke="' + s + '" stroke-width="1.2"/>'; })();
+var BODY = ND.MAN;
 /* p: ست، anim: {slot: کلاس} */
 function figure(p, anim, tappable) {
   var top = rit(p.top), tuck = top && top.kind === 'classic', ord = ['shoes'].concat(tuck ? ['top','bottom'] : ['bottom','top'], ['mid','outer']), n = 0;
-  var o = '<svg class="fig" viewBox="14 4 172 424" role="img" aria-label="' + esc(SK.map(function (k) { return refName(p[k]); }).filter(Boolean).join('، ') || 'آدمک بدون لباس') + '">' + BODY;
+  var o = '<svg class="fig" viewBox="14 0 172 428" role="img" aria-label="' + esc(SK.map(function (k) { return refName(p[k]); }).filter(Boolean).join('، ') || 'آدمک بدون لباس') + '">' + BODY;
   ord.forEach(function (k) {
     var i = rit(p[k]); if (!i) return;
     var a = anim && (anim[k] || anim.all); n++;
@@ -521,44 +628,55 @@ function figure(p, anim, tappable) {
 
 /* ═══════════ هماهنگی رنگ ═══════════
    قاعده‌های سادهٔ ترکیب رنگ روی فضای Lab؛ راهنماست، نه حکم. */
+function isSel(i, s) { return s === i.cat || s === i.cat + '.' + i.kind; }
+/* ترکیب‌های ناپسند روشن که در این ست هستند */
+function badRules(p) {
+  var I = setIds(p).map(item), t = DB.cfg.taste, R = TRULES.filter(function (r) { return t.off.indexOf(r.id) < 0; }).concat(t.own.map(function (r) { return {id: r.id, a: [r.a], b: [r.b], t: selT(r.a) + ' با ' + selT(r.b)}; }));
+  function hit(i, l) { return l.some(function (s) { return isSel(i, s); }); }
+  return R.filter(function (r) { return I.some(function (x) { return hit(x, r.a) && I.some(function (y) { return y !== x && hit(y, r.b); }); }); });
+}
+function noKey(p) { return p.top && p.bottom ? p.top + '|' + (p.mid || '') + '|' + p.bottom : ''; }
+function isNo(p) { return DB.cfg.taste.no.indexOf(noKey(p)) >= 0; }
 function hdiff(a, b) { var d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
 function judge(p) {
   var ps = SK.filter(function (k) { return rit(p[k]); }).map(function (k) { return {k: k, i: rit(p[k]), ref: p[k]}; });
   if (ps.length < 2) return null;
   var g = {}, s = 50, why = []; ps.forEach(function (x) { g[x.k] = x.i; });
-  function add(n, t) { s += n; why.push([n, t]); }
+  function add(n, t, g) { n *= g ? [0, 1, 1.5][DB.cfg.taste.w[g]] : 1; if (!n) return; s += n; why.push([n, t]); }
   var acc = [], seen = {};
   ps.forEach(function (x) { if (!seen[x.i.id] && !neutral(x.i.c1)) acc.push(lab(x.i.c1)); seen[x.i.id] = 1; });
-  if (!acc.length) add(14, 'همهٔ رنگ‌ها خنثی‌اند و راحت کنار هم می‌نشینند');
-  else if (acc.length === 1) add(20, 'یک رنگ شاخص در کنار رنگ‌های خنثی');
+  if (!acc.length) add(14, 'همهٔ رنگ‌ها خنثی‌اند و راحت کنار هم می‌نشینند', 'acc');
+  else if (acc.length === 1) add(20, 'یک رنگ شاخص در کنار رنگ‌های خنثی', 'acc');
   else {
     var mx = 0; acc.forEach(function (a, n) { acc.slice(n + 1).forEach(function (b) { mx = Math.max(mx, hdiff(a.h, b.h)); }); });
-    if (mx < 38) add(12, 'رنگ‌ها از یک خانواده‌اند');
-    else if (acc.length === 2 && mx > 145) add(8, 'دو رنگ مکمل؛ ترکیبی جسورانه');
-    else if (acc.length === 2) add(-12, 'دو رنگ شاخص که با هم رقابت می‌کنند');
-    else add(-24, 'چند رنگ شاخص کنار هم؛ شلوغ می‌شود');
+    if (mx < 38) add(12, 'رنگ‌ها از یک خانواده‌اند', 'acc');
+    else if (acc.length === 2 && mx > 145) add(8, 'دو رنگ مکمل؛ ترکیبی جسورانه', 'acc');
+    else if (acc.length === 2) add(-12, 'دو رنگ شاخص که با هم رقابت می‌کنند', 'acc');
+    else add(-24, 'چند رنگ شاخص کنار هم؛ شلوغ می‌شود', 'acc');
   }
   if (g.top && g.bottom) {
     var d = Math.abs(lab(g.top.c1).L - lab(g.bottom.c1).L);
-    if (d > 30) add(8, 'تضاد خوب پیراهن و شلوار'); else if (d < 10 && !(g.mid && g.mid.id === g.bottom.id)) add(-9, 'روشنی پیراهن و شلوار خیلی نزدیک است');
+    if (d > 30) add(8, 'تضاد خوب پیراهن و شلوار', 'con'); else if (d < 10 && !(g.mid && g.mid.id === g.bottom.id)) add(-9, 'روشنی پیراهن و شلوار خیلی نزدیک است', 'con');
   }
-  if (g.mid && g.bottom && g.mid.id === g.bottom.id) add(8, 'کت و شلوار از یک دست‌اند');
+  if (g.mid && g.bottom && g.mid.id === g.bottom.id) add(8, 'کت و شلوار از یک دست‌اند', 'suit');
   else if (g.mid && (g.mid.cat === 'suit' || g.mid.cat === 'blazer') && g.bottom && g.bottom.cat !== 'suit') {
     var a = lab(g.mid.c1), b = lab(g.bottom.c1), dd = Math.hypot(a.L - b.L, a.a - b.a, a.b - b.b);
-    if (dd > 3 && dd < 14) add(-10, 'رنگ کت و شلوار نزدیک است ولی یکی نیست');
+    if (dd > 3 && dd < 14) add(-10, 'رنگ کت و شلوار نزدیک است ولی یکی نیست', 'suit');
   }
-  if (g.mid && g.mid.cat === 'suit' && g.bottom && g.bottom.cat === 'suit' && g.mid.id !== g.bottom.id) add(-14, 'کت و شلوار از دو دست متفاوت‌اند');
+  if (g.mid && g.mid.cat === 'suit' && g.bottom && g.bottom.cat === 'suit' && g.mid.id !== g.bottom.id) add(-14, 'کت و شلوار از دو دست متفاوت‌اند', 'suit');
   var pt = ps.filter(function (x) { return x.i.pat !== 'solid'; }).map(function (x) { return x.i.id; }).filter(function (x, n, a) { return a.indexOf(x) === n; }).length;
-  if (pt === 1) add(3, 'یک لباس طرح‌دار، بقیه ساده'); else if (pt > 1) add(-6 * pt, fa(pt) + ' لباس طرح‌دار با هم');
+  if (pt === 1) add(3, 'یک لباس طرح‌دار، بقیه ساده', 'pat'); else if (pt > 1) add(-6 * pt, fa(pt) + ' لباس طرح‌دار با هم', 'pat');
   if (g.shoes) {
     var sh = lab(g.shoes.c1), brown = sh.h > 40 && sh.h < 90 && sh.C > 12 && sh.L < 62, bt = g.bottom && lab(g.bottom.c1);
-    if (sporty(g.shoes.kind) &&(g.bottom && g.bottom.cat === 'suit')) add(-9, 'کتانی با کت‌وشلوار غیررسمی می‌شود');
-    if (brown && bt && bt.h > 235 && bt.h < 305 && bt.C > 6) add(5, 'کفش قهوه‌ای با شلوار آبی یا سرمه‌ای خوب می‌نشیند');
-    if (sh.L < 18 && bt && bt.h > 40 && bt.h < 95 && bt.C > 14) add(-6, 'کفش مشکی کنار شلوار قهوه‌ای یا کرم کمی سنگین است');
+    if (brown && bt && bt.h > 235 && bt.h < 305 && bt.C > 6) add(5, 'کفش قهوه‌ای با شلوار آبی یا سرمه‌ای خوب می‌نشیند', 'shoe');
+    if (sh.L < 18 && bt && bt.h > 40 && bt.h < 95 && bt.C > 14) add(-6, 'کفش مشکی کنار شلوار قهوه‌ای یا کرم کمی سنگین است', 'shoe');
   }
   var oc = setOcc(p); if (!oc.length) add(-14, 'از نظر موقعیت با هم جور نیستند');
   why.sort(function (a, b) { return Math.abs(b[0]) - Math.abs(a[0]); });
-  return {s: clamp(Math.round(s), 15, 99), why: why};
+  /* سلیقهٔ کاربر بر رنگ مقدم است */
+  var bd = badRules(p).map(function (r) { return [-99, 'نمی‌پسندی: ' + r.t]; }); if (isNo(p)) bd.push([-99, 'این ست را دوست نداشتی']);
+  if (bd.length) s = Math.min(s, 30);
+  return {s: clamp(Math.round(s), 15, 99), why: bd.concat(why)};
 }
 function setOcc(p) { var ids = setIds(p); return Object.keys(OCC).filter(function (o) { return ids.length && ids.every(function (id) { return item(id).occ.indexOf(o) >= 0; }); }); }
 
@@ -575,7 +693,7 @@ function refsFor(k, all, both) {
   return r;
 }
 function suggest(o) { /* {occ, fix:{slot:ref}} → لیست مرتب ست‌ها */
-  var fix = o.fix || {}, s = seasonNow(), cold = climNow() === 1, td = dayN(today()), L = {};
+  var fix = o.fix || {}, s = seasonNow(), cold = climNow() === 1, td = dayN(today()), L = {}, fb = badRules(normSet(fix)).map(function (r) { return r.id; });
   SK.forEach(function (k) {
     if (fix[k]) { L[k] = [fix[k]]; return; }
     var r = refsFor(k).filter(function (x) { return !o.occ || rit(x).occ.indexOf(o.occ) >= 0; });
@@ -595,6 +713,7 @@ function suggest(o) { /* {occ, fix:{slot:ref}} → لیست مرتب ست‌ها
     SK.forEach(function (k) { var a = L[k]; if (tot <= 5000) { p[k] = a[x % a.length]; x = Math.floor(x / a.length); } else p[k] = a[Math.floor(Math.random() * a.length)]; });
     if (recent[p.top + '|' + p.bottom + '|' + p.mid]) continue;
     if (!IR && !SK.some(function (k) { return p[k] && needIron(rit(p[k])); })) continue;
+    if (isNo(p) || badRules(p).some(function (r) { return fb.indexOf(r.id) < 0; })) continue; /* اگر خود کاربر دو قطعهٔ ناپسند را ثابت کرده، همان قاعده نادیده گرفته می‌شود */
     var j = judge(p); if (!j) continue;
     var m = rit(p.mid), b = rit(p.bottom), r = j.s;
     if (o.occ === 'formal' || o.occ === 'office') { if (m && (m.cat === 'suit' || m.cat === 'blazer')) r += o.occ === 'formal' ? 14 : 6; else if (o.occ === 'formal') r -= 14; if (sporty(rit(p.shoes).kind)) r -= 10; }
@@ -684,7 +803,7 @@ function missing(occ) {
     return m.map(function (k) { return SLOTS[k]; }).join(' و ') + ' اتوشدهٔ مناسب «' + OCC[occ] + '» نداری. «نیاز به اتو» را بزن تا از بقیه پیشنهاد بدهم.';
   if (!IR && !m.length && !['top','mid','bottom'].some(function (k) { return refsFor(k).some(function (r) { return needIron(rit(r)) && rit(r).occ.indexOf(occ) >= 0; }); }))
     return 'لباسی مناسب «' + OCC[occ] + '» که نیاز به اتو داشته باشد نیست. «اتوشده» را بزن.';
-  if (!m.length) return 'همهٔ ترکیب‌های ممکن را در ' + fa(DB.cfg.noRepeat) + ' روز اخیر پوشیده‌ای. تعداد روزها را از تنظیمات کم کن یا موقعیت دیگری را انتخاب کن.';
+  if (!m.length) return 'همهٔ ترکیب‌های ممکن را در ' + fa(DB.cfg.noRepeat) + ' روز اخیر پوشیده‌ای یا با «سلیقهٔ من» جور نیست. از تنظیمات تغییرشان بده یا موقعیت دیگری را انتخاب کن.';
   return 'برای موقعیت «' + OCC[occ] + '» این‌ها در دسترس نیست: ' + m.map(function (k) { return SLOTS[k]; }).join('، ') + '. شاید در منزل دیگر، در شست‌وشو یا خارج از فصل باشد، یا این موقعیت برایش انتخاب نشده باشد.';
 }
 /* دو دکمهٔ منزل؛ on: منزل انتخاب‌شده */
@@ -706,7 +825,7 @@ function vToday() {
     var p = sug[sugI].p;
     h += '<div class="stage" data-swipe="sug" style="margin-top:12px">' + figure(p, anim) + (sug.length > 1 ? '<button type="button" class="arrow prv" data-a="sug" data-v="-1" aria-label="ست قبلی">' + IC.r + '</button><button type="button" class="arrow nx" data-a="sug" data-v="1" aria-label="ست بعدی">' + IC.l + '</button>' : '') + '</div>' +
       '<p class="mut" style="text-align:center;margin-top:8px">' + names(p) + '</p>' + ironNote(p) + scoreBox(p) +
-      '<div class="row" style="margin-top:12px">' + btn('wearSug', 'امروز پوشیدم') + btn('editSug', 'تغییر در ست‌ساز', 'sec') + '</div>';
+      '<div class="row" style="margin-top:12px">' + btn('wearSug', 'امروز پوشیدم') + btn('editSug', 'تغییر در ست‌ساز', 'sec') + '</div><div style="text-align:center;margin-top:6px"><button type="button" class="link" data-a="nolike" data-v="sug">این ست را دوست ندارم</button></div>';
   }
   var w = DB.wears.filter(function (x) { return x.date === d; });
   if (w.length) h += '<h2 class="hs">امروز پوشیدی</h2>' + w.map(function (x) { return '<div class="card li"><div class="grow">' + (names(x.p) || 'لباس حذف‌شده') + '</div>' + btn('unwear', 'برگردان', 'sec sm', x.id) + '</div>'; }).join('');
@@ -770,7 +889,7 @@ function vBuild() {
   h += btn('complete', IC.dice + (any ? 'بقیه را تو بچین' : 'یک ست بچین'), 'cop block');
   h += warnOut(B.p) + ironNote(B.p) + scoreBox(B.p);
   if (any) { var oc = setOcc(B.p); if (oc.length) h += '<p class="mut" style="margin-top:8px">مناسب برای: ' + oc.map(function (o) { return OCC[o]; }).join('، ') + '</p>';
-    h += '<div class="row" style="margin-top:12px">' + btn('wearB', 'امروز پوشیدم') + btn('saveSet', B.id ? 'ذخیرهٔ تغییرات' : 'ذخیرهٔ ست', 'sec') + '</div><div class="row" style="margin-top:10px">' + btn('clearB', 'شروع از نو', 'sec sm') + (B.id ? btn('delSet', 'حذف این ست', 'bad sm') : '') + '</div>'; }
+    h += '<div class="row" style="margin-top:12px">' + btn('wearB', 'امروز پوشیدم') + btn('saveSet', B.id ? 'ذخیرهٔ تغییرات' : 'ذخیرهٔ ست', 'sec') + '</div><div class="row" style="margin-top:10px">' + btn('clearB', 'شروع از نو', 'sec sm') + (noKey(B.p) ? btn('nolike', isNo(B.p) ? 'دوباره پیشنهاد بده' : 'دوست ندارم', 'sec sm', 'b') : '') + (B.id ? btn('delSet', 'حذف این ست', 'bad sm') : '') + '</div>'; }
   return h;
 }
 function setPiece(k, ref, dir) {
@@ -804,7 +923,7 @@ function vSet() {
   return '<h2 class="hs">منزل‌ها</h2><div class="card">' + [0, 1].map(function (k) { return '<div class="f"' + (k ? ' style="margin:0"' : '') + '><label for="hn' + k + '">' + CLIM[k] + ' <span class="mut">(' + fa(DB.items.filter(function (i) { return i.loc === k; }).length) + ' لباس)</span></label><input class="inp" id="hn' + k + '" data-h="' + k + '" maxlength="20" value="' + esc(hname(k)) + '"></div>'; }).join('') + '</div>' +
     '<h2 class="hs">فصل</h2><div class="card"><p class="mut" style="margin-bottom:10px">خودکار یعنی از تاریخ شمسی گوشی. فصل‌های مناسب هر لباس برای هر منزل جدا تعیین می‌شود.</p><div class="chips">' + chip('season', 'auto', 'خودکار (' + SEASONS[a] + ')', c.season === 'auto') + SEASONS.map(function (s, n) { return chip('season', n, s, c.season === n); }).join('') + '</div></div>' +
     '<div class="card">' + (DB.trip ? '<b>سفر' + (DB.trip.name ? ' ' + esc(DB.trip.name) : '') + '</b><p class="mut">' + jfmt(DB.trip.from, true) + ' تا ' + jfmt(DB.trip.to, true) + ' · مثل ' + SEASONS[DB.trip.se] + '، ' + esc(hname(DB.trip.h)) + '</p>' : '<b>حالت سفر</b><p class="mut">چند روز به شهری با هوای متفاوت می‌روی؟ لباس‌های آن فصل موقتاً فعال می‌شوند.</p>') + '<div style="margin-top:10px">' + btn('trip', DB.trip ? 'ویرایش سفر' : 'تنظیم سفر', 'sec sm block') + '</div></div>' +
-    '<h2 class="hs">پیشنهادها</h2><div class="card"><div class="f"><span class="lb">تا چند روز ست تکراری پیشنهاد نشود؟</span>' + stepper('noRepeat', c.noRepeat, 'روز') + '</div><div class="f"><span class="lb">در هر منزل برای چند پیراهن اتوشده جا داری؟</span>' + stepper('ironN', c.ironN, 'پیراهن') + '</div><div class="f" style="margin:0"><span class="lb">بعد از چند روز نپوشیدن، «فراموش‌شده» حساب شود؟</span>' + stepper('forgot', c.forgot, 'روز') + '</div></div>' +
+    '<h2 class="hs">پیشنهادها</h2><div class="card"><b>سلیقهٔ من</b><p class="mut" style="margin-bottom:10px">ترکیب‌هایی که نمی‌پسندی و اهمیت قاعده‌های رنگ.</p>' + btn('taste', 'تنظیم سلیقهٔ من', 'sec sm block') + '</div><div class="card"><div class="f"><span class="lb">تا چند روز ست تکراری پیشنهاد نشود؟</span>' + stepper('noRepeat', c.noRepeat, 'روز') + '</div><div class="f"><span class="lb">در هر منزل برای چند پیراهن اتوشده جا داری؟</span>' + stepper('ironN', c.ironN, 'پیراهن') + '</div><div class="f" style="margin:0"><span class="lb">بعد از چند روز نپوشیدن، «فراموش‌شده» حساب شود؟</span>' + stepper('forgot', c.forgot, 'روز') + '</div></div>' +
     '<h2 class="hs">پشتیبان</h2><div class="card"><p class="mut" style="margin-bottom:10px">همه‌چیز فقط روی همین گوشی است. اگر اپ را از صفحهٔ هوم پاک کنی، داده‌ها هم پاک می‌شوند؛ هر چند وقت یک بار فایل پشتیبان بگیر.</p><div class="row">' + btn('bkSave', 'ذخیرهٔ پشتیبان', 'sm') + btn('bkLoad', 'بازیابی', 'sec sm') + '</div></div>' +
     (smp ? '<div style="margin-top:10px">' + btn('unsample', 'پاک کردن لباس‌های نمونه', 'bad block') + '</div>' : '') +
     '<h2 class="hs">درباره اپلیکیشن</h2><div class="card"><p style="margin-bottom:10px">Closeen کمد دیجیتال شخصی است: آمار لباس‌ها، ساختن ست، پیشنهاد بر اساس رنگ و فصل، و یادآوری وقت شستن. امتیاز هماهنگی از چند قاعدهٔ سادهٔ ترکیب رنگ حساب می‌شود و فقط راهنماست؛ سلیقهٔ خودت مقدم است.</p><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><svg viewBox="0 -470 1415 690" style="width:64px;flex:none" role="img" aria-label="سین"><use href="#gW" fill="#94502B"/></svg><p class="mut">«سین» در زبان پهلوی به معنای پرندهٔ شکاری بزرگ است.</p></div><div class="kv"><span>نسخه</span><b>' + fa(CURRENT_VERSION) + '</b></div>' + btn('chk', 'بررسی به‌روزرسانی', 'sec sm block') + '</div>';
@@ -831,7 +950,7 @@ function dsel(id, iso, past) { /* past: برای تاریخ‌های گذشته�
 function readD(el) { var g = function (p) { return +el.querySelector('[data-p=' + p + ']').value; }, y = g('y'), m = g('m'); return jToIso(y, m, Math.min(g('d'), jMonthLen(y, m))); }
 
 /* فرم لباس */
-function newDraft(cat) { var c = CATS[cat]; return {id: uid(), cat: cat, kind: Object.keys(c.kinds)[0], col: 'std', pol: polDef(cat, Object.keys(c.kinds)[0], today()), name: '', c1: cat === 'shirt' ? '#A9CBE4' : cat === 'shoes' ? '#3F291D' : '#1E2B4A', c2: '#FAFAF7', pat: 'solid', se: c.se.slice(), se2: (c.se2 || c.se).slice(), loc: DB.cfg.at, mob: false, iron: true, occ: c.occ.slice(), max: c.wear, worn: 0, total: 0, last: null, washed: 0, care: c.care, st: 'ok', fit: 'ok', hide: null, note: '', made: today(), sample: false}; }
+function newDraft(cat) { var c = CATS[cat]; return {id: uid(), cat: cat, kind: Object.keys(c.kinds)[0], col: 'std', lace: cat === 'shoes', pol: polDef(cat, Object.keys(c.kinds)[0], today()), name: '', c1: cat === 'shirt' ? '#A9CBE4' : cat === 'shoes' ? '#3F291D' : '#1E2B4A', c2: '#FAFAF7', pat: 'solid', se: c.se.slice(), se2: (c.se2 || c.se).slice(), loc: DB.cfg.at, mob: false, iron: true, occ: c.occ.slice(), max: c.wear, worn: 0, total: 0, last: null, washed: 0, care: c.care, st: 'ok', fit: 'ok', hide: null, note: '', made: today(), sample: false}; }
 function pal2(k, v) {
   return '<div class="sws">' + COLORS.map(function (c) { return '<button type="button" class="sw" data-a="col" data-k="' + k + '" data-v="' + c[1] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '" aria-pressed="' + (c[1] === v) + '"></button>'; }).join('') + '</div><div class="cus"><input type="color" id="cc_' + k + '" data-c="' + k + '" value="' + v.toLowerCase() + '"><label for="cc_' + k + '" style="margin:0">رنگ دلخواه <span class="mut">نزدیک به: <span data-cn="' + k + '">' + colorName(v) + '</span></span></label></div>';
 }
@@ -841,6 +960,7 @@ function form(d, isNew) {
     return '<div class="pv" id="fpv">' + thumb(d) + '<p>' + esc(autoName(d)) + '</p></div>' +
       (isNew ? '<div class="f"><span class="lb">چه لباسی؟</span><div class="chips">' + Object.keys(CATS).map(function (k) { return chip('fc', k, CATS[k].t, d.cat === k); }).join('') + '</div></div>' : '') +
       '<div class="f"><span class="lb">مدل</span><div class="chips">' + Object.keys(c.kinds).map(function (k) { return chip('fk', k, c.kinds[k], d.kind === k); }).join('') + '</div></div>' +
+      (d.cat === 'shoes' && d.kind !== 'loafer' ? '<div class="f"><span class="lb">بند</span><div class="chips">' + chip('flace', 1, 'بنددار', d.lace) + chip('flace', 0, 'بدون بند', !d.lace) + '</div></div>' : '') +
       (hasCol(d) ? '<div class="f"><span class="lb">یقه</span><div class="chips">' + chip('fy', 'std', 'معمولی', d.col !== 'dip') + chip('fy', 'dip', 'دیپلمات', d.col === 'dip') + '</div></div>' : '') +
       '<div class="f"><span class="lb">رنگ اصلی</span>' + pal2('c1', d.c1) + '</div>' +
       '<div class="f"><span class="lb">طرح</span><div class="chips">' + Object.keys(PATS).map(function (k) { return chip('fp', k, PATS[k], d.pat === k); }).join('') + '</div></div>' +
@@ -884,6 +1004,18 @@ function cleanSheet(id) {
   var i = item(id);
   open({t: 'شسته شد', id: id, d: {max: i.max}, body: function () { return '<div class="pv">' + thumb(i) + '<p>' + esc(iname(i)) + '</p></div><div class="f"><span class="lb">این بار بعد از چند بار پوشیدن خبرت کنم؟</span>' + stepper('max', this.d.max, 'بار', 'بدون یادآوری') + '</div>'; }, foot: function () { var dr = i.care === 'dry', a = btn('cleanOk', 'تمیز است، نیاز به اتو', dr ? 'sec' : '', 0), b = btn('cleanOk', dr ? 'تمیز و اتوشده' : 'اتو هم شد', dr ? '' : 'sec', 1); /* خشک‌شویی معمولاً اتوشده برمی‌گرداند */
     return canIron(i) ? '<div class="row">' + (dr ? b + a : a + b) + '</div>' : btn('cleanOk', 'آمادهٔ پوشیدن است', 'block', 1); }});
+}
+/* سلیقهٔ من */
+function tasteSheet() {
+  open({t: 'سلیقهٔ من', d: {a: '', b: ''}, body: function () {
+    var t = DB.cfg.taste, d = this.d;
+    function sel(id, k, lb) { return '<div class="f" style="margin-bottom:10px"><label for="' + id + '">' + lb + '</label><select id="' + id + '" data-t="' + k + '"><option value="">انتخاب کن…</option>' + selList().map(function (s) { return '<option value="' + s + '"' + (d[k] === s ? ' selected' : '') + '>' + selT(s) + '</option>'; }).join('') + '</select></div>'; }
+    return '<h3 class="hs" style="font-size:17px">این‌ها را پیشنهاد نده</h3><div class="card">' + TRULES.map(function (r) { return '<button type="button" class="tog" role="switch" aria-checked="' + (t.off.indexOf(r.id) < 0) + '" data-a="trule" data-v="' + r.id + '"><span>' + r.t + '</span><i></i></button>'; }).join('') +
+      t.own.map(function (r) { return '<div class="kv" style="align-items:center;border:0"><b style="font-weight:400">' + selT(r.a) + ' با ' + selT(r.b) + '</b><button type="button" class="link" data-a="tdel" data-v="' + r.id + '">حذف</button></div>'; }).join('') + '</div>' +
+      '<div class="card"><b>ترکیب تازه</b><div style="margin-top:8px">' + sel('tsa', 'a', 'این لباس') + sel('tsb', 'b', 'با این لباس') + btn('tadd', 'اضافه کن', 'sm block') + '</div></div>' +
+      '<h3 class="hs" style="font-size:17px">قاعده‌های رنگ</h3><div class="card">' + Object.keys(TW).map(function (k, n) { return '<div class="f"' + (n === 4 ? ' style="margin:0"' : '') + '><span class="lb">' + TW[k] + '</span><div class="seg" role="group" aria-label="' + TW[k] + '">' + [[2, 'مهم'], [1, 'معمولی'], [0, 'خاموش']].map(function (x) { return '<button type="button" data-a="tw" data-k="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (t.w[k] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>'; }).join('') + '</div>' +
+      '<h3 class="hs" style="font-size:17px">ست‌هایی که دوست نداشتی</h3>' + (t.no.length ? t.no.slice().reverse().map(function (k) { var q = k.split('|'); return '<div class="card li"><span class="grow">' + q.filter(Boolean).map(function (r) { return esc(refName(r)); }).join(' · ') + '</span>' + btn('tback', 'برگردان', 'sec sm', k) + '</div>'; }).join('') : '<p class="mut">هنوز ستی را رد نکرده‌ای. زیر هر پیشنهاد، «این ست را دوست ندارم» هست.</p>');
+  }});
 }
 /* رفتن به منزل دیگر: لباس‌های همراهی که به فصل مقصد می‌خورند از قبل تیک خورده‌اند */
 function moveSheet(to) {
@@ -974,6 +1106,23 @@ var A = {
   delSet: function () { ask('حذف ست', 'این ست حذف شود؟ لباس‌هایش در کمد می‌مانند.', 'حذف ست', function () { DB.outfits = DB.outfits.filter(function (x) { return x.id !== B.id; }); B.id = null; save(); render(); }); },
   'with': function (v) { var i = item(v), p = {}; if (i.cat === 'suit') { p.mid = v + ':j'; p.bottom = v + ':p'; } else p[CATS[i.cat].slot] = v; useSet(p); B.slot = CATS[i.cat].slot; SK.forEach(function (k) { if (p[k]) B.lock[k] = 1; }); A.complete(); },
   wear1: function (v) { var i = item(v), p = {}; if (i.cat === 'suit') { p.mid = v + ':j'; p.bottom = v + ':p'; } else p[CATS[i.cat].slot] = v; if (i.last === today()) return toast('امروز ثبت شده است'); wear(p); if (ST.length) draw(); },
+  /* سلیقه */
+  taste: tasteSheet,
+  trule: function (v) { tgl(DB.cfg.taste.off, v); upd(); }, tw: function (v, e) { DB.cfg.taste.w[e.dataset.k] = +v; upd(); },
+  tdel: function (v) { DB.cfg.taste.own = DB.cfg.taste.own.filter(function (r) { return r.id !== v; }); upd(); },
+  tadd: function () {
+    var d = top_().d, t = DB.cfg.taste; if (!d.a || !d.b) return toast('هر دو لباس را انتخاب کن');
+    if (CATS[d.a.split('.')[0]].slot === CATS[d.b.split('.')[0]].slot && d.a.split('.')[0] !== 'suit' && d.b.split('.')[0] !== 'suit') return toast('این دو هیچ‌وقت با هم در یک ست نمی‌آیند');
+    if (t.own.some(function (r) { return (r.a === d.a && r.b === d.b) || (r.a === d.b && r.b === d.a); })) return toast('این ترکیب از قبل هست');
+    t.own.push({id: uid(), a: d.a, b: d.b}); d.a = d.b = ''; upd(); toast('اضافه شد');
+  },
+  tback: function (v) { DB.cfg.taste.no = DB.cfg.taste.no.filter(function (k) { return k !== v; }); upd(); },
+  nolike: function (v) {
+    var k = noKey(v === 'b' ? B.p : sug[sugI].p), t = DB.cfg.taste; if (!k) return;
+    if (t.no.indexOf(k) >= 0) { A.tback(k); return toast('دوباره پیشنهاد می‌شود'); }
+    t.no.push(k); anim = {all: 'drop'}; upd(); toast('دیگر پیشنهاد نمی‌شود', 'برگردان', function () { A.tback(k); });
+  },
+  flace: function (v) { top_().d.lace = v === '1'; draw(); },
   /* محل کمد */
   goHome: function (v) { if (+v !== DB.cfg.at) moveSheet(+v); },
   mvt: function (v) { var s = top_().d.sel; if (s[v]) delete s[v]; else s[v] = 1; draw(); },
@@ -995,7 +1144,8 @@ var A = {
   copy: function (v) { var d = JSON.parse(JSON.stringify(item(v))), n = newDraft(d.cat); ['id','worn','total','last','washed','st','fit','hide','made','sample'].forEach(function (k) { d[k] = n[k]; }); d.name = ''; close(); form(d, true); },
   del: function (v) { ask('حذف لباس', '«' + esc(iname(item(v))) + '» برای همیشه از کمد حذف شود؟', 'حذف لباس', function () { DB.items = DB.items.filter(function (x) { return x.id !== v; }); closeAll(); upd(); toast('حذف شد'); }); },
   fc: function (v) { var d = top_().d, n = newDraft(v); n.id = d.id; n.c1 = d.c1; n.c2 = d.c2; n.pat = v === 'shoes' ? 'solid' : d.pat; n.name = d.name; n.note = d.note; n.loc = d.loc; n.mob = d.mob; top_().d = n; draw(); },
-  fk: function (v) { var d = top_().d; d.kind = v; if (d.cat === 'shirt') { if (v === 'tee') { d.occ = ['casual']; d.max = 1; } else if (top_().isNew && d.max === 1) d.max = CATS.shirt.wear; if (v === 'classic') d.occ = CATS.shirt.occ.slice(); } if (d.cat === 'shoes' && top_().isNew) d.pol = polDef('shoes', v, d.pol ? d.pol.last : today()); if (d.cat === 'shoes') d.occ = v === 'oxford' ? ['formal','office','party'] : sporty(v) ? ['casual'] : ['office','casual','party']; if (d.cat === 'pants') d.occ = v === 'formal' ? ['formal','office','party'] : v === 'jeans' ? ['casual'] : ['office','casual']; draw(); },
+  fk: function (v) { var d = top_().d; d.kind = v; if (d.cat === 'shirt') { if (v === 'tee') { d.occ = ['casual']; d.max = 1; } else if (top_().isNew && d.max === 1) d.max = CATS.shirt.wear; if (v === 'classic') d.occ = CATS.shirt.occ.slice(); } if (d.cat === 'shoes' && top_().isNew) d.pol = polDef('shoes', v, d.pol ? d.pol.last : today()); if (d.cat === 'shoes') d.occ = v === 'oxford' ? ['formal','office','party'] : sporty(v) ? ['casual'] : ['office','casual','party']; if (d.cat === 'pants') d.occ = v === 'formal' ? ['formal','office','party'] : v === 'jeans' || v === 'short' ? ['casual'] : ['office','casual'];
+    if (d.cat === 'shoes') d.lace = laceDef(v); if (d.cat === 'pants' && (v === 'short' || top_().isNew)) { d.se = v === 'short' ? [0,1] : CATS.pants.se.slice(); d.se2 = d.se.slice(); } draw(); },
   fy: function (v) { top_().d.col = v; draw(); },
   fw: function (v) { var d = top_().d; d.pol = v ? {t: v, n: d.pol ? d.pol.n : 14, last: d.pol ? d.pol.last : today()} : null; draw(); },
   fwn: function (v) { top_().d.pol.n = +v; draw(); },
@@ -1003,7 +1153,7 @@ var A = {
   fp: function (v) { top_().d.pat = v; draw(); }, fca: function (v) { top_().d.care = v; draw(); }, fs: function (v) { tgl(top_().d.se, +v); draw(); }, fo: function (v) { tgl(top_().d.occ, v); draw(); },
   col: function (v, e) { top_().d[e.dataset.k] = v; draw(); },
   fsave: function () { if (saveDraft()) { var m = memOnly; close(); render(); if (!m) toast('ذخیره شد'); } },
-  fmore: function () { var i = saveDraft(); if (i) { var d = newDraft(i.cat); d.kind = i.kind; d.col = i.col; d.pol = i.pol ? {t: i.pol.t, n: i.pol.n, last: i.pol.last} : null; d.occ = i.occ.slice(); d.se = i.se.slice(); d.se2 = i.se2.slice(); d.loc = i.loc; d.mob = i.mob; d.iron = i.iron; d.max = i.max; d.care = i.care; top_().d = d; draw(); top_().el.querySelector('.bd').scrollTop = 0; render(); toast(iname(i) + ' ذخیره شد؛ بعدی را وارد کن'); } },
+  fmore: function () { var i = saveDraft(); if (i) { var d = newDraft(i.cat); d.kind = i.kind; d.col = i.col; d.lace = i.lace; d.pol = i.pol ? {t: i.pol.t, n: i.pol.n, last: i.pol.last} : null; d.occ = i.occ.slice(); d.se = i.se.slice(); d.se2 = i.se2.slice(); d.loc = i.loc; d.mob = i.mob; d.iron = i.iron; d.max = i.max; d.care = i.care; top_().d = d; draw(); top_().el.querySelector('.bd').scrollTop = 0; render(); toast(iname(i) + ' ذخیره شد؛ بعدی را وارد کن'); } },
   stp: function (v, e) { var k = e.dataset.k; if (k === 'max') { var d = top_().d; d.max = clamp(d.max + +v, 0, 99); draw(); } else if (k === 'pol') { var q = top_().d.pol; q.n = clamp(q.n + +v, 1, 365); draw(); } else { DB.cfg[k] = clamp(DB.cfg[k] + (k === 'forgot' ? 5 : 1) * v, k === 'forgot' ? 7 : 0, k === 'forgot' ? 365 : 60); sug = null; save(); render(); } },
   clean: cleanSheet, cleanOk: function (v) { var s = top_(), i = item(s.id); i.max = s.d.max; i.worn = 0; i.washed = Date.now(); i.st = 'ok'; i.iron = !canIron(i) || v === '1'; close(); upd(); toast('«' + iname(i) + '» ' + (i.iron ? 'آمادهٔ پوشیدن است' : 'تمیز است و نیاز به اتو دارد')); },
   /* اتو */
@@ -1069,10 +1219,10 @@ $('rfile').addEventListener('change', function () {
 /* ═══════════ لباس‌های نمونه ═══════════ */
 function samples() {
   [['shirt','classic','#FAFAF7'],['shirt','classic','#A9CBE4','stripe','#FAFAF7'],['shirt','classic','#6A1F2C'],['shirt','polo','#1F4A38'],['shirt','tee','#8E9194'],
-   ['pants','formal','#4B4E52'],['pants','chino','#C9B08A'],['pants','jeans','#4F6D8C'],['shoes','oxford','#1C1C1E'],['shoes','loafer','#6B4429'],['shoes','sneaker','#FAFAF7'],['shoes','ankle','#3F291D'],['shoes','snk','#24509A'],
+   ['pants','formal','#4B4E52'],['pants','chino','#C9B08A'],['pants','jeans','#4F6D8C'],['pants','short','#C9B08A'],['shoes','oxford','#1C1C1E'],['shoes','loafer','#6B4429'],['shoes','sneaker','#FAFAF7'],['shoes','ankle','#3F291D'],['shoes','snk','#24509A'],
    ['suit','two','#1E2B4A'],['blazer','two','#8E9194','check','#4B4E52'],['cardigan','btn','#6B6B3A'],['pullover','vneck','#C9982E'],['pullover','crew','#1E2B4A'],['jacket','puffer','#1C1C1E'],['jacket','leather','#6B4429'],['coat','long','#B08650']].forEach(function (x) {
     var d = newDraft(x[0]), k = x[1]; d.kind = k; d.c1 = x[2]; if (x[3]) { d.pat = x[3]; d.c2 = x[4]; } d.sample = true;
-    if (k === 'classic') d.occ = ['formal','office','party','casual']; if (k === 'tee') { d.occ = ['casual']; d.max = 1; } if (k === 'formal' || k === 'oxford') d.occ = ['formal','office','party']; if (x[0] === 'shoes') d.pol = polDef('shoes', k, today()); if (k === 'jeans' || sporty(k)) d.occ = ['casual']; if (k === 'loafer') d.occ = ['office','casual','party'];
+    if (k === 'classic') d.occ = ['formal','office','party','casual']; if (k === 'tee') { d.occ = ['casual']; d.max = 1; } if (k === 'formal' || k === 'oxford') d.occ = ['formal','office','party']; if (x[0] === 'shoes') { d.pol = polDef('shoes', k, today()); d.lace = laceDef(k); } if (x[0] === 'pants' && k === 'short') { d.occ = ['casual']; d.se = [0,1]; d.se2 = [0,1]; } if (k === 'jeans' || sporty(k)) d.occ = ['casual']; if (k === 'loafer') d.occ = ['office','casual','party'];
     if (['leather','long','vneck','ankle'].indexOf(k) >= 0) d.loc = 1; if (k === 'classic' || k === 'two' || k === 'formal') d.mob = true;
     DB.items.push(normItem(d));
   });
