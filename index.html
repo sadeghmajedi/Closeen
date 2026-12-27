@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>Closeen</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2B2B2E">
+<meta name="theme-color" content="#F4F1EC">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -37,10 +37,12 @@ svg { display:block; }
 h1,h2,h3,p { margin:0; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 
-header { background:var(--ink); color:var(--linen); padding:calc(var(--sat) + 10px) 16px 12px; display:flex; align-items:center; gap:12px; flex:none; }
+header { background:var(--linen); color:var(--ink); padding:calc(var(--sat) + 10px) 16px 12px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:12px; flex:none; }
+/* iOS 26 در اپ نصب‌شده حدود ۳۵ پوینت زیر نوار وضعیت را محو می‌کند؛ عنوان باید پایین‌تر از آن باشد و زمینه هم‌رنگ */
+.pwa header { padding-top:calc(var(--sat) + 34px); }
 header .mark { width:34px; height:24px; flex:none; }
 header h1 { font-size:19px; font-weight:700; line-height:1.3; }
-header p { font-size:13px; color:#CFC8BE; line-height:1.4; }
+header p { font-size:13px; color:var(--ink-2); line-height:1.4; }
 header .grow { flex:1; }
 #upd { display:none; background:var(--linen); color:var(--ink); border-radius:99px; padding:6px 14px; font-size:14px; font-weight:600; }
 #upd.show { display:block; }
@@ -96,10 +98,11 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 .slots button[aria-pressed=true] { box-shadow:inset 0 0 0 2.5px var(--copper-d); font-weight:700; }
 .slots svg { height:42px; max-width:100%; } .slots .lk { position:absolute; top:4px; inset-inline-end:4px; width:15px; height:15px; color:var(--copper-d); }
 .strip { display:flex; gap:8px; overflow-x:auto; margin-inline:-16px; padding:4px 16px 8px; scroll-snap-type:x proximity; scroll-padding-inline:16px; }
-.strip button { flex:none; width:84px; height:104px; background:var(--card); border-radius:14px; padding:6px; scroll-snap-align:center; font-size:12px; line-height:1.3; display:flex; flex-direction:column; align-items:center; justify-content:space-between; box-shadow:inset 0 0 0 1.5px var(--line); }
+.strip button { flex:none; width:148px; min-height:168px; background:var(--card); border-radius:16px; padding:12px 10px; scroll-snap-align:center; font-size:14px; line-height:1.55; display:flex; flex-direction:column; align-items:center; gap:8px; box-shadow:inset 0 0 0 1.5px var(--line); }
 .strip button[aria-pressed=true] { box-shadow:inset 0 0 0 2.5px var(--copper-d); }
 .strip button { position:relative; } .irb { position:absolute; top:5px; inset-inline-start:5px; background:var(--copper-l); color:#73391A; border-radius:99px; padding:0 7px; font-size:11px; line-height:18px; }
-.strip svg { height:58px; max-width:100%; } .strip .out { opacity:.5; }
+.nm { font-weight:600; overflow-wrap:anywhere; } .nt { display:block; font-weight:400; font-size:13px; color:var(--ink-2); overflow-wrap:anywhere; } .strip .tx { width:100%; }
+.strip svg { height:88px; max-width:100%; } .strip .out { opacity:.5; }
 .clip { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
 .score { display:flex; gap:14px; align-items:flex-start; margin-top:10px; }
 .score .n { flex:none; width:62px; text-align:center; font-size:26px; font-weight:800; line-height:1.15; }
@@ -169,7 +172,7 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 </defs></svg>
 <div id="splash" aria-hidden="true"><svg viewBox="10 10 180 190"><g class="hg"><use href="#gH"/><g class="wd"><use href="#gW" fill="#F4F1EC" transform="translate(39.9 159.6) scale(.085)"/></g></g></svg></div>
 <div id="app">
-  <header><svg class="mark" viewBox="0 -350 870 560" role="img" aria-label="سین"><use href="#gS" fill="#D99A74"/></svg><div class="grow"><h1 id="ttl"></h1><p id="sub"></p></div><button id="upd" type="button" data-a="update">به‌روزرسانی</button></header>
+  <header><svg class="mark" viewBox="0 -350 870 560" role="img" aria-label="سین"><use href="#gS" fill="#B4683F"/></svg><div class="grow"><h1 id="ttl"></h1><p id="sub"></p></div><button id="upd" type="button" data-a="update">به‌روزرسانی</button></header>
   <main id="view" tabindex="-1"></main>
   <nav id="nav" aria-label="بخش‌ها"></nav>
   <div class="credit">طراحی و توسعه توسط <b>سید صادق ماجدی</b></div>
@@ -179,8 +182,8 @@ nav .bdg { position:absolute; top:2px; inset-inline-start:calc(50% + 6px); backg
 <input type="file" id="rfile" accept=".json,application/json" hidden>
 <script>
 'use strict';
-var CURRENT_VERSION = '1.5.0';
-var WHATS_NEW = [{v: '1.5.0', items: ['طراحی تازهٔ همهٔ لباس‌ها، کفش‌ها و آدمک', '«سلیقهٔ من» در تنظیمات: ترکیب‌هایی که نمی‌پسندی و اهمیت قاعده‌های رنگ', 'دکمهٔ «این ست را دوست ندارم»', 'شلوارک در دستهٔ شلوار', 'کفش بنددار یا بدون بند برای همهٔ مدل‌ها به‌جز کالج']}, {v: '1.4.0', items: ['ترتیب تب‌های کمد: اتوشده، نیاز به اتو، خارج از لیست، همه؛ کمد با «اتوشده» باز می‌شود', 'وضعیت اتو برای شلوار، کت‌وشلوار و کت تک هم اضافه شد', '«نیاز به اتو» در امروز و ست‌ساز: ست‌هایی که حداقل یک قطعه‌شان اتو لازم دارد']}, {v: '1.3.0', items: ['پیراهن‌ها «اتوشده» یا «نیاز به اتو» هستند؛ بعد از شستن خودکار به «نیاز به اتو» می‌روند', 'امروز و ست‌ساز: پیشنهاد جدا از اتوشده‌ها و از «نیاز به اتو»', 'کمد: شمارش اتوشده‌ها، فیلتر «نیاز به اتو» و تغییر چند پیراهن با هم', 'شست‌وشو: پیشنهاد جایگزین برای اتو', 'دفعات تا شستن برای لباس‌های قبلی: پیراهن از ۲ به ۳ و شلوار از ۵ به ۸']}, {v: '1.2.2', items: ['اگر سایت اپ موقتاً خطا بدهد، اپ از نسخهٔ ذخیره‌شده روی گوشی باز می‌شود.']}, {v: '1.2.1', items: ['به‌روزرسانی مطمئن‌تر شد: نسخهٔ جدید بی‌اجازه وسط کار بارگذاری نمی‌شود', 'با اینترنت ضعیف، نسخهٔ قبلی تا رسیدن کامل نسخهٔ جدید سالم می‌ماند']}, {v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
+var CURRENT_VERSION = '1.5.1';
+var WHATS_NEW = [{v: '1.5.1', items: ['نام کامل و یادداشت هر لباس روی کارت‌های ست‌ساز، امروز و کمد', 'هدر روشن برای رفع تاری بالای صفحه']}, {v: '1.5.0', items: ['طراحی تازهٔ همهٔ لباس‌ها، کفش‌ها و آدمک', '«سلیقهٔ من» در تنظیمات: ترکیب‌هایی که نمی‌پسندی و اهمیت قاعده‌های رنگ', 'دکمهٔ «این ست را دوست ندارم»', 'شلوارک در دستهٔ شلوار', 'کفش بنددار یا بدون بند برای همهٔ مدل‌ها به‌جز کالج']}, {v: '1.4.0', items: ['ترتیب تب‌های کمد: اتوشده، نیاز به اتو، خارج از لیست، همه؛ کمد با «اتوشده» باز می‌شود', 'وضعیت اتو برای شلوار، کت‌وشلوار و کت تک هم اضافه شد', '«نیاز به اتو» در امروز و ست‌ساز: ست‌هایی که حداقل یک قطعه‌شان اتو لازم دارد']}, {v: '1.3.0', items: ['پیراهن‌ها «اتوشده» یا «نیاز به اتو» هستند؛ بعد از شستن خودکار به «نیاز به اتو» می‌روند', 'امروز و ست‌ساز: پیشنهاد جدا از اتوشده‌ها و از «نیاز به اتو»', 'کمد: شمارش اتوشده‌ها، فیلتر «نیاز به اتو» و تغییر چند پیراهن با هم', 'شست‌وشو: پیشنهاد جایگزین برای اتو', 'دفعات تا شستن برای لباس‌های قبلی: پیراهن از ۲ به ۳ و شلوار از ۵ به ۸']}, {v: '1.2.2', items: ['اگر سایت اپ موقتاً خطا بدهد، اپ از نسخهٔ ذخیره‌شده روی گوشی باز می‌شود.']}, {v: '1.2.1', items: ['به‌روزرسانی مطمئن‌تر شد: نسخهٔ جدید بی‌اجازه وسط کار بارگذاری نمی‌شود', 'با اینترنت ضعیف، نسخهٔ قبلی تا رسیدن کامل نسخهٔ جدید سالم می‌ماند']}, {v: '1.2.0', items: ['دو کمد: منزل B و منزل M؛ هر لباس محل خودش را دارد', 'فصل‌های مناسب جدا برای هر منزل', 'جابه‌جایی لباس‌های «همراه» هنگام رفتن به منزل دیگر', 'انتخاب و انتقال چند لباس با هم در کمد', 'راهنما و دکمهٔ «ویرایش همین نام» در فیلد نام', 'پیش‌فرض شستن: پیراهن بعد از ۳ بار، شلوار بعد از ۸ بار (برای لباس‌های تازه)']}, {v: '1.1.0', items: ['یقهٔ دیپلمات برای پیراهن', 'نیم‌بوت و اسنیکرز در کفش‌ها', 'یادآوری واکس و پولیش کفش بر اساس تاریخ', 'اصلاح تاری بالای صفحه و نوار خالی پایین در اپ نصب‌شده', 'نام سازنده زیر منوی پایین']}, {v: '1.0.0', items: ['نسخهٔ اول Closeen']}];
 
 /* ═══════════ ابزارها ═══════════ */
 var FA_DIG = '۰۱۲۳۴۵۶۷۸۹';
@@ -838,7 +841,7 @@ function vToday() {
   if (!t) h += '<div style="margin-top:22px">' + btn('trip', 'سفر در پیش داری؟ حالت سفر را تنظیم کن', 'sec block') + '</div>';
   return h;
 }
-function mini(ref, a, on) { var i = rit(ref); return '<button type="button" data-a="' + a + '" data-v="' + ref + '" aria-pressed="' + !!on + '" aria-label="' + esc(refName(ref)) + '"><span class="' + (ok(i) ? '' : 'out') + '">' + thumb(i, rpart(ref)) + '</span><span class="clip">' + esc(i.name || colorName(i.c1)) + '</span>' + (needIron(i) ? '<span class="irb">اتو</span>' : '') + '</button>'; }
+function mini(ref, a, on) { var i = rit(ref); return '<button type="button" data-a="' + a + '" data-v="' + ref + '" aria-pressed="' + !!on + '"><span class="' + (ok(i) ? '' : 'out') + '">' + thumb(i, rpart(ref)) + '</span><span class="tx"><span class="nm">' + esc(refName(ref)) + '</span>' + (i.note ? '<span class="nt">' + esc(i.note) + '</span>' : '') + '</span>' + (needIron(i) ? '<span class="irb">اتو</span>' : '') + '</button>'; }
 
 /* ═══════════ کمد ═══════════ */
 function vCloset() {
@@ -857,7 +860,7 @@ function vCloset() {
   h += '<div class="seg' + (ci ? ' s4' : '') + '" role="group" aria-label="نمایش">' + [['on', ci ? 'اتوشده' : 'آماده']].concat(ci ? [['iron','نیاز به اتو']] : [], [['off','خارج از لیست'],['all','همه']]).map(function (x) { return '<button type="button" data-a="fuse" data-v="' + x[0] + '" aria-pressed="' + (F.use === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
   var l = I.filter(function (i) { return (!F.cat || i.cat === F.cat) && (F.use === 'all' || (F.use === 'on' ? ready(i) : F.use === 'iron' ? needIron(i) : !ok(i))); });
   var co = Object.keys(CATS); l.sort(function (a, b) { return co.indexOf(a.cat) - co.indexOf(b.cat) || lab(b.c1).L - lab(a.c1).L; });
-  h += l.length ? '<div class="grid" style="margin-top:12px">' + l.map(function (i) { return '<button type="button" class="tile' + (ok(i) || F.sel ? '' : ' off') + '" data-a="' + (F.sel ? 'selTile' : 'item') + '" data-v="' + i.id + '"' + (F.sel ? ' aria-pressed="' + !!F.sel[i.id] + '"' : '') + '>' + (F.sel ? '<span class="ck">' + IC.ok + '</span>' : '') + thumb(i) + '<b>' + esc(iname(i)) + '</b>' + (ready(i) ? pips(i) : '<span>' + tags(i) + (needIron(i) ? ' <span class="tag w">نیاز به اتو</span>' : '') + '</span>') + '</button>'; }).join('') + '</div>' : '<p class="mut" style="text-align:center;padding:30px 0">با این فیلتر لباسی نیست.</p>';
+  h += l.length ? '<div class="grid" style="margin-top:12px">' + l.map(function (i) { return '<button type="button" class="tile' + (ok(i) || F.sel ? '' : ' off') + '" data-a="' + (F.sel ? 'selTile' : 'item') + '" data-v="' + i.id + '"' + (F.sel ? ' aria-pressed="' + !!F.sel[i.id] + '"' : '') + '>' + (F.sel ? '<span class="ck">' + IC.ok + '</span>' : '') + thumb(i) + '<b>' + esc(iname(i)) + (i.note ? '<span class="nt">' + esc(i.note) + '</span>' : '') + '</b>' + (ready(i) ? pips(i) : '<span>' + tags(i) + (needIron(i) ? ' <span class="tag w">نیاز به اتو</span>' : '') + '</span>') + '</button>'; }).join('') + '</div>' : '<p class="mut" style="text-align:center;padding:30px 0">با این فیلتر لباسی نیست.</p>';
   if (F.sel) {
     var n = Object.keys(F.sel).length, all = l.length && l.every(function (i) { return F.sel[i.id]; });
     return h + '<div class="fab selb"><div class="kv"><b>' + (n ? fa(n) + ' لباس انتخاب شده' : 'لباس‌ها را انتخاب کن') + '</b><button type="button" class="link" data-a="selAll">' + (all ? 'هیچ‌کدام' : 'همهٔ این فهرست') + '</button></div><div class="row">' + btn('selLoc', 'به ' + esc(hname(0)), 'sm', 0) + btn('selLoc', 'به ' + esc(hname(1)), 'sm', 1) + '</div><div class="row">' + btn('selMob', 'همراه شوند', 'sec sm', 1) + btn('selMob', 'ثابت شوند', 'sec sm', 0) + '</div>' + (Object.keys(F.sel).some(function (x) { var i = item(x); return i && canIron(i); }) ? '<div class="row">' + btn('selIron', 'اتوشده', 'sec sm', 1) + btn('selIron', 'نیاز به اتو', 'sec sm', 0) + '</div>' : '') + '</div>';
@@ -1271,6 +1274,7 @@ function whatsNew() {
 }
 
 /* ═══════════ شروع ═══════════ */
+if (navigator.standalone === true) document.documentElement.classList.add('pwa'); /* فقط اپ نصب‌شده روی iOS؛ برای فاصلهٔ هدر از ناحیهٔ محو */
 render('top');
 setTimeout(function () { $('splash').classList.add('hide'); if (tab === 'today' && !ST.length) { anim = {all: 'drop'}; render(); } setTimeout(function () { $('splash').remove(); whatsNew(); }, 360); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 2000);
 var lastDay = today();
